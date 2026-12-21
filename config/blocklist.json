@@ -1,0 +1,50 @@
+{
+  "_comment": "Исключения: посредники, агрегаторы, карты, площадки, реклама, скидки, медиа. Домены матчатся по суффиксу (включая поддомены). path_patterns — по началу пути URL.",
+  "categories": {
+    "maps": {
+      "label": "Карты/справочники",
+      "domains": ["2gis.ru", "2gis.by", "yell.ru", "yell.by", "flamp.ru", "flamp.by", "zoon.ru", "zoon.by", "gorod.com", "gorod.ru", "gps-my.com", "maps.google.com"],
+      "path_patterns": ["/maps/", "yandex.ru/maps", "yandex.by/maps", "yandex.ru/company", "yandex.ru/profile", "google.com/maps"]
+    },
+    "aggregator": {
+      "label": "Агрегатор/каталог",
+      "domains": ["cian.ru", "tiu.ru", "pulscen.ru", "flagma.ru", "li.ru", "biz?ru", "kompanii.ru", "vse-firmy.ru", "yellowpages", "sprav?ru", "top-100.ru", "sravni.ru", "banki.ru", "postupi.online", "vuzopedia.ru", "tutortop.ru"],
+      "path_patterns": ["/catalog/", "/katalog/"]
+    },
+    "marketplace": {
+      "label": "Маркетплейс",
+      "domains": ["market.yandex.ru", "ozon.ru", "wildberries.ru", "mega?ru", "aliexpress.ru", "onliner.by", "kufar.by"],
+      "path_patterns": ["/market/"]
+    },
+    "intermediary": {
+      "label": "Посредник/платформа услуг",
+      "domains": ["avito.ru", "youla.ru", "profi.ru", "remontnik.ru", "youla?", "профи?ру", "homify.com", "houzz.com", "youdo.com", "pulscen?", "профи", "service?ru", "zakaz?ru", "utorok?", "proremont?", "remont?plus?ru"],
+      "path_patterns": ["/uslugi/avito", "avito.ru"]
+    },
+    "discount": {
+      "label": "Площадка скидок/купонов",
+      "domains": ["biglion.ru", "biglions.ru", "kupon.ru", "coupons", "groupon", "skidki?", "kupikupi?", "lemonade?"],
+      "path_patterns": ["/coupon/", "/kupon/"]
+    },
+    "ads": {
+      "label": "Рекламная площадка",
+      "domains": ["direct.yandex.ru", "advertising", "ad.?ru"],
+      "path_patterns": []
+    },
+    "media": {
+      "label": "Медиа/UGC/отзывы",
+      "domains": ["dzen.ru", "youtube.com", "youtu.be", "wikipedia.org", "wikipedia.ru", "pikabu.ru", "otzovik.com", "irecommend.ru", "topmail?", "vc.ru", "dtf.ru", "kp.ru", "ria.ru", "mail.ru", "rambler.ru", "aif.ru", "minsknews.by", "onliner?by"],
+      "path_patterns": ["/video/", "/watch"]
+    },
+    "gov": {
+      "label": "Гос/официальный",
+      "domains": ["gov.ru", "gov.by", "minstroy?ru", "gosuslugi.ru", "pravo.gov.ru", "consultant.ru", "garant.ru"],
+      "path_patterns": []
+    },
+    "social": {
+      "label": "Соцсети/мессенджеры",
+      "domains": ["vk.com", "instagram.com", "facebook.com", "t.me", "telegram.me", "ok.ru", "twitter.com", "x.com", "linkedin.com", "tiktok.com", "pinterest.com"],
+      "path_patterns": []
+    }
+  }
+}

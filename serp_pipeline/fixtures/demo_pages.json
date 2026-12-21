@@ -1,0 +1,414 @@
+{
+ "atelier-polesye.by": {
+  "structure": "separate",
+  "title": "Ателье интерьера «Полесье» — заказать дизайн проект",
+  "h1": "Ателье интерьера «Полесье»",
+  "note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+  "sample_urls": [
+   "https://atelier-polesye.by/dizajn-interera",
+   "https://atelier-polesye.by/dizajn-proekt-kvartiry",
+   "https://atelier-polesye.by/uslugi/dizajn",
+   "https://atelier-polesye.by/dizajn-kvartiry",
+   "https://atelier-polesye.by/portfolio",
+   "https://atelier-polesye.by/ceny"
+  ]
+ },
+ "remont-brest.by": {
+  "structure": "homepage",
+  "title": "Студия ремонта и дизайна «Брест Ремонт» — заказать дизайн проект",
+  "h1": "Студия ремонта и дизайна «Брест Ремонт»",
+  "note": "Демо: всё размещено на главной странице.",
+  "sample_urls": [
+   "https://remont-brest.by/"
+  ]
+ },
+ "studio-brest.by": {
+  "structure": "hub",
+  "title": "Студия интерьера Brest Studio — заказать дизайн проект",
+  "h1": "Студия интерьера Brest Studio",
+  "note": "Демо: контент собран в разделах-хабах.",
+  "sample_urls": [
+   "https://studio-brest.by/uslugi",
+   "https://studio-brest.by/portfolio"
+  ]
+ },
+ "interier-brest.by": {
+  "structure": "separate",
+  "title": "Интерьер-бюро «Брест-Интерьер» — заказать дизайн проект",
+  "h1": "Интерьер-бюро «Брест-Интерьер»",
+  "note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+  "sample_urls": [
+   "https://interier-brest.by/dizajn-interera",
+   "https://interier-brest.by/dizajn-proekt-kvartiry",
+   "https://interier-brest.by/uslugi/dizajn",
+   "https://interier-brest.by/dizajn-kvartiry",
+   "https://interier-brest.by/portfolio",
+   "https://interier-brest.by/ceny"
+  ]
+ },
+ "styleme.ru": {
+  "structure": "separate",
+  "title": "Студия дизайна StyleMe (федеральная) — заказать дизайн проект",
+  "h1": "Студия дизайна StyleMe (федеральная)",
+  "note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+  "sample_urls": [
+   "https://styleme.ru/dizajn-interera",
+   "https://styleme.ru/dizajn-proekt-kvartiry",
+   "https://styleme.ru/uslugi/dizajn",
+   "https://styleme.ru/dizajn-kvartiry",
+   "https://styleme.ru/portfolio",
+   "https://styleme.ru/ceny"
+  ]
+ },
+ "belrest-interior.by": {
+  "structure": "separate",
+  "title": "БелРест Интерьер — заказать дизайн проект",
+  "h1": "БелРест Интерьер",
+  "note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+  "sample_urls": [
+   "https://belrest-interior.by/dizajn-interera",
+   "https://belrest-interior.by/dizajn-proekt-kvartiry",
+   "https://belrest-interior.by/uslugi/dizajn",
+   "https://belrest-interior.by/dizajn-kvartiry",
+   "https://belrest-interior.by/portfolio",
+   "https://belrest-interior.by/ceny"
+  ]
+ },
+ "brestdesign.by": {
+  "structure": "separate",
+  "title": "Дизайн-студия «Брест Дизайн» — заказать дизайн проект",
+  "h1": "Дизайн-студия «Брест Дизайн»",
+  "note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+  "sample_urls": [
+   "https://brestdesign.by/dizajn-interera",
+   "https://brestdesign.by/dizajn-proekt-kvartiry",
+   "https://brestdesign.by/uslugi/dizajn",
+   "https://brestdesign.by/dizajn-kvartiry",
+   "https://brestdesign.by/portfolio",
+   "https://brestdesign.by/ceny"
+  ]
+ },
+ "vernadsky-design.by": {
+  "structure": "separate",
+  "title": "Дизайн-бюро Внадского — заказать дизайн проект",
+  "h1": "Дизайн-бюро Внадского",
+  "note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+  "sample_urls": [
+   "https://vernadsky-design.by/dizajn-interera",
+   "https://vernadsky-design.by/dizajn-proekt-kvartiry",
+   "https://vernadsky-design.by/uslugi/dizajn",
+   "https://vernadsky-design.by/dizajn-kvartiry",
+   "https://vernadsky-design.by/portfolio",
+   "https://vernadsky-design.by/ceny"
+  ]
+ },
+ "artinterior.by": {
+  "structure": "separate",
+  "title": "АртИнтерьер Минск — заказать дизайн проект",
+  "h1": "АртИнтерьер Минск",
+  "note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+  "sample_urls": [
+   "https://artinterior.by/dizajn-interera",
+   "https://artinterior.by/dizajn-proekt-kvartiry",
+   "https://artinterior.by/uslugi/dizajn",
+   "https://artinterior.by/dizajn-kvartiry",
+   "https://artinterior.by/portfolio",
+   "https://artinterior.by/ceny"
+  ]
+ },
+ "lineastudio.by": {
+  "structure": "hub",
+  "title": "LINEA Studio — заказать дизайн проект",
+  "h1": "LINEA Studio",
+  "note": "Демо: контент собран в разделах-хабах.",
+  "sample_urls": [
+   "https://lineastudio.by/uslugi",
+   "https://lineastudio.by/portfolio"
+  ]
+ },
+ "domdesign.by": {
+  "structure": "separate",
+  "title": "ДомДизайн — студия интерьера — заказать дизайн проект",
+  "h1": "ДомДизайн — студия интерьера",
+  "note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+  "sample_urls": [
+   "https://domdesign.by/dizajn-interera",
+   "https://domdesign.by/dizajn-proekt-kvartiry",
+   "https://domdesign.by/uslugi/dizajn",
+   "https://domdesign.by/dizajn-kvartiry",
+   "https://domdesign.by/portfolio",
+   "https://domdesign.by/ceny"
+  ]
+ },
+ "formastudio.by": {
+  "structure": "separate",
+  "title": "FORMA Studio — дизайн интерьера — заказать дизайн проект",
+  "h1": "FORMA Studio — дизайн интерьера",
+  "note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+  "sample_urls": [
+   "https://formastudio.by/dizajn-interera",
+   "https://formastudio.by/dizajn-proekt-kvartiry",
+   "https://formastudio.by/uslugi/dizajn",
+   "https://formastudio.by/dizajn-kvartiry",
+   "https://formastudio.by/portfolio",
+   "https://formastudio.by/ceny"
+  ]
+ },
+ "design-minsk.by": {
+  "structure": "separate",
+  "title": "Дизайн-студия Минск — заказать дизайн проект",
+  "h1": "Дизайн-студия Минск",
+  "note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+  "sample_urls": [
+   "https://design-minsk.by/dizajn-interera",
+   "https://design-minsk.by/dizajn-proekt-kvartiry",
+   "https://design-minsk.by/uslugi/dizajn",
+   "https://design-minsk.by/dizajn-kvartiry",
+   "https://design-minsk.by/portfolio",
+   "https://design-minsk.by/ceny"
+  ]
+ },
+ "minsk-interier.by": {
+  "structure": "separate",
+  "title": "Минск Интерьер Проект — заказать дизайн проект",
+  "h1": "Минск Интерьер Проект",
+  "note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+  "sample_urls": [
+   "https://minsk-interier.by/dizajn-interera",
+   "https://minsk-interier.by/dizajn-proekt-kvartiry",
+   "https://minsk-interier.by/uslugi/dizajn",
+   "https://minsk-interier.by/dizajn-kvartiry",
+   "https://minsk-interier.by/portfolio",
+   "https://minsk-interier.by/ceny"
+  ]
+ },
+ "remont-minsk.by": {
+  "structure": "homepage",
+  "title": "Студия «Минск Ремонт Дизайн» — заказать дизайн проект",
+  "h1": "Студия «Минск Ремонт Дизайн»",
+  "note": "Демо: всё размещено на главной странице.",
+  "sample_urls": [
+   "https://remont-minsk.by/"
+  ]
+ },
+ "praktikum-design.ru": {
+  "structure": "separate",
+  "title": "Студия интерьерного дизайна «Практикум» — заказать дизайн проект",
+  "h1": "Студия интерьерного дизайна «Практикум»",
+  "note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+  "sample_urls": [
+   "https://praktikum-design.ru/dizajn-interera",
+   "https://praktikum-design.ru/dizajn-proekt-kvartiry",
+   "https://praktikum-design.ru/uslugi/dizajn",
+   "https://praktikum-design.ru/dizajn-kvartiry",
+   "https://praktikum-design.ru/portfolio",
+   "https://praktikum-design.ru/ceny"
+  ]
+ },
+ "interior-studio.ru": {
+  "structure": "separate",
+  "title": "Interior Studio Moscow — заказать дизайн проект",
+  "h1": "Interior Studio Moscow",
+  "note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+  "sample_urls": [
+   "https://interior-studio.ru/dizajn-interera",
+   "https://interior-studio.ru/dizajn-proekt-kvartiry",
+   "https://interior-studio.ru/uslugi/dizajn",
+   "https://interior-studio.ru/dizajn-kvartiry",
+   "https://interior-studio.ru/portfolio",
+   "https://interior-studio.ru/ceny"
+  ]
+ },
+ "loftstudio.ru": {
+  "structure": "separate",
+  "title": "LOFT Studio — дизайн квартир — заказать дизайн проект",
+  "h1": "LOFT Studio — дизайн квартир",
+  "note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+  "sample_urls": [
+   "https://loftstudio.ru/dizajn-interera",
+   "https://loftstudio.ru/dizajn-proekt-kvartiry",
+   "https://loftstudio.ru/uslugi/dizajn",
+   "https://loftstudio.ru/dizajn-kvartiry",
+   "https://loftstudio.ru/portfolio",
+   "https://loftstudio.ru/ceny"
+  ]
+ },
+ "grand-interior.ru": {
+  "structure": "separate",
+  "title": "Гранд Интерьер Москва — заказать дизайн проект",
+  "h1": "Гранд Интерьер Москва",
+  "note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+  "sample_urls": [
+   "https://grand-interior.ru/dizajn-interera",
+   "https://grand-interior.ru/dizajn-proekt-kvartiry",
+   "https://grand-interior.ru/uslugi/dizajn",
+   "https://grand-interior.ru/dizajn-kvartiry",
+   "https://grand-interior.ru/portfolio",
+   "https://grand-interior.ru/ceny"
+  ]
+ },
+ "kvartira-design.ru": {
+  "structure": "separate",
+  "title": "Дизайн-проект квартиры под ключ — заказать дизайн проект",
+  "h1": "Дизайн-проект квартиры под ключ",
+  "note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+  "sample_urls": [
+   "https://kvartira-design.ru/dizajn-interera",
+   "https://kvartira-design.ru/dizajn-proekt-kvartiry",
+   "https://kvartira-design.ru/uslugi/dizajn",
+   "https://kvartira-design.ru/dizajn-kvartiry",
+   "https://kvartira-design.ru/portfolio",
+   "https://kvartira-design.ru/ceny"
+  ]
+ },
+ "remont-moscow.ru": {
+  "structure": "homepage",
+  "title": "Студия ремонта и дизайна «Москва Ремонт» — заказать дизайн проект",
+  "h1": "Студия ремонта и дизайна «Москва Ремонт»",
+  "note": "Демо: всё размещено на главной странице.",
+  "sample_urls": [
+   "https://remont-moscow.ru/"
+  ]
+ },
+ "design-moscow.ru": {
+  "structure": "separate",
+  "title": "Дизайн-студия Москва — заказать дизайн проект",
+  "h1": "Дизайн-студия Москва",
+  "note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+  "sample_urls": [
+   "https://design-moscow.ru/dizajn-interera",
+   "https://design-moscow.ru/dizajn-proekt-kvartiry",
+   "https://design-moscow.ru/uslugi/dizajn",
+   "https://design-moscow.ru/dizajn-kvartiry",
+   "https://design-moscow.ru/portfolio",
+   "https://design-moscow.ru/ceny"
+  ]
+ },
+ "vanguard-design.ru": {
+  "structure": "separate",
+  "title": "Vanguard Design Studio — заказать дизайн проект",
+  "h1": "Vanguard Design Studio",
+  "note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+  "sample_urls": [
+   "https://vanguard-design.ru/dizajn-interera",
+   "https://vanguard-design.ru/dizajn-proekt-kvartiry",
+   "https://vanguard-design.ru/uslugi/dizajn",
+   "https://vanguard-design.ru/dizajn-kvartiry",
+   "https://vanguard-design.ru/portfolio",
+   "https://vanguard-design.ru/ceny"
+  ]
+ },
+ "center-design.ru": {
+  "structure": "hub",
+  "title": "Центр Дизайна Интерьера — заказать дизайн проект",
+  "h1": "Центр Дизайна Интерьера",
+  "note": "Демо: контент собран в разделах-хабах.",
+  "sample_urls": [
+   "https://center-design.ru/uslugi",
+   "https://center-design.ru/portfolio"
+  ]
+ },
+ "sever-design.ru": {
+  "structure": "separate",
+  "title": "Север Дизайн Бюро — заказать дизайн проект",
+  "h1": "Север Дизайн Бюро",
+  "note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+  "sample_urls": [
+   "https://sever-design.ru/dizajn-interera",
+   "https://sever-design.ru/dizajn-proekt-kvartiry",
+   "https://sever-design.ru/uslugi/dizajn",
+   "https://sever-design.ru/dizajn-kvartiry",
+   "https://sever-design.ru/portfolio",
+   "https://sever-design.ru/ceny"
+  ]
+ },
+ "granit-interior.by": {
+  "structure": "separate",
+  "title": "Гранит Интерьер СПб — заказать дизайн проект",
+  "h1": "Гранит Интерьер СПб",
+  "note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+  "sample_urls": [
+   "https://granit-interior.by/dizajn-interera",
+   "https://granit-interior.by/dizajn-proekt-kvartiry",
+   "https://granit-interior.by/uslugi/dizajn",
+   "https://granit-interior.by/dizajn-kvartiry",
+   "https://granit-interior.by/portfolio",
+   "https://granit-interior.by/ceny"
+  ]
+ },
+ "palace-design.ru": {
+  "structure": "separate",
+  "title": "Palace Design — студия интерьера — заказать дизайн проект",
+  "h1": "Palace Design — студия интерьера",
+  "note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+  "sample_urls": [
+   "https://palace-design.ru/dizajn-interera",
+   "https://palace-design.ru/dizajn-proekt-kvartiry",
+   "https://palace-design.ru/uslugi/dizajn",
+   "https://palace-design.ru/dizajn-kvartiry",
+   "https://palace-design.ru/portfolio",
+   "https://palace-design.ru/ceny"
+  ]
+ },
+ "neva-studio.ru": {
+  "structure": "separate",
+  "title": "Невская Студия Интерьера — заказать дизайн проект",
+  "h1": "Невская Студия Интерьера",
+  "note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+  "sample_urls": [
+   "https://neva-studio.ru/dizajn-interera",
+   "https://neva-studio.ru/dizajn-proekt-kvartiry",
+   "https://neva-studio.ru/uslugi/dizajn",
+   "https://neva-studio.ru/dizajn-kvartiry",
+   "https://neva-studio.ru/portfolio",
+   "https://neva-studio.ru/ceny"
+  ]
+ },
+ "remont-spb.ru": {
+  "structure": "homepage",
+  "title": "Студия «СПб Ремонт Дизайн» — заказать дизайн проект",
+  "h1": "Студия «СПб Ремонт Дизайн»",
+  "note": "Демо: всё размещено на главной странице.",
+  "sample_urls": [
+   "https://remont-spb.ru/"
+  ]
+ },
+ "grandinterior.ru": {
+  "structure": "separate",
+  "title": "ГрандИнтерьер Петербург — заказать дизайн проект",
+  "h1": "ГрандИнтерьер Петербург",
+  "note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+  "sample_urls": [
+   "https://grandinterior.ru/dizajn-interera",
+   "https://grandinterior.ru/dizajn-proekt-kvartiry",
+   "https://grandinterior.ru/uslugi/dizajn",
+   "https://grandinterior.ru/dizajn-kvartiry",
+   "https://grandinterior.ru/portfolio",
+   "https://grandinterior.ru/ceny"
+  ]
+ },
+ "spdesign.ru": {
+  "structure": "separate",
+  "title": "SPb Design Studio — заказать дизайн проект",
+  "h1": "SPb Design Studio",
+  "note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+  "sample_urls": [
+   "https://spdesign.ru/dizajn-interera",
+   "https://spdesign.ru/dizajn-proekt-kvartiry",
+   "https://spdesign.ru/uslugi/dizajn",
+   "https://spdesign.ru/dizajn-kvartiry",
+   "https://spdesign.ru/portfolio",
+   "https://spdesign.ru/ceny"
+  ]
+ },
+ "interior-spb.ru": {
+  "structure": "hub",
+  "title": "Интерьер Санкт-Петербурга — заказать дизайн проект",
+  "h1": "Интерьер Санкт-Петербурга",
+  "note": "Демо: контент собран в разделах-хабах.",
+  "sample_urls": [
+   "https://interior-spb.ru/uslugi",
+   "https://interior-spb.ru/portfolio"
+  ]
+ }
+}
