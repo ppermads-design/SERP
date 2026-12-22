@@ -28,6 +28,7 @@ def fetch(cfg: PipelineConfig) -> tuple[list[SerpItem], SourceReport]:
             domain=r.get("domain", ""),
         )
         for r in raw.get("results", [])
+        if int(r["position"]) <= cfg.depth   # та же семантика глубины, что у живых источников
     ]
     report = SourceReport(source="demo", ok=True, fetched=len(items))
     report.notes.append(

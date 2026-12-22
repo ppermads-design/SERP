@@ -12,6 +12,11 @@
 <error code="500">Выполните перезапрос</error> — это просьба повторить,
 а не отказ. Здесь есть ретрай; при неудаче запрос честно уходит в
 fetch_failed, а не в выдачу «пусто».
+
+Бюджет обращений: жёсткий лимит `xmlriver.max_requests` (по умолчанию 50)
+на прогон. Каждый HTTP-запрос, включая ретраи, — одно обращение. При
+исчерпании лимита оставшиеся запросы помечаются `budget_limit_N` в
+fetch_failed (не «пустая выдача»), частично собранные пары сохраняются.
 """
 from __future__ import annotations
 
@@ -27,6 +32,37 @@ from .base import SourceReport, SerpItem, normalize_items
 _ERR_RE = re.compile(r'<error code="(\d+)">(.*?)</error>', re.S)
 _URL_RE = re.compile(r"<url>(.*?)</url>", re.S)
 _TITLE_RE = re.compile(r"<title>(.*?)</title>", re.S)
+
+
+class BudgetExhausted(Exception):
+    """Лимит обращений XMLRiver исчерпан (см. xmlriver.max_requests)."""
+
+
+def new_budget(cfg: PipelineConfig) -> dict:
+    """Счётчик обращений на прогон.
+
+    max > 0 — лимит; max == 0 — без лимита. Один слот = один HTTP-запрос
+    (включая повторные попытки). Бюджет общий между движками yandex/google,
+    если передаётся один и тот же объект (режим auto).
+    """
+    try:
+        mx = int(cfg.xmlriver.get("max_requests", 50))
+    except (TypeError, ValueError):
+        mx = 50
+    return {"max": max(0, mx), "used": 0}
+
+
+def _exhausted(budget: dict | None) -> bool:
+    return bool(budget and budget["max"] > 0 and budget["used"] >= budget["max"])
+
+
+def _take(budget: dict | None) -> None:
+    """Взять один слот; бросает BudgetExhausted при исчерпании лимита."""
+    if budget is None:
+        return
+    if budget["max"] > 0 and budget["used"] >= budget["max"]:
+        raise BudgetExhausted
+    budget["used"] += 1
 
 
 def have_keys() -> bool:
@@ -45,11 +81,17 @@ def _strip_multi(raw: list[str]) -> list[str]:
     return [_strip_cdata(x) for x in raw]
 
 
-def _fetch_page(endpoint: str, params: dict, retries: int) -> list[tuple[str, str]] | None:
-    """Одна страница выдачи. None = не удалось получить (НЕ «пусто в выдаче»)."""
+def _fetch_page(endpoint: str, params: dict, retries: int,
+                budget: dict | None = None) -> list[tuple[str, str]] | None:
+    """Одна страница выдачи. None = не удалось получить (НЕ «пусто в выдаче»).
+
+    Каждая HTTP-попытка (включая ретраи) снимает слот бюджета обращений;
+    при исчерпании — BudgetExhausted.
+    """
     qs = urllib.parse.urlencode({k: v for k, v in params.items() if v not in (None, "")})
     url = f"{endpoint}?{qs}"
     for attempt in range(retries):
+        _take(budget)
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "serp-pipeline/1.0"})
             with urllib.request.urlopen(req, timeout=60) as resp:
@@ -75,12 +117,15 @@ def _fetch_page(endpoint: str, params: dict, retries: int) -> list[tuple[str, st
 
 
 def fetch(cfg: PipelineConfig, engine: str = "yandex",
-          only: list[dict] | None = None) -> tuple[list[SerpItem], SourceReport]:
+          only: list[dict] | None = None,
+          budget: dict | None = None) -> tuple[list[SerpItem], SourceReport]:
     """Сбор через XMLRiver.
 
     engine: "yandex" | "google".
     only: список {"query", "region"} — если задан, собираем только эти пары
     (используется фолбэком режима auto).
+    budget: общий счётчик обращений (см. new_budget); если None — создаётся
+    свой на этот вызов с лимитом cfg.xmlriver.max_requests.
     """
     report = SourceReport(source=f"xmlriver_{engine}")
     if not have_keys():
@@ -89,6 +134,12 @@ def fetch(cfg: PipelineConfig, engine: str = "yandex",
             "XMLRiver: не заданы XMLRIVER_USER / XMLRIVER_KEY — сбор невозможен."
         )
         return [], report
+
+    if budget is None:
+        budget = new_budget(cfg)
+    limit = budget["max"]
+    budget_failed = 0
+    partial_pairs = 0
 
     user = os.environ["XMLRIVER_USER"].strip()
     key = os.environ["XMLRIVER_KEY"].strip()
@@ -111,6 +162,13 @@ def fetch(cfg: PipelineConfig, engine: str = "yandex",
 
     items: list[SerpItem] = []
     for query, region_id in pairs:
+        # лимит исчерпан — оставшиеся пары честно помечаем, не трогая сеть
+        if _exhausted(budget):
+            report.fetch_failed.append(
+                {"query": query, "region": region_id,
+                 "reason": f"budget_limit_{limit}", "engine": engine})
+            budget_failed += 1
+            continue
         region = cfg.region_by_id(region_id)
         if region is None:
             report.fetch_failed.append(
@@ -127,7 +185,19 @@ def fetch(cfg: PipelineConfig, engine: str = "yandex",
         for p in range(pages):
             params = {"user": user, "key": key, "query": query,
                       "groupby": groupby, "page": p, **geo}
-            res = _fetch_page(endpoint, params, retries)
+            try:
+                res = _fetch_page(endpoint, params, retries, budget)
+            except BudgetExhausted:
+                # лимит упал посреди пары: накопленное сохраняем,
+                # пару помечаем только если данных нет вообще
+                if not got_page:
+                    report.fetch_failed.append(
+                        {"query": query, "region": region_id,
+                         "reason": f"budget_limit_{limit}", "engine": engine})
+                    budget_failed += 1
+                else:
+                    partial_pairs += 1
+                break
             if res is None:
                 report.fetch_failed.append(
                     {"query": query, "region": region_id,
@@ -144,6 +214,14 @@ def fetch(cfg: PipelineConfig, engine: str = "yandex",
             time.sleep(0.2)
         if got_page:
             report.fetched += 1
+
+    if limit > 0:
+        report.notes.append(
+            f"Бюджет XMLRiver: {budget['used']}/{limit} обращений; "
+            f"пар без данных из-за лимита: {budget_failed}"
+            + (f", пар с неполной глубиной: {partial_pairs}" if partial_pairs else "")
+            + ("" if budget_failed or partial_pairs else " (лимит не достигнут)")
+        )
 
     if engine == "google" and any(getattr(r, "google_loc", None) is None for r in cfg.regions):
         report.notes.append(

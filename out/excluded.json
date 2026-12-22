@@ -36,24 +36,6 @@
   "position": 10
  },
  {
-  "url": "https://yandex.ru/maps/?text=дизайн+студия+интерьера&lr=",
-  "domain": "yandex.ru",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "дизайн студия интерьера",
-  "region": "brest",
-  "position": 17
- },
- {
-  "url": "https://kufar.by/",
-  "domain": "kufar.by",
-  "category": "marketplace",
-  "label": "Маркетплейс",
-  "query": "дизайн студия интерьера",
-  "region": "brest",
-  "position": 19
- },
- {
   "url": "https://2gis.by/search/дизайн-студия%20интерьера",
   "domain": "2gis.by",
   "category": "maps",
@@ -79,33 +61,6 @@
   "query": "дизайн-студия интерьера",
   "region": "brest",
   "position": 9
- },
- {
-  "url": "https://kufar.by/",
-  "domain": "kufar.by",
-  "category": "marketplace",
-  "label": "Маркетплейс",
-  "query": "дизайн-студия интерьера",
-  "region": "brest",
-  "position": 14
- },
- {
-  "url": "https://2gis.by/search/дизайн-студия%20интерьера",
-  "domain": "2gis.by",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "дизайн-студия интерьера",
-  "region": "brest",
-  "position": 19
- },
- {
-  "url": "https://yandex.ru/maps/?text=дизайн-студия+интерьера&lr=",
-  "domain": "yandex.ru",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "дизайн-студия интерьера",
-  "region": "brest",
-  "position": 20
  },
  {
   "url": "https://2gis.by/search/заказать%20дизайн%20проект%20квартиры",
@@ -144,24 +99,6 @@
   "position": 10
  },
  {
-  "url": "https://2gis.by/search/заказать%20дизайн%20проект%20квартиры",
-  "domain": "2gis.by",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "заказать дизайн проект квартиры",
-  "region": "brest",
-  "position": 11
- },
- {
-  "url": "https://yell.by/search?query=заказать+дизайн+проект+квартиры",
-  "domain": "yell.by",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "заказать дизайн проект квартиры",
-  "region": "brest",
-  "position": 20
- },
- {
   "url": "https://yell.by/search?query=дизайн+интерьера+квартир+под+ключ",
   "domain": "yell.by",
   "category": "maps",
@@ -180,42 +117,6 @@
   "position": 10
  },
  {
-  "url": "https://2gis.by/search/дизайн%20интерьера%20квартир%20под%20ключ",
-  "domain": "2gis.by",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "дизайн интерьера квартир под ключ",
-  "region": "brest",
-  "position": 13
- },
- {
-  "url": "https://kufar.by/",
-  "domain": "kufar.by",
-  "category": "marketplace",
-  "label": "Маркетплейс",
-  "query": "дизайн интерьера квартир под ключ",
-  "region": "brest",
-  "position": 14
- },
- {
-  "url": "https://yell.by/search?query=дизайн+интерьера+квартир+под+ключ",
-  "domain": "yell.by",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "дизайн интерьера квартир под ключ",
-  "region": "brest",
-  "position": 16
- },
- {
-  "url": "https://yandex.ru/maps/?text=дизайн+интерьера+квартир+под+ключ&lr=",
-  "domain": "yandex.ru",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "дизайн интерьера квартир под ключ",
-  "region": "brest",
-  "position": 19
- },
- {
   "url": "https://kufar.by/",
   "domain": "kufar.by",
   "category": "marketplace",
@@ -232,42 +133,6 @@
   "query": "студия дизайна интерьера заказать",
   "region": "brest",
   "position": 9
- },
- {
-  "url": "https://yandex.ru/maps/?text=студия+дизайна+интерьера+заказать&lr=",
-  "domain": "yandex.ru",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "студия дизайна интерьера заказать",
-  "region": "brest",
-  "position": 12
- },
- {
-  "url": "https://yell.by/search?query=студия+дизайна+интерьера+заказать",
-  "domain": "yell.by",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "студия дизайна интерьера заказать",
-  "region": "brest",
-  "position": 15
- },
- {
-  "url": "https://kufar.by/",
-  "domain": "kufar.by",
-  "category": "marketplace",
-  "label": "Маркетплейс",
-  "query": "студия дизайна интерьера заказать",
-  "region": "brest",
-  "position": 18
- },
- {
-  "url": "https://2gis.by/search/студия%20дизайна%20интерьера%20заказать",
-  "domain": "2gis.by",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "студия дизайна интерьера заказать",
-  "region": "brest",
-  "position": 19
  },
  {
   "url": "https://2gis.by/search/проект%20интерьера%20квартиры%20цена",
@@ -306,24 +171,6 @@
   "position": 10
  },
  {
-  "url": "https://2gis.by/search/проект%20интерьера%20квартиры%20цена",
-  "domain": "2gis.by",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "проект интерьера квартиры цена",
-  "region": "brest",
-  "position": 12
- },
- {
-  "url": "https://yandex.ru/maps/?text=проект+интерьера+квартиры+цена&lr=",
-  "domain": "yandex.ru",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "проект интерьера квартиры цена",
-  "region": "brest",
-  "position": 16
- },
- {
   "url": "https://kufar.by/",
   "domain": "kufar.by",
   "category": "marketplace",
@@ -360,24 +207,6 @@
   "position": 7
  },
  {
-  "url": "https://kufar.by/",
-  "domain": "kufar.by",
-  "category": "marketplace",
-  "label": "Маркетплейс",
-  "query": "интерьерное проектирование на заказ",
-  "region": "brest",
-  "position": 14
- },
- {
-  "url": "https://yandex.ru/maps/?text=интерьерное+проектирование+на+заказ&lr=",
-  "domain": "yandex.ru",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "интерьерное проектирование на заказ",
-  "region": "brest",
-  "position": 19
- },
- {
   "url": "https://2gis.by/search/сделать%20дизайн%20проект%20квартиры",
   "domain": "2gis.by",
   "category": "maps",
@@ -394,42 +223,6 @@
   "query": "сделать дизайн проект квартиры",
   "region": "brest",
   "position": 9
- },
- {
-  "url": "https://yandex.ru/maps/?text=сделать+дизайн+проект+квартиры&lr=",
-  "domain": "yandex.ru",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "сделать дизайн проект квартиры",
-  "region": "brest",
-  "position": 11
- },
- {
-  "url": "https://yell.by/search?query=сделать+дизайн+проект+квартиры",
-  "domain": "yell.by",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "сделать дизайн проект квартиры",
-  "region": "brest",
-  "position": 13
- },
- {
-  "url": "https://2gis.by/search/сделать%20дизайн%20проект%20квартиры",
-  "domain": "2gis.by",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "сделать дизайн проект квартиры",
-  "region": "brest",
-  "position": 14
- },
- {
-  "url": "https://kufar.by/",
-  "domain": "kufar.by",
-  "category": "marketplace",
-  "label": "Маркетплейс",
-  "query": "сделать дизайн проект квартиры",
-  "region": "brest",
-  "position": 19
  },
  {
   "url": "https://yandex.ru/maps/?text=дизайн+студия+интерьера&lr=",
@@ -468,15 +261,6 @@
   "position": 10
  },
  {
-  "url": "https://yandex.ru/maps/?text=дизайн+студия+интерьера&lr=",
-  "domain": "yandex.ru",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "дизайн студия интерьера",
-  "region": "minsk",
-  "position": 15
- },
- {
   "url": "https://yell.by/search?query=дизайн-студия+интерьера",
   "domain": "yell.by",
   "category": "maps",
@@ -493,33 +277,6 @@
   "query": "дизайн-студия интерьера",
   "region": "minsk",
   "position": 5
- },
- {
-  "url": "https://yandex.ru/maps/?text=дизайн-студия+интерьера&lr=",
-  "domain": "yandex.ru",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "дизайн-студия интерьера",
-  "region": "minsk",
-  "position": 16
- },
- {
-  "url": "https://onliner.by/sdcard?query=дизайн-студия+интерьера",
-  "domain": "onliner.by",
-  "category": "marketplace",
-  "label": "Маркетплейс",
-  "query": "дизайн-студия интерьера",
-  "region": "minsk",
-  "position": 18
- },
- {
-  "url": "https://yell.by/search?query=дизайн-студия+интерьера",
-  "domain": "yell.by",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "дизайн-студия интерьера",
-  "region": "minsk",
-  "position": 19
  },
  {
   "url": "https://onliner.by/sdcard?query=заказать+дизайн+проект+квартиры",
@@ -540,33 +297,6 @@
   "position": 10
  },
  {
-  "url": "https://yandex.ru/maps/?text=заказать+дизайн+проект+квартиры&lr=",
-  "domain": "yandex.ru",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "заказать дизайн проект квартиры",
-  "region": "minsk",
-  "position": 11
- },
- {
-  "url": "https://2gis.by/search/заказать%20дизайн%20проект%20квартиры",
-  "domain": "2gis.by",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "заказать дизайн проект квартиры",
-  "region": "minsk",
-  "position": 14
- },
- {
-  "url": "https://onliner.by/sdcard?query=заказать+дизайн+проект+квартиры",
-  "domain": "onliner.by",
-  "category": "marketplace",
-  "label": "Маркетплейс",
-  "query": "заказать дизайн проект квартиры",
-  "region": "minsk",
-  "position": 20
- },
- {
   "url": "https://onliner.by/sdcard?query=дизайн+интерьера+квартир+под+ключ",
   "domain": "onliner.by",
   "category": "marketplace",
@@ -583,33 +313,6 @@
   "query": "дизайн интерьера квартир под ключ",
   "region": "minsk",
   "position": 6
- },
- {
-  "url": "https://yell.by/search?query=дизайн+интерьера+квартир+под+ключ",
-  "domain": "yell.by",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "дизайн интерьера квартир под ключ",
-  "region": "minsk",
-  "position": 13
- },
- {
-  "url": "https://yandex.ru/maps/?text=дизайн+интерьера+квартир+под+ключ&lr=",
-  "domain": "yandex.ru",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "дизайн интерьера квартир под ключ",
-  "region": "minsk",
-  "position": 14
- },
- {
-  "url": "https://onliner.by/sdcard?query=дизайн+интерьера+квартир+под+ключ",
-  "domain": "onliner.by",
-  "category": "marketplace",
-  "label": "Маркетплейс",
-  "query": "дизайн интерьера квартир под ключ",
-  "region": "minsk",
-  "position": 17
  },
  {
   "url": "https://yell.by/search?query=студия+дизайна+интерьера+заказать",
@@ -630,33 +333,6 @@
   "position": 6
  },
  {
-  "url": "https://yandex.ru/maps/?text=студия+дизайна+интерьера+заказать&lr=",
-  "domain": "yandex.ru",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "студия дизайна интерьера заказать",
-  "region": "minsk",
-  "position": 11
- },
- {
-  "url": "https://onliner.by/sdcard?query=студия+дизайна+интерьера+заказать",
-  "domain": "onliner.by",
-  "category": "marketplace",
-  "label": "Маркетплейс",
-  "query": "студия дизайна интерьера заказать",
-  "region": "minsk",
-  "position": 16
- },
- {
-  "url": "https://yell.by/search?query=студия+дизайна+интерьера+заказать",
-  "domain": "yell.by",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "студия дизайна интерьера заказать",
-  "region": "minsk",
-  "position": 19
- },
- {
   "url": "https://onliner.by/sdcard?query=проект+интерьера+квартиры+цена",
   "domain": "onliner.by",
   "category": "marketplace",
@@ -664,42 +340,6 @@
   "query": "проект интерьера квартиры цена",
   "region": "minsk",
   "position": 8
- },
- {
-  "url": "https://2gis.by/search/проект%20интерьера%20квартиры%20цена",
-  "domain": "2gis.by",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "проект интерьера квартиры цена",
-  "region": "minsk",
-  "position": 11
- },
- {
-  "url": "https://yell.by/search?query=проект+интерьера+квартиры+цена",
-  "domain": "yell.by",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "проект интерьера квартиры цена",
-  "region": "minsk",
-  "position": 12
- },
- {
-  "url": "https://yandex.ru/maps/?text=проект+интерьера+квартиры+цена&lr=",
-  "domain": "yandex.ru",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "проект интерьера квартиры цена",
-  "region": "minsk",
-  "position": 17
- },
- {
-  "url": "https://onliner.by/sdcard?query=проект+интерьера+квартиры+цена",
-  "domain": "onliner.by",
-  "category": "marketplace",
-  "label": "Маркетплейс",
-  "query": "проект интерьера квартиры цена",
-  "region": "minsk",
-  "position": 20
  },
  {
   "url": "https://yandex.ru/maps/?text=интерьерное+проектирование+на+заказ&lr=",
@@ -729,24 +369,6 @@
   "position": 10
  },
  {
-  "url": "https://yell.by/search?query=интерьерное+проектирование+на+заказ",
-  "domain": "yell.by",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "интерьерное проектирование на заказ",
-  "region": "minsk",
-  "position": 14
- },
- {
-  "url": "https://yandex.ru/maps/?text=интерьерное+проектирование+на+заказ&lr=",
-  "domain": "yandex.ru",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "интерьерное проектирование на заказ",
-  "region": "minsk",
-  "position": 17
- },
- {
   "url": "https://yandex.ru/maps/?text=сделать+дизайн+проект+квартиры&lr=",
   "domain": "yandex.ru",
   "category": "maps",
@@ -763,33 +385,6 @@
   "query": "сделать дизайн проект квартиры",
   "region": "minsk",
   "position": 10
- },
- {
-  "url": "https://2gis.by/search/сделать%20дизайн%20проект%20квартиры",
-  "domain": "2gis.by",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "сделать дизайн проект квартиры",
-  "region": "minsk",
-  "position": 11
- },
- {
-  "url": "https://yell.by/search?query=сделать+дизайн+проект+квартиры",
-  "domain": "yell.by",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "сделать дизайн проект квартиры",
-  "region": "minsk",
-  "position": 14
- },
- {
-  "url": "https://yandex.ru/maps/?text=сделать+дизайн+проект+квартиры&lr=",
-  "domain": "yandex.ru",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "сделать дизайн проект квартиры",
-  "region": "minsk",
-  "position": 19
  },
  {
   "url": "https://biglion.ru/",
@@ -826,24 +421,6 @@
   "query": "дизайн студия интерьера",
   "region": "moscow",
   "position": 10
- },
- {
-  "url": "https://profi.ru/",
-  "domain": "profi.ru",
-  "category": "intermediary",
-  "label": "Посредник/платформа услуг",
-  "query": "дизайн студия интерьера",
-  "region": "moscow",
-  "position": 11
- },
- {
-  "url": "https://yell.ru/search?query=дизайн+студия+интерьера",
-  "domain": "yell.ru",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "дизайн студия интерьера",
-  "region": "moscow",
-  "position": 12
  },
  {
   "url": "https://cian.ru/",
@@ -891,15 +468,6 @@
   "position": 8
  },
  {
-  "url": "https://yell.ru/search?query=дизайн-студия+интерьера",
-  "domain": "yell.ru",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "дизайн-студия интерьера",
-  "region": "moscow",
-  "position": 19
- },
- {
   "url": "https://profi.ru/",
   "domain": "profi.ru",
   "category": "intermediary",
@@ -925,33 +493,6 @@
   "query": "заказать дизайн проект квартиры",
   "region": "moscow",
   "position": 7
- },
- {
-  "url": "https://yell.ru/search?query=заказать+дизайн+проект+квартиры",
-  "domain": "yell.ru",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "заказать дизайн проект квартиры",
-  "region": "moscow",
-  "position": 12
- },
- {
-  "url": "https://market.yandex.ru/search?text=заказать+дизайн+проект+квартиры",
-  "domain": "market.yandex.ru",
-  "category": "marketplace",
-  "label": "Маркетплейс",
-  "query": "заказать дизайн проект квартиры",
-  "region": "moscow",
-  "position": 15
- },
- {
-  "url": "https://tiu.ru/",
-  "domain": "tiu.ru",
-  "category": "aggregator",
-  "label": "Агрегатор/каталог",
-  "query": "заказать дизайн проект квартиры",
-  "region": "moscow",
-  "position": 18
  },
  {
   "url": "https://tiu.ru/",
@@ -990,24 +531,6 @@
   "position": 9
  },
  {
-  "url": "https://dzen.ru/search?text=дизайн+интерьера+квартир+под+ключ",
-  "domain": "dzen.ru",
-  "category": "media",
-  "label": "Медиа/UGC/отзывы",
-  "query": "дизайн интерьера квартир под ключ",
-  "region": "moscow",
-  "position": 16
- },
- {
-  "url": "https://avito.ru/",
-  "domain": "avito.ru",
-  "category": "intermediary",
-  "label": "Посредник/платформа услуг",
-  "query": "дизайн интерьера квартир под ключ",
-  "region": "moscow",
-  "position": 18
- },
- {
   "url": "https://cian.ru/",
   "domain": "cian.ru",
   "category": "aggregator",
@@ -1042,24 +565,6 @@
   "query": "студия дизайна интерьера заказать",
   "region": "moscow",
   "position": 7
- },
- {
-  "url": "https://yell.ru/search?query=студия+дизайна+интерьера+заказать",
-  "domain": "yell.ru",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "студия дизайна интерьера заказать",
-  "region": "moscow",
-  "position": 17
- },
- {
-  "url": "https://avito.ru/",
-  "domain": "avito.ru",
-  "category": "intermediary",
-  "label": "Посредник/платформа услуг",
-  "query": "студия дизайна интерьера заказать",
-  "region": "moscow",
-  "position": 18
  },
  {
   "url": "https://cian.ru/",
@@ -1105,15 +610,6 @@
   "query": "проект интерьера квартиры цена",
   "region": "moscow",
   "position": 10
- },
- {
-  "url": "https://market.yandex.ru/search?text=проект+интерьера+квартиры+цена",
-  "domain": "market.yandex.ru",
-  "category": "marketplace",
-  "label": "Маркетплейс",
-  "query": "проект интерьера квартиры цена",
-  "region": "moscow",
-  "position": 20
  },
  {
   "url": "https://dzen.ru/search?text=интерьерное+проектирование+на+заказ",
@@ -1156,24 +652,6 @@
   "domain": "avito.ru",
   "category": "intermediary",
   "label": "Посредник/платформа услуг",
-  "query": "интерьерное проектирование на заказ",
-  "region": "moscow",
-  "position": 17
- },
- {
-  "url": "https://market.yandex.ru/search?text=интерьерное+проектирование+на+заказ",
-  "domain": "market.yandex.ru",
-  "category": "marketplace",
-  "label": "Маркетплейс",
-  "query": "интерьерное проектирование на заказ",
-  "region": "moscow",
-  "position": 20
- },
- {
-  "url": "https://avito.ru/",
-  "domain": "avito.ru",
-  "category": "intermediary",
-  "label": "Посредник/платформа услуг",
   "query": "сделать дизайн проект квартиры",
   "region": "moscow",
   "position": 1
@@ -1186,42 +664,6 @@
   "query": "сделать дизайн проект квартиры",
   "region": "moscow",
   "position": 3
- },
- {
-  "url": "https://market.yandex.ru/search?text=сделать+дизайн+проект+квартиры",
-  "domain": "market.yandex.ru",
-  "category": "marketplace",
-  "label": "Маркетплейс",
-  "query": "сделать дизайн проект квартиры",
-  "region": "moscow",
-  "position": 11
- },
- {
-  "url": "https://yell.ru/search?query=сделать+дизайн+проект+квартиры",
-  "domain": "yell.ru",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "сделать дизайн проект квартиры",
-  "region": "moscow",
-  "position": 16
- },
- {
-  "url": "https://tiu.ru/",
-  "domain": "tiu.ru",
-  "category": "aggregator",
-  "label": "Агрегатор/каталог",
-  "query": "сделать дизайн проект квартиры",
-  "region": "moscow",
-  "position": 17
- },
- {
-  "url": "https://biglion.ru/",
-  "domain": "biglion.ru",
-  "category": "discount",
-  "label": "Площадка скидок/купонов",
-  "query": "сделать дизайн проект квартиры",
-  "region": "moscow",
-  "position": 18
  },
  {
   "url": "https://2gis.ru/search/дизайн%20студия%20интерьера",
@@ -1251,33 +693,6 @@
   "position": 9
  },
  {
-  "url": "https://remontnik.ru/",
-  "domain": "remontnik.ru",
-  "category": "intermediary",
-  "label": "Посредник/платформа услуг",
-  "query": "дизайн студия интерьера",
-  "region": "spb",
-  "position": 12
- },
- {
-  "url": "https://yell.ru/search?query=дизайн+студия+интерьера",
-  "domain": "yell.ru",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "дизайн студия интерьера",
-  "region": "spb",
-  "position": 13
- },
- {
-  "url": "https://www.youtube.com/results?search_query=дизайн+студия+интерьера",
-  "domain": "youtube.com",
-  "category": "media",
-  "label": "Медиа/UGC/отзывы",
-  "query": "дизайн студия интерьера",
-  "region": "spb",
-  "position": 19
- },
- {
   "url": "https://2gis.ru/search/дизайн-студия%20интерьера",
   "domain": "2gis.ru",
   "category": "maps",
@@ -1294,42 +709,6 @@
   "query": "дизайн-студия интерьера",
   "region": "spb",
   "position": 8
- },
- {
-  "url": "https://www.youtube.com/results?search_query=дизайн-студия+интерьера",
-  "domain": "youtube.com",
-  "category": "media",
-  "label": "Медиа/UGC/отзывы",
-  "query": "дизайн-студия интерьера",
-  "region": "spb",
-  "position": 12
- },
- {
-  "url": "https://remontnik.ru/",
-  "domain": "remontnik.ru",
-  "category": "intermediary",
-  "label": "Посредник/платформа услуг",
-  "query": "дизайн-студия интерьера",
-  "region": "spb",
-  "position": 13
- },
- {
-  "url": "https://yell.ru/search?query=дизайн-студия+интерьера",
-  "domain": "yell.ru",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "дизайн-студия интерьера",
-  "region": "spb",
-  "position": 17
- },
- {
-  "url": "https://avito.ru/",
-  "domain": "avito.ru",
-  "category": "intermediary",
-  "label": "Посредник/платформа услуг",
-  "query": "дизайн-студия интерьера",
-  "region": "spb",
-  "position": 20
  },
  {
   "url": "https://www.youtube.com/results?search_query=заказать+дизайн+проект+квартиры",
@@ -1368,24 +747,6 @@
   "position": 8
  },
  {
-  "url": "https://remontnik.ru/",
-  "domain": "remontnik.ru",
-  "category": "intermediary",
-  "label": "Посредник/платформа услуг",
-  "query": "заказать дизайн проект квартиры",
-  "region": "spb",
-  "position": 11
- },
- {
-  "url": "https://2gis.ru/search/заказать%20дизайн%20проект%20квартиры",
-  "domain": "2gis.ru",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "заказать дизайн проект квартиры",
-  "region": "spb",
-  "position": 19
- },
- {
   "url": "https://2gis.ru/search/дизайн%20интерьера%20квартир%20под%20ключ",
   "domain": "2gis.ru",
   "category": "maps",
@@ -1422,24 +783,6 @@
   "position": 10
  },
  {
-  "url": "https://yell.ru/search?query=дизайн+интерьера+квартир+под+ключ",
-  "domain": "yell.ru",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "дизайн интерьера квартир под ключ",
-  "region": "spb",
-  "position": 18
- },
- {
-  "url": "https://avito.ru/",
-  "domain": "avito.ru",
-  "category": "intermediary",
-  "label": "Посредник/платформа услуг",
-  "query": "дизайн интерьера квартир под ключ",
-  "region": "spb",
-  "position": 19
- },
- {
   "url": "https://avito.ru/",
   "domain": "avito.ru",
   "category": "intermediary",
@@ -1467,33 +810,6 @@
   "position": 7
  },
  {
-  "url": "https://yell.ru/search?query=студия+дизайна+интерьера+заказать",
-  "domain": "yell.ru",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "студия дизайна интерьера заказать",
-  "region": "spb",
-  "position": 16
- },
- {
-  "url": "https://www.youtube.com/results?search_query=студия+дизайна+интерьера+заказать",
-  "domain": "youtube.com",
-  "category": "media",
-  "label": "Медиа/UGC/отзывы",
-  "query": "студия дизайна интерьера заказать",
-  "region": "spb",
-  "position": 18
- },
- {
-  "url": "https://2gis.ru/search/студия%20дизайна%20интерьера%20заказать",
-  "domain": "2gis.ru",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "студия дизайна интерьера заказать",
-  "region": "spb",
-  "position": 19
- },
- {
   "url": "https://yell.ru/search?query=проект+интерьера+квартиры+цена",
   "domain": "yell.ru",
   "category": "maps",
@@ -1510,42 +826,6 @@
   "query": "проект интерьера квартиры цена",
   "region": "spb",
   "position": 4
- },
- {
-  "url": "https://yandex.ru/maps/?text=проект+интерьера+квартиры+цена&lr=",
-  "domain": "yandex.ru",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "проект интерьера квартиры цена",
-  "region": "spb",
-  "position": 12
- },
- {
-  "url": "https://2gis.ru/search/проект%20интерьера%20квартиры%20цена",
-  "domain": "2gis.ru",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "проект интерьера квартиры цена",
-  "region": "spb",
-  "position": 14
- },
- {
-  "url": "https://www.youtube.com/results?search_query=проект+интерьера+квартиры+цена",
-  "domain": "youtube.com",
-  "category": "media",
-  "label": "Медиа/UGC/отзывы",
-  "query": "проект интерьера квартиры цена",
-  "region": "spb",
-  "position": 17
- },
- {
-  "url": "https://remontnik.ru/",
-  "domain": "remontnik.ru",
-  "category": "intermediary",
-  "label": "Посредник/платформа услуг",
-  "query": "проект интерьера квартиры цена",
-  "region": "spb",
-  "position": 18
  },
  {
   "url": "https://yandex.ru/maps/?text=интерьерное+проектирование+на+заказ&lr=",
@@ -1575,33 +855,6 @@
   "position": 9
  },
  {
-  "url": "https://2gis.ru/search/интерьерное%20проектирование%20на%20заказ",
-  "domain": "2gis.ru",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "интерьерное проектирование на заказ",
-  "region": "spb",
-  "position": 11
- },
- {
-  "url": "https://www.youtube.com/results?search_query=интерьерное+проектирование+на+заказ",
-  "domain": "youtube.com",
-  "category": "media",
-  "label": "Медиа/UGC/отзывы",
-  "query": "интерьерное проектирование на заказ",
-  "region": "spb",
-  "position": 17
- },
- {
-  "url": "https://remontnik.ru/",
-  "domain": "remontnik.ru",
-  "category": "intermediary",
-  "label": "Посредник/платформа услуг",
-  "query": "интерьерное проектирование на заказ",
-  "region": "spb",
-  "position": 18
- },
- {
   "url": "https://remontnik.ru/",
   "domain": "remontnik.ru",
   "category": "intermediary",
@@ -1627,32 +880,5 @@
   "query": "сделать дизайн проект квартиры",
   "region": "spb",
   "position": 9
- },
- {
-  "url": "https://www.youtube.com/results?search_query=сделать+дизайн+проект+квартиры",
-  "domain": "youtube.com",
-  "category": "media",
-  "label": "Медиа/UGC/отзывы",
-  "query": "сделать дизайн проект квартиры",
-  "region": "spb",
-  "position": 11
- },
- {
-  "url": "https://2gis.ru/search/сделать%20дизайн%20проект%20квартиры",
-  "domain": "2gis.ru",
-  "category": "maps",
-  "label": "Карты/справочники",
-  "query": "сделать дизайн проект квартиры",
-  "region": "spb",
-  "position": 17
- },
- {
-  "url": "https://avito.ru/",
-  "domain": "avito.ru",
-  "category": "intermediary",
-  "label": "Посредник/платформа услуг",
-  "query": "сделать дизайн проект квартиры",
-  "region": "spb",
-  "position": 20
  }
 ]
