@@ -1,0 +1,2030 @@
+{
+ "meta": {
+  "generated_at": "2026-12-22 14:23 UTC",
+  "source": "demo",
+  "engine": "yandex",
+  "is_demo": true,
+  "depth": 20,
+  "min_competitors": 25,
+  "selection": {
+   "min": 10,
+   "max": 15
+  },
+  "regions": [
+   {
+    "id": "brest",
+    "name": "Брест",
+    "lr": 153
+   },
+   {
+    "id": "minsk",
+    "name": "Минск",
+    "lr": 157
+   },
+   {
+    "id": "moscow",
+    "name": "Москва",
+    "lr": 213
+   },
+   {
+    "id": "spb",
+    "name": "Санкт-Петербург",
+    "lr": 2
+   }
+  ],
+  "queries": [
+   "дизайн студия интерьера",
+   "дизайн-студия интерьера",
+   "заказать дизайн проект квартиры",
+   "дизайн интерьера квартир под ключ",
+   "студия дизайна интерьера заказать",
+   "проект интерьера квартиры цена",
+   "интерьерное проектирование на заказ",
+   "сделать дизайн проект квартиры"
+  ],
+  "counts": {
+   "raw_results": 640,
+   "excluded_urls": 184,
+   "excluded_summary_items": 6,
+   "candidates": 33
+  },
+  "fetch": {
+   "failed": [],
+   "notes": [
+    "ДЕМО-ДАННЫЕ: синтетическая выдача (640 позиций), живые источники не обращались."
+   ]
+  },
+  "warnings": [],
+  "excluded_summary": [
+   {
+    "category": "maps",
+    "label": "Карты/справочники",
+    "count": 96,
+    "domains": [
+     "2gis.by",
+     "2gis.ru",
+     "yandex.ru",
+     "yell.by",
+     "yell.ru"
+    ]
+   },
+   {
+    "category": "marketplace",
+    "label": "Маркетплейс",
+    "count": 30,
+    "domains": [
+     "kufar.by",
+     "market.yandex.ru",
+     "onliner.by"
+    ]
+   },
+   {
+    "category": "intermediary",
+    "label": "Посредник/платформа услуг",
+    "count": 29,
+    "domains": [
+     "avito.ru",
+     "profi.ru",
+     "remontnik.ru"
+    ]
+   },
+   {
+    "category": "media",
+    "label": "Медиа/UGC/отзывы",
+    "count": 13,
+    "domains": [
+     "dzen.ru",
+     "youtube.com"
+    ]
+   },
+   {
+    "category": "aggregator",
+    "label": "Агрегатор/каталог",
+    "count": 9,
+    "domains": [
+     "cian.ru",
+     "tiu.ru"
+    ]
+   },
+   {
+    "category": "discount",
+    "label": "Площадка скидок/купонов",
+    "count": 7,
+    "domains": [
+     "biglion.ru"
+    ]
+   }
+  ],
+  "engines": {
+   "demo": 640
+  }
+ },
+ "candidates": [
+  {
+   "domain": "styleme.ru",
+   "title": "Студия дизайна StyleMe (федеральная)",
+   "score": 59.0,
+   "structure": "separate",
+   "structure_note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+   "regions": {
+    "brest": [
+     6,
+     16,
+     3,
+     13,
+     6,
+     16,
+     7,
+     18,
+     8,
+     20,
+     6,
+     17,
+     8,
+     16,
+     6,
+     18
+    ],
+    "minsk": [
+     14,
+     9,
+     1,
+     13,
+     8,
+     3,
+     17,
+     4,
+     18,
+     1,
+     15,
+     1,
+     13
+    ],
+    "moscow": [
+     5,
+     20,
+     2,
+     16,
+     13,
+     3,
+     17,
+     9,
+     12,
+     2,
+     15,
+     4,
+     15
+    ],
+    "spb": [
+     3,
+     17,
+     3,
+     16,
+     1,
+     15,
+     4,
+     14,
+     2,
+     13,
+     3,
+     15,
+     10,
+     3,
+     15
+    ]
+   },
+   "regions_count": 4,
+   "queries": {
+    "дизайн студия интерьера": 3,
+    "дизайн-студия интерьера": 2,
+    "заказать дизайн проект квартиры": 1,
+    "дизайн интерьера квартир под ключ": 3,
+    "студия дизайна интерьера заказать": 2,
+    "проект интерьера квартиры цена": 3,
+    "интерьерное проектирование на заказ": 1,
+    "сделать дизайн проект квартиры": 1
+   },
+   "query_urls": {
+    "дизайн студия интерьера": "https://styleme.ru/dizajn-interera",
+    "дизайн-студия интерьера": "https://styleme.ru/dizajn-proekt-kvartiry",
+    "заказать дизайн проект квартиры": "https://styleme.ru/uslugi/dizajn",
+    "дизайн интерьера квартир под ключ": "https://styleme.ru/dizajn-kvartiry",
+    "студия дизайна интерьера заказать": "https://styleme.ru/portfolio",
+    "проект интерьера квартиры цена": "https://styleme.ru/ceny",
+    "интерьерное проектирование на заказ": "https://styleme.ru/uslugi",
+    "сделать дизайн проект квартиры": "https://styleme.ru/proekty"
+   },
+   "best_url": "https://styleme.ru/uslugi/dizajn",
+   "queries_count": 8,
+   "best_pos": 1,
+   "avg_pos": 10.0,
+   "top3_count": 14,
+   "sample_urls": [
+    "https://styleme.ru/dizajn-interera",
+    "https://styleme.ru/dizajn-proekt-kvartiry",
+    "https://styleme.ru/uslugi/dizajn",
+    "https://styleme.ru/dizajn-kvartiry",
+    "https://styleme.ru/portfolio",
+    "https://styleme.ru/ceny"
+   ]
+  },
+  {
+   "domain": "studio-brest.by",
+   "title": "Студия интерьера Brest Studio",
+   "score": 32.25,
+   "structure": "hub",
+   "structure_note": "Демо: контент собран в разделах-хабах.",
+   "regions": {
+    "brest": [
+     4,
+     14,
+     1,
+     11,
+     2,
+     14,
+     3,
+     12,
+     1,
+     10,
+     3,
+     14,
+     5,
+     15,
+     1,
+     10
+    ]
+   },
+   "regions_count": 1,
+   "queries": {
+    "дизайн студия интерьера": 4,
+    "дизайн-студия интерьера": 1,
+    "заказать дизайн проект квартиры": 2,
+    "дизайн интерьера квартир под ключ": 3,
+    "студия дизайна интерьера заказать": 1,
+    "проект интерьера квартиры цена": 3,
+    "интерьерное проектирование на заказ": 5,
+    "сделать дизайн проект квартиры": 1
+   },
+   "query_urls": {
+    "дизайн студия интерьера": "https://studio-brest.by/uslugi",
+    "дизайн-студия интерьера": "https://studio-brest.by/portfolio",
+    "заказать дизайн проект квартиры": "https://studio-brest.by/uslugi",
+    "дизайн интерьера квартир под ключ": "https://studio-brest.by/portfolio",
+    "студия дизайна интерьера заказать": "https://studio-brest.by/uslugi",
+    "проект интерьера квартиры цена": "https://studio-brest.by/portfolio",
+    "интерьерное проектирование на заказ": "https://studio-brest.by/uslugi",
+    "сделать дизайн проект квартиры": "https://studio-brest.by/portfolio"
+   },
+   "best_url": "https://studio-brest.by/portfolio",
+   "queries_count": 8,
+   "best_pos": 1,
+   "avg_pos": 7.5,
+   "top3_count": 6,
+   "sample_urls": [
+    "https://studio-brest.by/uslugi",
+    "https://studio-brest.by/portfolio"
+   ]
+  },
+  {
+   "domain": "artinterior.by",
+   "title": "АртИнтерьер Минск",
+   "score": 30.2,
+   "structure": "separate",
+   "structure_note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+   "regions": {
+    "minsk": [
+     4,
+     17,
+     2,
+     14,
+     3,
+     15,
+     10,
+     2,
+     14,
+     1,
+     14,
+     7,
+     20,
+     12
+    ]
+   },
+   "regions_count": 1,
+   "queries": {
+    "дизайн студия интерьера": 4,
+    "дизайн-студия интерьера": 2,
+    "заказать дизайн проект квартиры": 3,
+    "дизайн интерьера квартир под ключ": 10,
+    "студия дизайна интерьера заказать": 2,
+    "проект интерьера квартиры цена": 1,
+    "интерьерное проектирование на заказ": 7,
+    "сделать дизайн проект квартиры": 12
+   },
+   "query_urls": {
+    "дизайн студия интерьера": "https://artinterior.by/dizajn-interera",
+    "дизайн-студия интерьера": "https://artinterior.by/dizajn-proekt-kvartiry",
+    "заказать дизайн проект квартиры": "https://artinterior.by/uslugi/dizajn",
+    "дизайн интерьера квартир под ключ": "https://artinterior.by/dizajn-kvartiry",
+    "студия дизайна интерьера заказать": "https://artinterior.by/portfolio",
+    "проект интерьера квартиры цена": "https://artinterior.by/ceny",
+    "интерьерное проектирование на заказ": "https://artinterior.by/uslugi",
+    "сделать дизайн проект квартиры": "https://artinterior.by/proekty"
+   },
+   "best_url": "https://artinterior.by/ceny",
+   "queries_count": 8,
+   "best_pos": 1,
+   "avg_pos": 9.6,
+   "top3_count": 4,
+   "sample_urls": [
+    "https://artinterior.by/dizajn-interera",
+    "https://artinterior.by/dizajn-proekt-kvartiry",
+    "https://artinterior.by/uslugi/dizajn",
+    "https://artinterior.by/dizajn-kvartiry",
+    "https://artinterior.by/portfolio",
+    "https://artinterior.by/ceny"
+   ]
+  },
+  {
+   "domain": "vernadsky-design.by",
+   "title": "Дизайн-бюро Внадского",
+   "score": 29.95,
+   "structure": "separate",
+   "structure_note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+   "regions": {
+    "minsk": [
+     1,
+     16,
+     7,
+     20,
+     4,
+     16,
+     2,
+     16,
+     12,
+     3,
+     16,
+     2,
+     16,
+     4,
+     17
+    ]
+   },
+   "regions_count": 1,
+   "queries": {
+    "дизайн студия интерьера": 1,
+    "дизайн-студия интерьера": 7,
+    "заказать дизайн проект квартиры": 4,
+    "дизайн интерьера квартир под ключ": 2,
+    "студия дизайна интерьера заказать": 12,
+    "проект интерьера квартиры цена": 3,
+    "интерьерное проектирование на заказ": 2,
+    "сделать дизайн проект квартиры": 4
+   },
+   "query_urls": {
+    "дизайн студия интерьера": "https://vernadsky-design.by/dizajn-interera",
+    "дизайн-студия интерьера": "https://vernadsky-design.by/dizajn-proekt-kvartiry",
+    "заказать дизайн проект квартиры": "https://vernadsky-design.by/uslugi/dizajn",
+    "дизайн интерьера квартир под ключ": "https://vernadsky-design.by/dizajn-kvartiry",
+    "студия дизайна интерьера заказать": "https://vernadsky-design.by/portfolio",
+    "проект интерьера квартиры цена": "https://vernadsky-design.by/ceny",
+    "интерьерное проектирование на заказ": "https://vernadsky-design.by/uslugi",
+    "сделать дизайн проект квартиры": "https://vernadsky-design.by/proekty"
+   },
+   "best_url": "https://vernadsky-design.by/dizajn-interera",
+   "queries_count": 8,
+   "best_pos": 1,
+   "avg_pos": 10.1,
+   "top3_count": 4,
+   "sample_urls": [
+    "https://vernadsky-design.by/dizajn-interera",
+    "https://vernadsky-design.by/dizajn-proekt-kvartiry",
+    "https://vernadsky-design.by/uslugi/dizajn",
+    "https://vernadsky-design.by/dizajn-kvartiry",
+    "https://vernadsky-design.by/portfolio",
+    "https://vernadsky-design.by/ceny"
+   ]
+  },
+  {
+   "domain": "grandinterior.ru",
+   "title": "ГрандИнтерьер Петербург",
+   "score": 28.45,
+   "structure": "separate",
+   "structure_note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+   "regions": {
+    "spb": [
+     10,
+     1,
+     14,
+     3,
+     16,
+     9,
+     5,
+     17,
+     5,
+     16,
+     1,
+     14,
+     7
+    ]
+   },
+   "regions_count": 1,
+   "queries": {
+    "дизайн студия интерьера": 10,
+    "дизайн-студия интерьера": 1,
+    "заказать дизайн проект квартиры": 3,
+    "дизайн интерьера квартир под ключ": 9,
+    "студия дизайна интерьера заказать": 5,
+    "проект интерьера квартиры цена": 5,
+    "интерьерное проектирование на заказ": 1,
+    "сделать дизайн проект квартиры": 7
+   },
+   "query_urls": {
+    "дизайн студия интерьера": "https://grandinterior.ru/dizajn-interera",
+    "дизайн-студия интерьера": "https://grandinterior.ru/dizajn-proekt-kvartiry",
+    "заказать дизайн проект квартиры": "https://grandinterior.ru/uslugi/dizajn",
+    "дизайн интерьера квартир под ключ": "https://grandinterior.ru/dizajn-kvartiry",
+    "студия дизайна интерьера заказать": "https://grandinterior.ru/portfolio",
+    "проект интерьера квартиры цена": "https://grandinterior.ru/ceny",
+    "интерьерное проектирование на заказ": "https://grandinterior.ru/uslugi",
+    "сделать дизайн проект квартиры": "https://grandinterior.ru/proekty"
+   },
+   "best_url": "https://grandinterior.ru/dizajn-proekt-kvartiry",
+   "queries_count": 8,
+   "best_pos": 1,
+   "avg_pos": 9.1,
+   "top3_count": 3,
+   "sample_urls": [
+    "https://grandinterior.ru/dizajn-interera",
+    "https://grandinterior.ru/dizajn-proekt-kvartiry",
+    "https://grandinterior.ru/uslugi/dizajn",
+    "https://grandinterior.ru/dizajn-kvartiry",
+    "https://grandinterior.ru/portfolio",
+    "https://grandinterior.ru/ceny"
+   ]
+  },
+  {
+   "domain": "domdesign.by",
+   "title": "ДомДизайн — студия интерьера",
+   "score": 28.2,
+   "structure": "separate",
+   "structure_note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+   "regions": {
+    "minsk": [
+     7,
+     19,
+     1,
+     13,
+     8,
+     3,
+     18,
+     8,
+     2,
+     15,
+     13,
+     8
+    ]
+   },
+   "regions_count": 1,
+   "queries": {
+    "дизайн студия интерьера": 7,
+    "дизайн-студия интерьера": 1,
+    "заказать дизайн проект квартиры": 8,
+    "дизайн интерьера квартир под ключ": 3,
+    "студия дизайна интерьера заказать": 8,
+    "проект интерьера квартиры цена": 2,
+    "интерьерное проектирование на заказ": 13,
+    "сделать дизайн проект квартиры": 8
+   },
+   "query_urls": {
+    "дизайн студия интерьера": "https://domdesign.by/dizajn-interera",
+    "дизайн-студия интерьера": "https://domdesign.by/dizajn-proekt-kvartiry",
+    "заказать дизайн проект квартиры": "https://domdesign.by/uslugi/dizajn",
+    "дизайн интерьера квартир под ключ": "https://domdesign.by/dizajn-kvartiry",
+    "студия дизайна интерьера заказать": "https://domdesign.by/portfolio",
+    "проект интерьера квартиры цена": "https://domdesign.by/ceny",
+    "интерьерное проектирование на заказ": "https://domdesign.by/uslugi",
+    "сделать дизайн проект квартиры": "https://domdesign.by/proekty"
+   },
+   "best_url": "https://domdesign.by/dizajn-proekt-kvartiry",
+   "queries_count": 8,
+   "best_pos": 1,
+   "avg_pos": 9.6,
+   "top3_count": 3,
+   "sample_urls": [
+    "https://domdesign.by/dizajn-interera",
+    "https://domdesign.by/dizajn-proekt-kvartiry",
+    "https://domdesign.by/uslugi/dizajn",
+    "https://domdesign.by/dizajn-kvartiry",
+    "https://domdesign.by/portfolio",
+    "https://domdesign.by/ceny"
+   ]
+  },
+  {
+   "domain": "belrest-interior.by",
+   "title": "БелРест Интерьер",
+   "score": 27.9,
+   "structure": "separate",
+   "structure_note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+   "regions": {
+    "brest": [
+     8,
+     18,
+     2,
+     12,
+     12,
+     19,
+     1,
+     9,
+     6,
+     16,
+     9,
+     19,
+     1,
+     12,
+     4,
+     16
+    ]
+   },
+   "regions_count": 1,
+   "queries": {
+    "дизайн студия интерьера": 8,
+    "дизайн-студия интерьера": 2,
+    "заказать дизайн проект квартиры": 12,
+    "дизайн интерьера квартир под ключ": 1,
+    "студия дизайна интерьера заказать": 6,
+    "проект интерьера квартиры цена": 9,
+    "интерьерное проектирование на заказ": 1,
+    "сделать дизайн проект квартиры": 4
+   },
+   "query_urls": {
+    "дизайн студия интерьера": "https://belrest-interior.by/dizajn-interera",
+    "дизайн-студия интерьера": "https://belrest-interior.by/dizajn-proekt-kvartiry",
+    "заказать дизайн проект квартиры": "https://belrest-interior.by/uslugi/dizajn",
+    "дизайн интерьера квартир под ключ": "https://belrest-interior.by/dizajn-kvartiry",
+    "студия дизайна интерьера заказать": "https://belrest-interior.by/portfolio",
+    "проект интерьера квартиры цена": "https://belrest-interior.by/ceny",
+    "интерьерное проектирование на заказ": "https://belrest-interior.by/uslugi",
+    "сделать дизайн проект квартиры": "https://belrest-interior.by/proekty"
+   },
+   "best_url": "https://belrest-interior.by/dizajn-kvartiry",
+   "queries_count": 8,
+   "best_pos": 1,
+   "avg_pos": 10.2,
+   "top3_count": 3,
+   "sample_urls": [
+    "https://belrest-interior.by/dizajn-interera",
+    "https://belrest-interior.by/dizajn-proekt-kvartiry",
+    "https://belrest-interior.by/uslugi/dizajn",
+    "https://belrest-interior.by/dizajn-kvartiry",
+    "https://belrest-interior.by/portfolio",
+    "https://belrest-interior.by/ceny"
+   ]
+  },
+  {
+   "domain": "sever-design.ru",
+   "title": "Север Дизайн Бюро",
+   "score": 27.7,
+   "structure": "separate",
+   "structure_note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+   "regions": {
+    "spb": [
+     1,
+     15,
+     2,
+     15,
+     9,
+     20,
+     7,
+     17,
+     9,
+     6,
+     19,
+     12,
+     2,
+     14
+    ]
+   },
+   "regions_count": 1,
+   "queries": {
+    "дизайн студия интерьера": 1,
+    "дизайн-студия интерьера": 2,
+    "заказать дизайн проект квартиры": 9,
+    "дизайн интерьера квартир под ключ": 7,
+    "студия дизайна интерьера заказать": 9,
+    "проект интерьера квартиры цена": 6,
+    "интерьерное проектирование на заказ": 12,
+    "сделать дизайн проект квартиры": 2
+   },
+   "query_urls": {
+    "дизайн студия интерьера": "https://sever-design.ru/dizajn-interera",
+    "дизайн-студия интерьера": "https://sever-design.ru/dizajn-proekt-kvartiry",
+    "заказать дизайн проект квартиры": "https://sever-design.ru/uslugi/dizajn",
+    "дизайн интерьера квартир под ключ": "https://sever-design.ru/dizajn-kvartiry",
+    "студия дизайна интерьера заказать": "https://sever-design.ru/portfolio",
+    "проект интерьера квартиры цена": "https://sever-design.ru/ceny",
+    "интерьерное проектирование на заказ": "https://sever-design.ru/uslugi",
+    "сделать дизайн проект квартиры": "https://sever-design.ru/proekty"
+   },
+   "best_url": "https://sever-design.ru/dizajn-interera",
+   "queries_count": 8,
+   "best_pos": 1,
+   "avg_pos": 10.6,
+   "top3_count": 3,
+   "sample_urls": [
+    "https://sever-design.ru/dizajn-interera",
+    "https://sever-design.ru/dizajn-proekt-kvartiry",
+    "https://sever-design.ru/uslugi/dizajn",
+    "https://sever-design.ru/dizajn-kvartiry",
+    "https://sever-design.ru/portfolio",
+    "https://sever-design.ru/ceny"
+   ]
+  },
+  {
+   "domain": "atelier-polesye.by",
+   "title": "Ателье интерьера «Полесье»",
+   "score": 27.45,
+   "structure": "separate",
+   "structure_note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+   "regions": {
+    "brest": [
+     1,
+     12,
+     8,
+     17,
+     9,
+     18,
+     2,
+     11,
+     7,
+     17,
+     11,
+     20,
+     9,
+     17,
+     3,
+     15
+    ]
+   },
+   "regions_count": 1,
+   "queries": {
+    "дизайн студия интерьера": 1,
+    "дизайн-студия интерьера": 8,
+    "заказать дизайн проект квартиры": 9,
+    "дизайн интерьера квартир под ключ": 2,
+    "студия дизайна интерьера заказать": 7,
+    "проект интерьера квартиры цена": 11,
+    "интерьерное проектирование на заказ": 9,
+    "сделать дизайн проект квартиры": 3
+   },
+   "query_urls": {
+    "дизайн студия интерьера": "https://atelier-polesye.by/dizajn-interera",
+    "дизайн-студия интерьера": "https://atelier-polesye.by/dizajn-proekt-kvartiry",
+    "заказать дизайн проект квартиры": "https://atelier-polesye.by/uslugi/dizajn",
+    "дизайн интерьера квартир под ключ": "https://atelier-polesye.by/dizajn-kvartiry",
+    "студия дизайна интерьера заказать": "https://atelier-polesye.by/portfolio",
+    "проект интерьера квартиры цена": "https://atelier-polesye.by/ceny",
+    "интерьерное проектирование на заказ": "https://atelier-polesye.by/uslugi",
+    "сделать дизайн проект квартиры": "https://atelier-polesye.by/proekty"
+   },
+   "best_url": "https://atelier-polesye.by/dizajn-interera",
+   "queries_count": 8,
+   "best_pos": 1,
+   "avg_pos": 11.1,
+   "top3_count": 3,
+   "sample_urls": [
+    "https://atelier-polesye.by/dizajn-interera",
+    "https://atelier-polesye.by/dizajn-proekt-kvartiry",
+    "https://atelier-polesye.by/uslugi/dizajn",
+    "https://atelier-polesye.by/dizajn-kvartiry",
+    "https://atelier-polesye.by/portfolio",
+    "https://atelier-polesye.by/ceny"
+   ]
+  },
+  {
+   "domain": "interier-brest.by",
+   "title": "Интерьер-бюро «Брест-Интерьер»",
+   "score": 26.3,
+   "structure": "separate",
+   "structure_note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+   "regions": {
+    "brest": [
+     5,
+     15,
+     4,
+     15,
+     1,
+     13,
+     5,
+     17,
+     5,
+     14,
+     7,
+     18,
+     4,
+     13,
+     2,
+     12
+    ]
+   },
+   "regions_count": 1,
+   "queries": {
+    "дизайн студия интерьера": 5,
+    "дизайн-студия интерьера": 4,
+    "заказать дизайн проект квартиры": 1,
+    "дизайн интерьера квартир под ключ": 5,
+    "студия дизайна интерьера заказать": 5,
+    "проект интерьера квартиры цена": 7,
+    "интерьерное проектирование на заказ": 4,
+    "сделать дизайн проект квартиры": 2
+   },
+   "query_urls": {
+    "дизайн студия интерьера": "https://interier-brest.by/dizajn-interera",
+    "дизайн-студия интерьера": "https://interier-brest.by/dizajn-proekt-kvartiry",
+    "заказать дизайн проект квартиры": "https://interier-brest.by/uslugi/dizajn",
+    "дизайн интерьера квартир под ключ": "https://interier-brest.by/dizajn-kvartiry",
+    "студия дизайна интерьера заказать": "https://interier-brest.by/portfolio",
+    "проект интерьера квартиры цена": "https://interier-brest.by/ceny",
+    "интерьерное проектирование на заказ": "https://interier-brest.by/uslugi",
+    "сделать дизайн проект квартиры": "https://interier-brest.by/proekty"
+   },
+   "best_url": "https://interier-brest.by/uslugi/dizajn",
+   "queries_count": 8,
+   "best_pos": 1,
+   "avg_pos": 9.4,
+   "top3_count": 2,
+   "sample_urls": [
+    "https://interier-brest.by/dizajn-interera",
+    "https://interier-brest.by/dizajn-proekt-kvartiry",
+    "https://interier-brest.by/uslugi/dizajn",
+    "https://interier-brest.by/dizajn-kvartiry",
+    "https://interier-brest.by/portfolio",
+    "https://interier-brest.by/ceny"
+   ]
+  },
+  {
+   "domain": "palace-design.ru",
+   "title": "Palace Design — студия интерьера",
+   "score": 25.95,
+   "structure": "separate",
+   "structure_note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+   "regions": {
+    "spb": [
+     6,
+     18,
+     7,
+     7,
+     18,
+     5,
+     15,
+     10,
+     2,
+     13,
+     3,
+     15,
+     5,
+     18
+    ]
+   },
+   "regions_count": 1,
+   "queries": {
+    "дизайн студия интерьера": 6,
+    "дизайн-студия интерьера": 7,
+    "заказать дизайн проект квартиры": 7,
+    "дизайн интерьера квартир под ключ": 5,
+    "студия дизайна интерьера заказать": 10,
+    "проект интерьера квартиры цена": 2,
+    "интерьерное проектирование на заказ": 3,
+    "сделать дизайн проект квартиры": 5
+   },
+   "query_urls": {
+    "дизайн студия интерьера": "https://palace-design.ru/dizajn-interera",
+    "дизайн-студия интерьера": "https://palace-design.ru/dizajn-proekt-kvartiry",
+    "заказать дизайн проект квартиры": "https://palace-design.ru/uslugi/dizajn",
+    "дизайн интерьера квартир под ключ": "https://palace-design.ru/dizajn-kvartiry",
+    "студия дизайна интерьера заказать": "https://palace-design.ru/portfolio",
+    "проект интерьера квартиры цена": "https://palace-design.ru/ceny",
+    "интерьерное проектирование на заказ": "https://palace-design.ru/uslugi",
+    "сделать дизайн проект квартиры": "https://palace-design.ru/proekty"
+   },
+   "best_url": "https://palace-design.ru/ceny",
+   "queries_count": 8,
+   "best_pos": 2,
+   "avg_pos": 10.1,
+   "top3_count": 2,
+   "sample_urls": [
+    "https://palace-design.ru/dizajn-interera",
+    "https://palace-design.ru/dizajn-proekt-kvartiry",
+    "https://palace-design.ru/uslugi/dizajn",
+    "https://palace-design.ru/dizajn-kvartiry",
+    "https://palace-design.ru/portfolio",
+    "https://palace-design.ru/ceny"
+   ]
+  },
+  {
+   "domain": "interior-studio.ru",
+   "title": "Interior Studio Moscow",
+   "score": 25.9,
+   "structure": "separate",
+   "structure_note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+   "regions": {
+    "moscow": [
+     3,
+     18,
+     11,
+     11,
+     6,
+     11,
+     11,
+     3,
+     16,
+     12
+    ]
+   },
+   "regions_count": 1,
+   "queries": {
+    "дизайн студия интерьера": 3,
+    "дизайн-студия интерьера": 11,
+    "заказать дизайн проект квартиры": 11,
+    "дизайн интерьера квартир под ключ": 6,
+    "студия дизайна интерьера заказать": 11,
+    "проект интерьера квартиры цена": 11,
+    "интерьерное проектирование на заказ": 3,
+    "сделать дизайн проект квартиры": 12
+   },
+   "query_urls": {
+    "дизайн студия интерьера": "https://interior-studio.ru/dizajn-interera",
+    "дизайн-студия интерьера": "https://interior-studio.ru/dizajn-proekt-kvartiry",
+    "заказать дизайн проект квартиры": "https://interior-studio.ru/uslugi/dizajn",
+    "дизайн интерьера квартир под ключ": "https://interior-studio.ru/dizajn-kvartiry",
+    "студия дизайна интерьера заказать": "https://interior-studio.ru/portfolio",
+    "проект интерьера квартиры цена": "https://interior-studio.ru/ceny",
+    "интерьерное проектирование на заказ": "https://interior-studio.ru/uslugi",
+    "сделать дизайн проект квартиры": "https://interior-studio.ru/proekty"
+   },
+   "best_url": "https://interior-studio.ru/dizajn-interera",
+   "queries_count": 8,
+   "best_pos": 3,
+   "avg_pos": 10.2,
+   "top3_count": 2,
+   "sample_urls": [
+    "https://interior-studio.ru/dizajn-interera",
+    "https://interior-studio.ru/dizajn-proekt-kvartiry",
+    "https://interior-studio.ru/uslugi/dizajn",
+    "https://interior-studio.ru/dizajn-kvartiry",
+    "https://interior-studio.ru/portfolio",
+    "https://interior-studio.ru/ceny"
+   ]
+  },
+  {
+   "domain": "vanguard-design.ru",
+   "title": "Vanguard Design Studio",
+   "score": 25.55,
+   "structure": "separate",
+   "structure_note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+   "regions": {
+    "moscow": [
+     15,
+     12,
+     6,
+     20,
+     1,
+     15,
+     13,
+     1,
+     16,
+     12,
+     9
+    ]
+   },
+   "regions_count": 1,
+   "queries": {
+    "дизайн студия интерьера": 15,
+    "дизайн-студия интерьера": 12,
+    "заказать дизайн проект квартиры": 6,
+    "дизайн интерьера квартир под ключ": 1,
+    "студия дизайна интерьера заказать": 13,
+    "проект интерьера квартиры цена": 1,
+    "интерьерное проектирование на заказ": 12,
+    "сделать дизайн проект квартиры": 9
+   },
+   "query_urls": {
+    "дизайн студия интерьера": "https://vanguard-design.ru/dizajn-interera",
+    "дизайн-студия интерьера": "https://vanguard-design.ru/dizajn-proekt-kvartiry",
+    "заказать дизайн проект квартиры": "https://vanguard-design.ru/uslugi/dizajn",
+    "дизайн интерьера квартир под ключ": "https://vanguard-design.ru/dizajn-kvartiry",
+    "студия дизайна интерьера заказать": "https://vanguard-design.ru/portfolio",
+    "проект интерьера квартиры цена": "https://vanguard-design.ru/ceny",
+    "интерьерное проектирование на заказ": "https://vanguard-design.ru/uslugi",
+    "сделать дизайн проект квартиры": "https://vanguard-design.ru/proekty"
+   },
+   "best_url": "https://vanguard-design.ru/dizajn-kvartiry",
+   "queries_count": 8,
+   "best_pos": 1,
+   "avg_pos": 10.9,
+   "top3_count": 2,
+   "sample_urls": [
+    "https://vanguard-design.ru/dizajn-interera",
+    "https://vanguard-design.ru/dizajn-proekt-kvartiry",
+    "https://vanguard-design.ru/uslugi/dizajn",
+    "https://vanguard-design.ru/dizajn-kvartiry",
+    "https://vanguard-design.ru/portfolio",
+    "https://vanguard-design.ru/ceny"
+   ]
+  },
+  {
+   "domain": "design-minsk.by",
+   "title": "Дизайн-студия Минск",
+   "score": 23.6,
+   "structure": "separate",
+   "structure_note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+   "regions": {
+    "minsk": [
+     11,
+     12,
+     6,
+     18,
+     5,
+     19,
+     1,
+     13,
+     6,
+     12,
+     6,
+     20
+    ]
+   },
+   "regions_count": 1,
+   "queries": {
+    "дизайн студия интерьера": 11,
+    "дизайн-студия интерьера": 12,
+    "заказать дизайн проект квартиры": 6,
+    "дизайн интерьера квартир под ключ": 5,
+    "студия дизайна интерьера заказать": 1,
+    "проект интерьера квартиры цена": 6,
+    "интерьерное проектирование на заказ": 12,
+    "сделать дизайн проект квартиры": 6
+   },
+   "query_urls": {
+    "дизайн студия интерьера": "https://design-minsk.by/dizajn-interera",
+    "дизайн-студия интерьера": "https://design-minsk.by/dizajn-proekt-kvartiry",
+    "заказать дизайн проект квартиры": "https://design-minsk.by/uslugi/dizajn",
+    "дизайн интерьера квартир под ключ": "https://design-minsk.by/dizajn-kvartiry",
+    "студия дизайна интерьера заказать": "https://design-minsk.by/portfolio",
+    "проект интерьера квартиры цена": "https://design-minsk.by/ceny",
+    "интерьерное проектирование на заказ": "https://design-minsk.by/uslugi",
+    "сделать дизайн проект квартиры": "https://design-minsk.by/proekty"
+   },
+   "best_url": "https://design-minsk.by/portfolio",
+   "queries_count": 8,
+   "best_pos": 1,
+   "avg_pos": 10.8,
+   "top3_count": 1,
+   "sample_urls": [
+    "https://design-minsk.by/dizajn-interera",
+    "https://design-minsk.by/dizajn-proekt-kvartiry",
+    "https://design-minsk.by/uslugi/dizajn",
+    "https://design-minsk.by/dizajn-kvartiry",
+    "https://design-minsk.by/portfolio",
+    "https://design-minsk.by/ceny"
+   ]
+  },
+  {
+   "domain": "formastudio.by",
+   "title": "FORMA Studio — дизайн интерьера",
+   "score": 23.6,
+   "structure": "separate",
+   "structure_note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+   "regions": {
+    "minsk": [
+     9,
+     20,
+     11,
+     9,
+     1,
+     15,
+     5,
+     18,
+     10,
+     9,
+     5,
+     18
+    ]
+   },
+   "regions_count": 1,
+   "queries": {
+    "дизайн студия интерьера": 9,
+    "дизайн-студия интерьера": 11,
+    "заказать дизайн проект квартиры": 9,
+    "дизайн интерьера квартир под ключ": 1,
+    "студия дизайна интерьера заказать": 5,
+    "проект интерьера квартиры цена": 10,
+    "интерьерное проектирование на заказ": 9,
+    "сделать дизайн проект квартиры": 5
+   },
+   "query_urls": {
+    "дизайн студия интерьера": "https://formastudio.by/dizajn-interera",
+    "дизайн-студия интерьера": "https://formastudio.by/dizajn-proekt-kvartiry",
+    "заказать дизайн проект квартиры": "https://formastudio.by/uslugi/dizajn",
+    "дизайн интерьера квартир под ключ": "https://formastudio.by/dizajn-kvartiry",
+    "студия дизайна интерьера заказать": "https://formastudio.by/portfolio",
+    "проект интерьера квартиры цена": "https://formastudio.by/ceny",
+    "интерьерное проектирование на заказ": "https://formastudio.by/uslugi",
+    "сделать дизайн проект квартиры": "https://formastudio.by/proekty"
+   },
+   "best_url": "https://formastudio.by/dizajn-kvartiry",
+   "queries_count": 8,
+   "best_pos": 1,
+   "avg_pos": 10.8,
+   "top3_count": 1,
+   "sample_urls": [
+    "https://formastudio.by/dizajn-interera",
+    "https://formastudio.by/dizajn-proekt-kvartiry",
+    "https://formastudio.by/uslugi/dizajn",
+    "https://formastudio.by/dizajn-kvartiry",
+    "https://formastudio.by/portfolio",
+    "https://formastudio.by/ceny"
+   ]
+  },
+  {
+   "domain": "praktikum-design.ru",
+   "title": "Студия интерьерного дизайна «Практикум»",
+   "score": 23.4,
+   "structure": "separate",
+   "structure_note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+   "regions": {
+    "moscow": [
+     2,
+     17,
+     15,
+     8,
+     4,
+     19,
+     12,
+     15,
+     7,
+     13
+    ]
+   },
+   "regions_count": 1,
+   "queries": {
+    "дизайн студия интерьера": 2,
+    "дизайн-студия интерьера": 15,
+    "заказать дизайн проект квартиры": 8,
+    "дизайн интерьера квартир под ключ": 4,
+    "студия дизайна интерьера заказать": 12,
+    "проект интерьера квартиры цена": 15,
+    "интерьерное проектирование на заказ": 7,
+    "сделать дизайн проект квартиры": 13
+   },
+   "query_urls": {
+    "дизайн студия интерьера": "https://praktikum-design.ru/dizajn-interera",
+    "дизайн-студия интерьера": "https://praktikum-design.ru/dizajn-proekt-kvartiry",
+    "заказать дизайн проект квартиры": "https://praktikum-design.ru/uslugi/dizajn",
+    "дизайн интерьера квартир под ключ": "https://praktikum-design.ru/dizajn-kvartiry",
+    "студия дизайна интерьера заказать": "https://praktikum-design.ru/portfolio",
+    "проект интерьера квартиры цена": "https://praktikum-design.ru/ceny",
+    "интерьерное проектирование на заказ": "https://praktikum-design.ru/uslugi",
+    "сделать дизайн проект квартиры": "https://praktikum-design.ru/proekty"
+   },
+   "best_url": "https://praktikum-design.ru/dizajn-interera",
+   "queries_count": 8,
+   "best_pos": 2,
+   "avg_pos": 11.2,
+   "top3_count": 1,
+   "sample_urls": [
+    "https://praktikum-design.ru/dizajn-interera",
+    "https://praktikum-design.ru/dizajn-proekt-kvartiry",
+    "https://praktikum-design.ru/uslugi/dizajn",
+    "https://praktikum-design.ru/dizajn-kvartiry",
+    "https://praktikum-design.ru/portfolio",
+    "https://praktikum-design.ru/ceny"
+   ]
+  },
+  {
+   "domain": "granit-interior.by",
+   "title": "Гранит Интерьер СПб",
+   "score": 23.3,
+   "structure": "separate",
+   "structure_note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+   "regions": {
+    "spb": [
+     2,
+     16,
+     6,
+     19,
+     10,
+     11,
+     4,
+     15,
+     7,
+     20,
+     6,
+     19,
+     13
+    ]
+   },
+   "regions_count": 1,
+   "queries": {
+    "дизайн студия интерьера": 2,
+    "дизайн-студия интерьера": 6,
+    "заказать дизайн проект квартиры": 10,
+    "дизайн интерьера квартир под ключ": 11,
+    "студия дизайна интерьера заказать": 4,
+    "проект интерьера квартиры цена": 7,
+    "интерьерное проектирование на заказ": 6,
+    "сделать дизайн проект квартиры": 13
+   },
+   "query_urls": {
+    "дизайн студия интерьера": "https://granit-interior.by/dizajn-interera",
+    "дизайн-студия интерьера": "https://granit-interior.by/dizajn-proekt-kvartiry",
+    "заказать дизайн проект квартиры": "https://granit-interior.by/uslugi/dizajn",
+    "дизайн интерьера квартир под ключ": "https://granit-interior.by/dizajn-kvartiry",
+    "студия дизайна интерьера заказать": "https://granit-interior.by/portfolio",
+    "проект интерьера квартиры цена": "https://granit-interior.by/ceny",
+    "интерьерное проектирование на заказ": "https://granit-interior.by/uslugi",
+    "сделать дизайн проект квартиры": "https://granit-interior.by/proekty"
+   },
+   "best_url": "https://granit-interior.by/dizajn-interera",
+   "queries_count": 8,
+   "best_pos": 2,
+   "avg_pos": 11.4,
+   "top3_count": 1,
+   "sample_urls": [
+    "https://granit-interior.by/dizajn-interera",
+    "https://granit-interior.by/dizajn-proekt-kvartiry",
+    "https://granit-interior.by/uslugi/dizajn",
+    "https://granit-interior.by/dizajn-kvartiry",
+    "https://granit-interior.by/portfolio",
+    "https://granit-interior.by/ceny"
+   ]
+  },
+  {
+   "domain": "loftstudio.ru",
+   "title": "LOFT Studio — дизайн квартир",
+   "score": 23.2,
+   "structure": "separate",
+   "structure_note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+   "regions": {
+    "moscow": [
+     4,
+     19,
+     7,
+     18,
+     3,
+     19,
+     13,
+     10,
+     9,
+     5,
+     18,
+     6,
+     20
+    ]
+   },
+   "regions_count": 1,
+   "queries": {
+    "дизайн студия интерьера": 4,
+    "дизайн-студия интерьера": 7,
+    "заказать дизайн проект квартиры": 3,
+    "дизайн интерьера квартир под ключ": 13,
+    "студия дизайна интерьера заказать": 10,
+    "проект интерьера квартиры цена": 9,
+    "интерьерное проектирование на заказ": 5,
+    "сделать дизайн проект квартиры": 6
+   },
+   "query_urls": {
+    "дизайн студия интерьера": "https://loftstudio.ru/dizajn-interera",
+    "дизайн-студия интерьера": "https://loftstudio.ru/dizajn-proekt-kvartiry",
+    "заказать дизайн проект квартиры": "https://loftstudio.ru/uslugi/dizajn",
+    "дизайн интерьера квартир под ключ": "https://loftstudio.ru/dizajn-kvartiry",
+    "студия дизайна интерьера заказать": "https://loftstudio.ru/portfolio",
+    "проект интерьера квартиры цена": "https://loftstudio.ru/ceny",
+    "интерьерное проектирование на заказ": "https://loftstudio.ru/uslugi",
+    "сделать дизайн проект квартиры": "https://loftstudio.ru/proekty"
+   },
+   "best_url": "https://loftstudio.ru/uslugi/dizajn",
+   "queries_count": 8,
+   "best_pos": 3,
+   "avg_pos": 11.6,
+   "top3_count": 1,
+   "sample_urls": [
+    "https://loftstudio.ru/dizajn-interera",
+    "https://loftstudio.ru/dizajn-proekt-kvartiry",
+    "https://loftstudio.ru/uslugi/dizajn",
+    "https://loftstudio.ru/dizajn-kvartiry",
+    "https://loftstudio.ru/portfolio",
+    "https://loftstudio.ru/ceny"
+   ]
+  },
+  {
+   "domain": "design-moscow.ru",
+   "title": "Дизайн-студия Москва",
+   "score": 22.95,
+   "structure": "separate",
+   "structure_note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+   "regions": {
+    "moscow": [
+     14,
+     13,
+     1,
+     16,
+     5,
+     20,
+     6,
+     19,
+     14,
+     6,
+     19,
+     5,
+     19
+    ]
+   },
+   "regions_count": 1,
+   "queries": {
+    "дизайн студия интерьера": 14,
+    "дизайн-студия интерьера": 13,
+    "заказать дизайн проект квартиры": 1,
+    "дизайн интерьера квартир под ключ": 5,
+    "студия дизайна интерьера заказать": 6,
+    "проект интерьера квартиры цена": 14,
+    "интерьерное проектирование на заказ": 6,
+    "сделать дизайн проект квартиры": 5
+   },
+   "query_urls": {
+    "дизайн студия интерьера": "https://design-moscow.ru/dizajn-interera",
+    "дизайн-студия интерьера": "https://design-moscow.ru/dizajn-proekt-kvartiry",
+    "заказать дизайн проект квартиры": "https://design-moscow.ru/uslugi/dizajn",
+    "дизайн интерьера квартир под ключ": "https://design-moscow.ru/dizajn-kvartiry",
+    "студия дизайна интерьера заказать": "https://design-moscow.ru/portfolio",
+    "проект интерьера квартиры цена": "https://design-moscow.ru/ceny",
+    "интерьерное проектирование на заказ": "https://design-moscow.ru/uslugi",
+    "сделать дизайн проект квартиры": "https://design-moscow.ru/proekty"
+   },
+   "best_url": "https://design-moscow.ru/uslugi/dizajn",
+   "queries_count": 8,
+   "best_pos": 1,
+   "avg_pos": 12.1,
+   "top3_count": 1,
+   "sample_urls": [
+    "https://design-moscow.ru/dizajn-interera",
+    "https://design-moscow.ru/dizajn-proekt-kvartiry",
+    "https://design-moscow.ru/uslugi/dizajn",
+    "https://design-moscow.ru/dizajn-kvartiry",
+    "https://design-moscow.ru/portfolio",
+    "https://design-moscow.ru/ceny"
+   ]
+  },
+  {
+   "domain": "brestdesign.by",
+   "title": "Дизайн-студия «Брест Дизайн»",
+   "score": 22.85,
+   "structure": "separate",
+   "structure_note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+   "regions": {
+    "brest": [
+     11,
+     20,
+     10,
+     18,
+     4,
+     15,
+     8,
+     20,
+     2,
+     11,
+     4,
+     15,
+     11,
+     20,
+     8,
+     20
+    ]
+   },
+   "regions_count": 1,
+   "queries": {
+    "дизайн студия интерьера": 11,
+    "дизайн-студия интерьера": 10,
+    "заказать дизайн проект квартиры": 4,
+    "дизайн интерьера квартир под ключ": 8,
+    "студия дизайна интерьера заказать": 2,
+    "проект интерьера квартиры цена": 4,
+    "интерьерное проектирование на заказ": 11,
+    "сделать дизайн проект квартиры": 8
+   },
+   "query_urls": {
+    "дизайн студия интерьера": "https://brestdesign.by/dizajn-interera",
+    "дизайн-студия интерьера": "https://brestdesign.by/dizajn-proekt-kvartiry",
+    "заказать дизайн проект квартиры": "https://brestdesign.by/uslugi/dizajn",
+    "дизайн интерьера квартир под ключ": "https://brestdesign.by/dizajn-kvartiry",
+    "студия дизайна интерьера заказать": "https://brestdesign.by/portfolio",
+    "проект интерьера квартиры цена": "https://brestdesign.by/ceny",
+    "интерьерное проектирование на заказ": "https://brestdesign.by/uslugi",
+    "сделать дизайн проект квартиры": "https://brestdesign.by/proekty"
+   },
+   "best_url": "https://brestdesign.by/portfolio",
+   "queries_count": 8,
+   "best_pos": 2,
+   "avg_pos": 12.3,
+   "top3_count": 1,
+   "sample_urls": [
+    "https://brestdesign.by/dizajn-interera",
+    "https://brestdesign.by/dizajn-proekt-kvartiry",
+    "https://brestdesign.by/uslugi/dizajn",
+    "https://brestdesign.by/dizajn-kvartiry",
+    "https://brestdesign.by/portfolio",
+    "https://brestdesign.by/ceny"
+   ]
+  },
+  {
+   "domain": "minsk-interier.by",
+   "title": "Минск Интерьер Проект",
+   "score": 21.75,
+   "structure": "separate",
+   "structure_note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+   "regions": {
+    "minsk": [
+     12,
+     4,
+     15,
+     5,
+     17,
+     12,
+     9,
+     5,
+     19,
+     8,
+     9
+    ]
+   },
+   "regions_count": 1,
+   "queries": {
+    "дизайн студия интерьера": 12,
+    "дизайн-студия интерьера": 4,
+    "заказать дизайн проект квартиры": 5,
+    "дизайн интерьера квартир под ключ": 12,
+    "студия дизайна интерьера заказать": 9,
+    "проект интерьера квартиры цена": 5,
+    "интерьерное проектирование на заказ": 8,
+    "сделать дизайн проект квартиры": 9
+   },
+   "query_urls": {
+    "дизайн студия интерьера": "https://minsk-interier.by/dizajn-interera",
+    "дизайн-студия интерьера": "https://minsk-interier.by/dizajn-proekt-kvartiry",
+    "заказать дизайн проект квартиры": "https://minsk-interier.by/uslugi/dizajn",
+    "дизайн интерьера квартир под ключ": "https://minsk-interier.by/dizajn-kvartiry",
+    "студия дизайна интерьера заказать": "https://minsk-interier.by/portfolio",
+    "проект интерьера квартиры цена": "https://minsk-interier.by/ceny",
+    "интерьерное проектирование на заказ": "https://minsk-interier.by/uslugi",
+    "сделать дизайн проект квартиры": "https://minsk-interier.by/proekty"
+   },
+   "best_url": "https://minsk-interier.by/dizajn-proekt-kvartiry",
+   "queries_count": 8,
+   "best_pos": 4,
+   "avg_pos": 10.5,
+   "top3_count": 0,
+   "sample_urls": [
+    "https://minsk-interier.by/dizajn-interera",
+    "https://minsk-interier.by/dizajn-proekt-kvartiry",
+    "https://minsk-interier.by/uslugi/dizajn",
+    "https://minsk-interier.by/dizajn-kvartiry",
+    "https://minsk-interier.by/portfolio",
+    "https://minsk-interier.by/ceny"
+   ]
+  },
+  {
+   "domain": "spdesign.ru",
+   "title": "SPb Design Studio",
+   "score": 21.55,
+   "structure": "separate",
+   "structure_note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+   "regions": {
+    "spb": [
+     11,
+     9,
+     6,
+     17,
+     12,
+     11,
+     10,
+     8,
+     6,
+     19
+    ]
+   },
+   "regions_count": 1,
+   "queries": {
+    "дизайн студия интерьера": 11,
+    "дизайн-студия интерьера": 9,
+    "заказать дизайн проект квартиры": 6,
+    "дизайн интерьера квартир под ключ": 12,
+    "студия дизайна интерьера заказать": 11,
+    "проект интерьера квартиры цена": 10,
+    "интерьерное проектирование на заказ": 8,
+    "сделать дизайн проект квартиры": 6
+   },
+   "query_urls": {
+    "дизайн студия интерьера": "https://spdesign.ru/dizajn-interera",
+    "дизайн-студия интерьера": "https://spdesign.ru/dizajn-proekt-kvartiry",
+    "заказать дизайн проект квартиры": "https://spdesign.ru/uslugi/dizajn",
+    "дизайн интерьера квартир под ключ": "https://spdesign.ru/dizajn-kvartiry",
+    "студия дизайна интерьера заказать": "https://spdesign.ru/portfolio",
+    "проект интерьера квартиры цена": "https://spdesign.ru/ceny",
+    "интерьерное проектирование на заказ": "https://spdesign.ru/uslugi",
+    "сделать дизайн проект квартиры": "https://spdesign.ru/proekty"
+   },
+   "best_url": "https://spdesign.ru/uslugi/dizajn",
+   "queries_count": 8,
+   "best_pos": 6,
+   "avg_pos": 10.9,
+   "top3_count": 0,
+   "sample_urls": [
+    "https://spdesign.ru/dizajn-interera",
+    "https://spdesign.ru/dizajn-proekt-kvartiry",
+    "https://spdesign.ru/uslugi/dizajn",
+    "https://spdesign.ru/dizajn-kvartiry",
+    "https://spdesign.ru/portfolio",
+    "https://spdesign.ru/ceny"
+   ]
+  },
+  {
+   "domain": "kvartira-design.ru",
+   "title": "Дизайн-проект квартиры под ключ",
+   "score": 21.5,
+   "structure": "separate",
+   "structure_note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+   "regions": {
+    "moscow": [
+     9,
+     5,
+     17,
+     10,
+     10,
+     14,
+     13,
+     14,
+     7
+    ]
+   },
+   "regions_count": 1,
+   "queries": {
+    "дизайн студия интерьера": 9,
+    "дизайн-студия интерьера": 5,
+    "заказать дизайн проект квартиры": 10,
+    "дизайн интерьера квартир под ключ": 10,
+    "студия дизайна интерьера заказать": 14,
+    "проект интерьера квартиры цена": 13,
+    "интерьерное проектирование на заказ": 14,
+    "сделать дизайн проект квартиры": 7
+   },
+   "query_urls": {
+    "дизайн студия интерьера": "https://kvartira-design.ru/dizajn-interera",
+    "дизайн-студия интерьера": "https://kvartira-design.ru/dizajn-proekt-kvartiry",
+    "заказать дизайн проект квартиры": "https://kvartira-design.ru/uslugi/dizajn",
+    "дизайн интерьера квартир под ключ": "https://kvartira-design.ru/dizajn-kvartiry",
+    "студия дизайна интерьера заказать": "https://kvartira-design.ru/portfolio",
+    "проект интерьера квартиры цена": "https://kvartira-design.ru/ceny",
+    "интерьерное проектирование на заказ": "https://kvartira-design.ru/uslugi",
+    "сделать дизайн проект квартиры": "https://kvartira-design.ru/proekty"
+   },
+   "best_url": "https://kvartira-design.ru/dizajn-proekt-kvartiry",
+   "queries_count": 8,
+   "best_pos": 5,
+   "avg_pos": 11.0,
+   "top3_count": 0,
+   "sample_urls": [
+    "https://kvartira-design.ru/dizajn-interera",
+    "https://kvartira-design.ru/dizajn-proekt-kvartiry",
+    "https://kvartira-design.ru/uslugi/dizajn",
+    "https://kvartira-design.ru/dizajn-kvartiry",
+    "https://kvartira-design.ru/portfolio",
+    "https://kvartira-design.ru/ceny"
+   ]
+  },
+  {
+   "domain": "grand-interior.ru",
+   "title": "Гранд Интерьер Москва",
+   "score": 21.25,
+   "structure": "separate",
+   "structure_note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+   "regions": {
+    "moscow": [
+     7,
+     14,
+     14,
+     11,
+     5,
+     16,
+     8,
+     19,
+     13,
+     8
+    ]
+   },
+   "regions_count": 1,
+   "queries": {
+    "дизайн студия интерьера": 7,
+    "дизайн-студия интерьера": 14,
+    "заказать дизайн проект квартиры": 14,
+    "дизайн интерьера квартир под ключ": 11,
+    "студия дизайна интерьера заказать": 5,
+    "проект интерьера квартиры цена": 8,
+    "интерьерное проектирование на заказ": 13,
+    "сделать дизайн проект квартиры": 8
+   },
+   "query_urls": {
+    "дизайн студия интерьера": "https://grand-interior.ru/dizajn-interera",
+    "дизайн-студия интерьера": "https://grand-interior.ru/dizajn-proekt-kvartiry",
+    "заказать дизайн проект квартиры": "https://grand-interior.ru/uslugi/dizajn",
+    "дизайн интерьера квартир под ключ": "https://grand-interior.ru/dizajn-kvartiry",
+    "студия дизайна интерьера заказать": "https://grand-interior.ru/portfolio",
+    "проект интерьера квартиры цена": "https://grand-interior.ru/ceny",
+    "интерьерное проектирование на заказ": "https://grand-interior.ru/uslugi",
+    "сделать дизайн проект квартиры": "https://grand-interior.ru/proekty"
+   },
+   "best_url": "https://grand-interior.ru/portfolio",
+   "queries_count": 8,
+   "best_pos": 5,
+   "avg_pos": 11.5,
+   "top3_count": 0,
+   "sample_urls": [
+    "https://grand-interior.ru/dizajn-interera",
+    "https://grand-interior.ru/dizajn-proekt-kvartiry",
+    "https://grand-interior.ru/uslugi/dizajn",
+    "https://grand-interior.ru/dizajn-kvartiry",
+    "https://grand-interior.ru/portfolio",
+    "https://grand-interior.ru/ceny"
+   ]
+  },
+  {
+   "domain": "neva-studio.ru",
+   "title": "Невская Студия Интерьера",
+   "score": 20.85,
+   "structure": "separate",
+   "structure_note": "Демо: сайт создаёт отдельные посадочные страницы под запросы.",
+   "regions": {
+    "spb": [
+     7,
+     20,
+     10,
+     13,
+     8,
+     20,
+     8,
+     20,
+     9,
+     13,
+     4,
+     16
+    ]
+   },
+   "regions_count": 1,
+   "queries": {
+    "дизайн студия интерьера": 7,
+    "дизайн-студия интерьера": 10,
+    "заказать дизайн проект квартиры": 13,
+    "дизайн интерьера квартир под ключ": 8,
+    "студия дизайна интерьера заказать": 8,
+    "проект интерьера квартиры цена": 9,
+    "интерьерное проектирование на заказ": 13,
+    "сделать дизайн проект квартиры": 4
+   },
+   "query_urls": {
+    "дизайн студия интерьера": "https://neva-studio.ru/dizajn-interera",
+    "дизайн-студия интерьера": "https://neva-studio.ru/dizajn-proekt-kvartiry",
+    "заказать дизайн проект квартиры": "https://neva-studio.ru/uslugi/dizajn",
+    "дизайн интерьера квартир под ключ": "https://neva-studio.ru/dizajn-kvartiry",
+    "студия дизайна интерьера заказать": "https://neva-studio.ru/portfolio",
+    "проект интерьера квартиры цена": "https://neva-studio.ru/ceny",
+    "интерьерное проектирование на заказ": "https://neva-studio.ru/uslugi",
+    "сделать дизайн проект квартиры": "https://neva-studio.ru/proekty"
+   },
+   "best_url": "https://neva-studio.ru/proekty",
+   "queries_count": 8,
+   "best_pos": 4,
+   "avg_pos": 12.3,
+   "top3_count": 0,
+   "sample_urls": [
+    "https://neva-studio.ru/dizajn-interera",
+    "https://neva-studio.ru/dizajn-proekt-kvartiry",
+    "https://neva-studio.ru/uslugi/dizajn",
+    "https://neva-studio.ru/dizajn-kvartiry",
+    "https://neva-studio.ru/portfolio",
+    "https://neva-studio.ru/ceny"
+   ]
+  },
+  {
+   "domain": "lineastudio.by",
+   "title": "LINEA Studio",
+   "score": 20.45,
+   "structure": "hub",
+   "structure_note": "Демо: контент собран в разделах-хабах.",
+   "regions": {
+    "minsk": [
+     6,
+     18,
+     6,
+     17,
+     12,
+     9,
+     7,
+     20,
+     7,
+     6,
+     19,
+     2,
+     15
+    ]
+   },
+   "regions_count": 1,
+   "queries": {
+    "дизайн студия интерьера": 6,
+    "дизайн-студия интерьера": 6,
+    "заказать дизайн проект квартиры": 12,
+    "дизайн интерьера квартир под ключ": 9,
+    "студия дизайна интерьера заказать": 7,
+    "проект интерьера квартиры цена": 7,
+    "интерьерное проектирование на заказ": 6,
+    "сделать дизайн проект квартиры": 2
+   },
+   "query_urls": {
+    "дизайн студия интерьера": "https://lineastudio.by/uslugi",
+    "дизайн-студия интерьера": "https://lineastudio.by/portfolio",
+    "заказать дизайн проект квартиры": "https://lineastudio.by/uslugi",
+    "дизайн интерьера квартир под ключ": "https://lineastudio.by/portfolio",
+    "студия дизайна интерьера заказать": "https://lineastudio.by/uslugi",
+    "проект интерьера квартиры цена": "https://lineastudio.by/portfolio",
+    "интерьерное проектирование на заказ": "https://lineastudio.by/uslugi",
+    "сделать дизайн проект квартиры": "https://lineastudio.by/portfolio"
+   },
+   "best_url": "https://lineastudio.by/portfolio",
+   "queries_count": 8,
+   "best_pos": 2,
+   "avg_pos": 11.1,
+   "top3_count": 1,
+   "sample_urls": [
+    "https://lineastudio.by/uslugi",
+    "https://lineastudio.by/portfolio"
+   ]
+  },
+  {
+   "domain": "remont-brest.by",
+   "title": "Студия ремонта и дизайна «Брест Ремонт»",
+   "score": 19.9,
+   "structure": "homepage",
+   "structure_note": "Демо: всё размещено на главной странице.",
+   "regions": {
+    "brest": [
+     3,
+     13,
+     7,
+     16,
+     7,
+     17,
+     4,
+     15,
+     4,
+     13,
+     1,
+     13,
+     10,
+     18,
+     5,
+     17
+    ]
+   },
+   "regions_count": 1,
+   "queries": {
+    "дизайн студия интерьера": 3,
+    "дизайн-студия интерьера": 7,
+    "заказать дизайн проект квартиры": 7,
+    "дизайн интерьера квартир под ключ": 4,
+    "студия дизайна интерьера заказать": 4,
+    "проект интерьера квартиры цена": 1,
+    "интерьерное проектирование на заказ": 10,
+    "сделать дизайн проект квартиры": 5
+   },
+   "query_urls": {
+    "дизайн студия интерьера": "https://remont-brest.by/",
+    "дизайн-студия интерьера": "https://remont-brest.by/",
+    "заказать дизайн проект квартиры": "https://remont-brest.by/",
+    "дизайн интерьера квартир под ключ": "https://remont-brest.by/",
+    "студия дизайна интерьера заказать": "https://remont-brest.by/",
+    "проект интерьера квартиры цена": "https://remont-brest.by/",
+    "интерьерное проектирование на заказ": "https://remont-brest.by/",
+    "сделать дизайн проект квартиры": "https://remont-brest.by/"
+   },
+   "best_url": "https://remont-brest.by/",
+   "queries_count": 8,
+   "best_pos": 1,
+   "avg_pos": 10.2,
+   "top3_count": 2,
+   "sample_urls": [
+    "https://remont-brest.by/"
+   ]
+  },
+  {
+   "domain": "center-design.ru",
+   "title": "Центр Дизайна Интерьера",
+   "score": 19.85,
+   "structure": "hub",
+   "structure_note": "Демо: контент собран в разделах-хабах.",
+   "regions": {
+    "moscow": [
+     16,
+     9,
+     20,
+     2,
+     17,
+     12,
+     8,
+     20,
+     6,
+     17,
+     11,
+     10
+    ]
+   },
+   "regions_count": 1,
+   "queries": {
+    "дизайн студия интерьера": 16,
+    "дизайн-студия интерьера": 9,
+    "заказать дизайн проект квартиры": 2,
+    "дизайн интерьера квартир под ключ": 12,
+    "студия дизайна интерьера заказать": 8,
+    "проект интерьера квартиры цена": 6,
+    "интерьерное проектирование на заказ": 11,
+    "сделать дизайн проект квартиры": 10
+   },
+   "query_urls": {
+    "дизайн студия интерьера": "https://center-design.ru/uslugi",
+    "дизайн-студия интерьера": "https://center-design.ru/portfolio",
+    "заказать дизайн проект квартиры": "https://center-design.ru/uslugi",
+    "дизайн интерьера квартир под ключ": "https://center-design.ru/portfolio",
+    "студия дизайна интерьера заказать": "https://center-design.ru/uslugi",
+    "проект интерьера квартиры цена": "https://center-design.ru/portfolio",
+    "интерьерное проектирование на заказ": "https://center-design.ru/uslugi",
+    "сделать дизайн проект квартиры": "https://center-design.ru/portfolio"
+   },
+   "best_url": "https://center-design.ru/uslugi",
+   "queries_count": 8,
+   "best_pos": 2,
+   "avg_pos": 12.3,
+   "top3_count": 1,
+   "sample_urls": [
+    "https://center-design.ru/uslugi",
+    "https://center-design.ru/portfolio"
+   ]
+  },
+  {
+   "domain": "remont-moscow.ru",
+   "title": "Студия ремонта и дизайна «Москва Ремонт»",
+   "score": 19.85,
+   "structure": "homepage",
+   "structure_note": "Демо: всё размещено на главной странице.",
+   "regions": {
+    "moscow": [
+     13,
+     10,
+     9,
+     14,
+     2,
+     15,
+     7,
+     18,
+     9,
+     2,
+     14
+    ]
+   },
+   "regions_count": 1,
+   "queries": {
+    "дизайн студия интерьера": 13,
+    "дизайн-студия интерьера": 10,
+    "заказать дизайн проект квартиры": 9,
+    "дизайн интерьера квартир под ключ": 14,
+    "студия дизайна интерьера заказать": 2,
+    "проект интерьера квартиры цена": 7,
+    "интерьерное проектирование на заказ": 9,
+    "сделать дизайн проект квартиры": 2
+   },
+   "query_urls": {
+    "дизайн студия интерьера": "https://remont-moscow.ru/",
+    "дизайн-студия интерьера": "https://remont-moscow.ru/",
+    "заказать дизайн проект квартиры": "https://remont-moscow.ru/",
+    "дизайн интерьера квартир под ключ": "https://remont-moscow.ru/",
+    "студия дизайна интерьера заказать": "https://remont-moscow.ru/",
+    "проект интерьера квартиры цена": "https://remont-moscow.ru/",
+    "интерьерное проектирование на заказ": "https://remont-moscow.ru/",
+    "сделать дизайн проект квартиры": "https://remont-moscow.ru/"
+   },
+   "best_url": "https://remont-moscow.ru/",
+   "queries_count": 8,
+   "best_pos": 2,
+   "avg_pos": 10.3,
+   "top3_count": 2,
+   "sample_urls": [
+    "https://remont-moscow.ru/"
+   ]
+  },
+  {
+   "domain": "interior-spb.ru",
+   "title": "Интерьер Санкт-Петербурга",
+   "score": 18.3,
+   "structure": "hub",
+   "structure_note": "Демо: контент собран в разделах-хабах.",
+   "regions": {
+    "spb": [
+     14,
+     11,
+     14,
+     6,
+     16,
+     12,
+     11,
+     4,
+     16,
+     10
+    ]
+   },
+   "regions_count": 1,
+   "queries": {
+    "дизайн студия интерьера": 14,
+    "дизайн-студия интерьера": 11,
+    "заказать дизайн проект квартиры": 14,
+    "дизайн интерьера квартир под ключ": 6,
+    "студия дизайна интерьера заказать": 12,
+    "проект интерьера квартиры цена": 11,
+    "интерьерное проектирование на заказ": 4,
+    "сделать дизайн проект квартиры": 10
+   },
+   "query_urls": {
+    "дизайн студия интерьера": "https://interior-spb.ru/uslugi",
+    "дизайн-студия интерьера": "https://interior-spb.ru/portfolio",
+    "заказать дизайн проект квартиры": "https://interior-spb.ru/uslugi",
+    "дизайн интерьера квартир под ключ": "https://interior-spb.ru/portfolio",
+    "студия дизайна интерьера заказать": "https://interior-spb.ru/uslugi",
+    "проект интерьера квартиры цена": "https://interior-spb.ru/portfolio",
+    "интерьерное проектирование на заказ": "https://interior-spb.ru/uslugi",
+    "сделать дизайн проект квартиры": "https://interior-spb.ru/portfolio"
+   },
+   "best_url": "https://interior-spb.ru/uslugi",
+   "queries_count": 8,
+   "best_pos": 4,
+   "avg_pos": 11.4,
+   "top3_count": 0,
+   "sample_urls": [
+    "https://interior-spb.ru/uslugi",
+    "https://interior-spb.ru/portfolio"
+   ]
+  },
+  {
+   "domain": "remont-spb.ru",
+   "title": "Студия «СПб Ремонт Дизайн»",
+   "score": 17.6,
+   "structure": "homepage",
+   "structure_note": "Демо: всё размещено на главной странице.",
+   "regions": {
+    "spb": [
+     8,
+     4,
+     18,
+     12,
+     13,
+     3,
+     14,
+     8,
+     7,
+     20,
+     12
+    ]
+   },
+   "regions_count": 1,
+   "queries": {
+    "дизайн студия интерьера": 8,
+    "дизайн-студия интерьера": 4,
+    "заказать дизайн проект квартиры": 12,
+    "дизайн интерьера квартир под ключ": 13,
+    "студия дизайна интерьера заказать": 3,
+    "проект интерьера квартиры цена": 8,
+    "интерьерное проектирование на заказ": 7,
+    "сделать дизайн проект квартиры": 12
+   },
+   "query_urls": {
+    "дизайн студия интерьера": "https://remont-spb.ru/",
+    "дизайн-студия интерьера": "https://remont-spb.ru/",
+    "заказать дизайн проект квартиры": "https://remont-spb.ru/",
+    "дизайн интерьера квартир под ключ": "https://remont-spb.ru/",
+    "студия дизайна интерьера заказать": "https://remont-spb.ru/",
+    "проект интерьера квартиры цена": "https://remont-spb.ru/",
+    "интерьерное проектирование на заказ": "https://remont-spb.ru/",
+    "сделать дизайн проект квартиры": "https://remont-spb.ru/"
+   },
+   "best_url": "https://remont-spb.ru/",
+   "queries_count": 8,
+   "best_pos": 3,
+   "avg_pos": 10.8,
+   "top3_count": 1,
+   "sample_urls": [
+    "https://remont-spb.ru/"
+   ]
+  },
+  {
+   "domain": "remont-minsk.by",
+   "title": "Студия «Минск Ремонт Дизайн»",
+   "score": 15.85,
+   "structure": "homepage",
+   "structure_note": "Демо: всё размещено на главной странице.",
+   "regions": {
+    "minsk": [
+     13,
+     8,
+     7,
+     7,
+     20,
+     10,
+     9,
+     4,
+     18,
+     7
+    ]
+   },
+   "regions_count": 1,
+   "queries": {
+    "дизайн студия интерьера": 13,
+    "дизайн-студия интерьера": 8,
+    "заказать дизайн проект квартиры": 7,
+    "дизайн интерьера квартир под ключ": 7,
+    "студия дизайна интерьера заказать": 10,
+    "проект интерьера квартиры цена": 9,
+    "интерьерное проектирование на заказ": 4,
+    "сделать дизайн проект квартиры": 7
+   },
+   "query_urls": {
+    "дизайн студия интерьера": "https://remont-minsk.by/",
+    "дизайн-студия интерьера": "https://remont-minsk.by/",
+    "заказать дизайн проект квартиры": "https://remont-minsk.by/",
+    "дизайн интерьера квартир под ключ": "https://remont-minsk.by/",
+    "студия дизайна интерьера заказать": "https://remont-minsk.by/",
+    "проект интерьера квартиры цена": "https://remont-minsk.by/",
+    "интерьерное проектирование на заказ": "https://remont-minsk.by/",
+    "сделать дизайн проект квартиры": "https://remont-minsk.by/"
+   },
+   "best_url": "https://remont-minsk.by/",
+   "queries_count": 8,
+   "best_pos": 4,
+   "avg_pos": 10.3,
+   "top3_count": 0,
+   "sample_urls": [
+    "https://remont-minsk.by/"
+   ]
+  },
+  {
+   "domain": "youla.by",
+   "title": "Youla услуги",
+   "score": 14.55,
+   "structure": "homepage",
+   "structure_note": "По всем запросам в выдаче фигурирует только главная — сайт не раздаёт трафик на отдельные посадочные.",
+   "regions": {
+    "minsk": [
+     8,
+     10,
+     19,
+     11,
+     15,
+     13,
+     11,
+     16
+    ]
+   },
+   "regions_count": 1,
+   "queries": {
+    "дизайн студия интерьера": 8,
+    "дизайн-студия интерьера": 10,
+    "заказать дизайн проект квартиры": 19,
+    "дизайн интерьера квартир под ключ": 11,
+    "студия дизайна интерьера заказать": 15,
+    "проект интерьера квартиры цена": 13,
+    "интерьерное проектирование на заказ": 11,
+    "сделать дизайн проект квартиры": 16
+   },
+   "query_urls": {
+    "дизайн студия интерьера": "https://youla.by/",
+    "дизайн-студия интерьера": "https://youla.by/",
+    "заказать дизайн проект квартиры": "https://youla.by/",
+    "дизайн интерьера квартир под ключ": "https://youla.by/",
+    "студия дизайна интерьера заказать": "https://youla.by/",
+    "проект интерьера квартиры цена": "https://youla.by/",
+    "интерьерное проектирование на заказ": "https://youla.by/",
+    "сделать дизайн проект квартиры": "https://youla.by/"
+   },
+   "best_url": "https://youla.by/",
+   "queries_count": 8,
+   "best_pos": 8,
+   "avg_pos": 12.9,
+   "top3_count": 0,
+   "sample_urls": [
+    "https://youla.by/"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+  "_comment": "Конфигурация пайплайна подбора конкурентов. Все пути относительно корня репозитория.",
+  "engine": "yandex",
+  "regions": [
+    { "id": "brest",  "name": "Брест",           "lr": 153, "country": "BY", "google_loc": null },
+    { "id": "minsk",  "name": "Минск",           "lr": 157, "country": "BY", "google_loc": null },
+    { "id": "moscow", "name": "Москва",          "lr": 213, "country": "RU", "google_loc": 1011969 },
+    { "id": "spb",    "name": "Санкт-Петербург", "lr": 2,   "country": "RU", "google_loc": null }
+  ],
+  "_google_loc_comment": "google_loc — id Google-региона из справочника XMLRiver (для движка google). null = без привязки к городу; узнайте id на xmlriver.com и подставьте (Москва: 1011969 — из официального примера).",
+  "depth": 20,
+  "min_competitors": 25,
+  "selection": { "min": 10, "max": 15 },
+  "page_fetch": {
+    "enabled": false,
+    "timeout_sec": 8,
+    "delay_sec": 0.4,
+    "_comment": "enabled=true — живой запрос главных страниц конкурентов для уточнения title/h1. В demo-режиме не нужен."
+  },
+  "direct": {
+    "max_retries": 3,
+    "delay_sec": 2.0,
+    "_comment": "Прямой съём yandex.ru: работает нестабильно (CAPTCHA/блок). Статус честно пишется в fetch_status."
+  },
+  "xmlriver": {
+    "endpoint": "http://xmlriver.com/search_yandex/xml",
+    "google_endpoint": "http://xmlriver.com/search/xml",
+    "google_lr": "RU",
+    "google_domain": null,
+    "groupby": 10,
+    "max_retries": 4,
+    "_comment": "Нужны переменные окружения XMLRIVER_USER и XMLRIVER_KEY. Для google: loc из regions[].google_loc, lr=язык (RU), domain — id домена Google (опц.)."
+  },
+  "yandex_cloud": {
+    "endpoint": "https://api.search.cloud.yandex.net/v1/search",
+    "_comment": "Нужны YANDEX_API_KEY и YANDEX_FOLDER_ID. Поиск Яндекса через Yandex Cloud Search API."
+  }
+}
