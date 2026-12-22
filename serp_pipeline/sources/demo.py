@@ -34,6 +34,8 @@ def fetch(cfg: PipelineConfig) -> tuple[list[SerpItem], SourceReport]:
         f"ДЕМО-ДАННЫЕ: синтетическая выдача ({len(items)} позиций), "
         "живые источники не обращались."
     )
+    for it in items:
+        it.engine = "demo"
     return normalize_items(items), report
 
 

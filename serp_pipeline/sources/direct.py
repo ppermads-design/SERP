@@ -128,4 +128,6 @@ def fetch(cfg: PipelineConfig) -> tuple[list[SerpItem], SourceReport]:
             f"{len(report.fetch_failed) + report.fetched} запросов не получено "
             "(см. fetch_failed). Для стабильного сбора — XMLRIVER_* или YANDEX_API_KEY."
         )
+    for it in items:
+        it.engine = "yandex"
     return normalize_items(items), report

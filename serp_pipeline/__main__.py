@@ -7,7 +7,9 @@
 
 Примеры:
   python3 -m serp_pipeline run --source demo
-  python3 -m serp_pipeline run --source xmlriver --out out/live
+  python3 -m serp_pipeline run --source auto            # Яндекс, при капче → Google
+  python3 -m serp_pipeline run --source google_direct   # только Google, без ключей
+  python3 -m serp_pipeline run --source xmlriver --engine google
   python3 -m serp_pipeline run --source demo --select domain1.ru,domain2.ru
   python3 -m serp_pipeline export --data out/competitors.json \
       --select-file selection.txt --out out
@@ -88,7 +90,7 @@ def cmd_run(args) -> int:
           f"регионы: {', '.join(r.name for r in cfg.regions)} · "
           f"запросов: {len(cfg.queries)} · глубина: {cfg.depth}")
 
-    items, report = fetch_source(source, cfg)
+    items, report = fetch_source(source, cfg, engine=args.engine)
     print(f"  собрано позиций: {len(items)}; запросов получено: {report.fetched}; "
           f"не получено: {len(report.fetch_failed)}")
     for n in report.notes:
@@ -116,6 +118,8 @@ def cmd_run(args) -> int:
                              blocklist.excluded_summary(split.excluded),
                              raw_count=len(items), excluded_count=len(split.excluded))
     meta["counts"]["candidates"] = len(ranked)
+    from .sources import engines_summary
+    meta["engines"] = engines_summary(items)
 
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -137,9 +141,14 @@ def cmd_run(args) -> int:
          "query": e.query, "region": e.region, "position": e.position}
         for e in split.excluded[:200]
     ]
-    render.write_interactive(out_dir / "competitors.html", cand_dicts, meta, excluded_sample)
+    interactive = out_dir / render.INTERACTIVE_NAME
+    # убираем устаревшее имя, если файл создавался прежней версией
+    legacy = out_dir / "competitors.html"
+    if legacy.exists() and legacy != interactive:
+        legacy.unlink()
+    render.write_interactive(interactive, cand_dicts, meta, excluded_sample)
 
-    print(f"✅ Интерактивный файл: {out_dir / 'competitors.html'}")
+    print(f"✅ Интерактивный файл: {interactive}")
     print(f"   данные: {out_dir / 'competitors.json'} · "
           f"сырая выдача: {out_dir / 'serp_raw.json'} · "
           f"исключённые: {out_dir / 'excluded.json'}")
@@ -148,12 +157,14 @@ def cmd_run(args) -> int:
             print(f"   ⚠️ {w}")
     print(f"   кандидатов: {len(ranked)} (минимум {cfg.min_competitors}); "
           f"порог выбора: {cfg.selection.min}–{cfg.selection.max}")
+    if meta.get("engines"):
+        print(f"   движки: {', '.join(f'{k}={v}' for k, v in meta['engines'].items())}")
 
     sel = _load_selection_arg(args)
     if sel:
         _emit_selection(cfg, ranked, meta, sel, out_dir)
     else:
-        print("   → Откройте competitors.html, отметьте 10–15 конкурентов "
+        print(f"   → Откройте «{render.INTERACTIVE_NAME}», отметьте 10–15 конкурентов "
               "и нажмите «Экспорт Markdown» / «Экспорт HTML».")
     return 0
 
@@ -163,7 +174,8 @@ def _cand_dict(c: aggregate.Candidate) -> dict:
         "domain": c.domain, "title": c.title, "score": c.score,
         "structure": c.structure, "structure_note": c.structure_note,
         "regions": c.regions, "regions_count": c.regions_count,
-        "queries": c.queries, "queries_count": c.queries_count,
+        "queries": c.queries, "query_urls": c.query_urls, "best_url": c.best_url,
+        "queries_count": c.queries_count,
         "best_pos": c.best_pos, "avg_pos": c.avg_pos, "top3_count": c.top3_count,
         "sample_urls": c.sample_urls,
     }
@@ -238,7 +250,10 @@ def main(argv: list[str] | None = None) -> int:
 
     p_run = sub.add_parser("run", help="полный цикл сбора и сборки интерактивного HTML")
     p_run.add_argument("--source", choices=SOURCES, default="demo",
-                       help="источник выдачи (по умолчанию demo — офлайн-фикстуры)")
+                       help="источник выдачи: demo | auto (Яндекс→Google-фолбэк) | "
+                            "direct | google_direct | xmlriver | yandex_cloud")
+    p_run.add_argument("--engine", choices=("yandex", "google"), default="yandex",
+                       help="движок для --source xmlriver (по умолчанию yandex)")
     p_run.add_argument("--config", default=None, help="путь к pipeline.json")
     p_run.add_argument("--queries", default=None, help="путь к списку запросов")
     p_run.add_argument("--out", default="out", help="каталог выходных файлов")

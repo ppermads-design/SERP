@@ -2,11 +2,12 @@
   "_comment": "Конфигурация пайплайна подбора конкурентов. Все пути относительно корня репозитория.",
   "engine": "yandex",
   "regions": [
-    { "id": "brest",  "name": "Брест",           "lr": 153, "country": "BY" },
-    { "id": "minsk",  "name": "Минск",           "lr": 157, "country": "BY" },
-    { "id": "moscow", "name": "Москва",          "lr": 213, "country": "RU" },
-    { "id": "spb",    "name": "Санкт-Петербург", "lr": 2,   "country": "RU" }
+    { "id": "brest",  "name": "Брест",           "lr": 153, "country": "BY", "google_loc": null },
+    { "id": "minsk",  "name": "Минск",           "lr": 157, "country": "BY", "google_loc": null },
+    { "id": "moscow", "name": "Москва",          "lr": 213, "country": "RU", "google_loc": 1011969 },
+    { "id": "spb",    "name": "Санкт-Петербург", "lr": 2,   "country": "RU", "google_loc": null }
   ],
+  "_google_loc_comment": "google_loc — id Google-региона из справочника XMLRiver (для движка google). null = без привязки к городу; узнайте id на xmlriver.com и подставьте (Москва: 1011969 — из официального примера).",
   "depth": 20,
   "min_competitors": 25,
   "selection": { "min": 10, "max": 15 },
@@ -23,9 +24,12 @@
   },
   "xmlriver": {
     "endpoint": "http://xmlriver.com/search_yandex/xml",
+    "google_endpoint": "http://xmlriver.com/search/xml",
+    "google_lr": "RU",
+    "google_domain": null,
     "groupby": 10,
     "max_retries": 4,
-    "_comment": "Нужны переменные окружения XMLRIVER_USER и XMLRIVER_KEY."
+    "_comment": "Нужны переменные окружения XMLRIVER_USER и XMLRIVER_KEY. Для google: loc из regions[].google_loc, lr=язык (RU), domain — id домена Google (опц.)."
   },
   "yandex_cloud": {
     "endpoint": "https://api.search.cloud.yandex.net/v1/search",

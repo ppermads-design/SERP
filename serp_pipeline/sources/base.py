@@ -12,6 +12,7 @@ class SerpItem:
     url: str
     title: str = ""
     domain: str = ""
+    engine: str = ""     # откуда пришёл результат: yandex | google | demo
 
     def to_dict(self) -> dict:
         return {
@@ -21,6 +22,7 @@ class SerpItem:
             "url": self.url,
             "title": self.title,
             "domain": self.domain,
+            "engine": self.engine,
         }
 
 

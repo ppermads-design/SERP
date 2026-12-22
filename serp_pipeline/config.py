@@ -15,6 +15,7 @@ class Region:
     name: str
     lr: int
     country: str = ""
+    google_loc: int | None = None   # id Google-региона для XMLRiver (справочник xmlriver.com)
 
 
 @dataclass

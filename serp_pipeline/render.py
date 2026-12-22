@@ -1,9 +1,11 @@
 """Сборка интерактивного HTML и экспортных файлов (MD / HTML / JSON).
 
-Интерактивный файл competitors.html — самоодостаточный документ с
-встроенными данными: открывается двойным кликом, работает офлайн.
-В нём фильтры, выбор 10–15 конкурентов (пороги из конфига) и кнопки
-экспорта выбранного в Markdown и HTML — готовых для GitHub.
+Интерактивный файл «Подбор конкурентов · интерактивный выбор.html» —
+самодостаточный документ с встроенными данными: открывается двойным
+кликом, работает офлайн. В нём фильтры, колонка «Страница в топе» с
+конечными ссылками для ручной проверки, выбор 10–15 конкурентов (пороги
+из конфига) и кнопки экспорта выбранного в Markdown и HTML — готовых
+для GitHub.
 """
 from __future__ import annotations
 
@@ -13,9 +15,23 @@ from datetime import datetime, timezone
 from .aggregate import STRUCTURE_LABEL, Candidate
 from .config import PipelineConfig
 
+# Имя интерактивного файла — как его называет заказчик
+INTERACTIVE_NAME = "Подбор конкурентов · интерактивный выбор.html"
+
 
 def _now_iso() -> str:
     return datetime.now(timezone.utc).astimezone().strftime("%Y-%m-%d %H:%M %Z")
+
+
+def _path_short(url: str) -> str:
+    """Короткое отображение URL: путь (+домен, если хоста нет)."""
+    from urllib.parse import urlparse
+    try:
+        p = urlparse(url)
+    except ValueError:
+        return url
+    path = (p.path or "/").rstrip("/") or "/"
+    return path if path != "/" else (p.netloc or "/")
 
 
 def build_meta(cfg: PipelineConfig, source_report, warnings: list[str],
@@ -63,6 +79,8 @@ def _selection_rows(selected: list[Candidate]) -> list[dict]:
             "regions": c.regions,
             "regions_count": c.regions_count,
             "queries": c.queries,
+            "query_urls": getattr(c, "query_urls", {}),
+            "best_url": getattr(c, "best_url", ""),
             "queries_count": c.queries_count,
             "best_pos": c.best_pos,
             "avg_pos": c.avg_pos,
@@ -97,7 +115,8 @@ def export_markdown(selected: list[dict], meta: dict) -> str:
     for r in selected:
         regs = ", ".join(region_names.get(rid, rid) for rid in r["regions"])
         title = (r["title"] or "—").replace("|", "\\|")[:60]
-        L.append(f"| {r['n']} | [{r['domain']}](https://{r['domain']}) | {title} | {regs} "
+        link = r.get("best_url") or f"https://{r['domain']}"
+        L.append(f"| {r['n']} | [{r['domain']}]({link}) | {title} | {regs} "
                  f"| {r['queries_count']} | {r['avg_pos']} | {r['best_pos']} "
                  f"| {r['structure_label']} | {r['score']} |")
     L.append("")
@@ -106,6 +125,8 @@ def export_markdown(selected: list[dict], meta: dict) -> str:
     for r in selected:
         L.append(f"### {r['n']}. {r['domain']}" + (f" — {r['title']}" if r["title"] else ""))
         L.append("")
+        best = r.get("best_url") or f"https://{r['domain']}"
+        L.append(f"- **Страница для проверки:** [{best}]({best})")
         L.append(f"- **Тип:** https://{r['domain']}")
         regs = ", ".join(f"{region_names.get(rid, rid)} (поз. {', '.join(map(str, sorted(set(r['regions'][rid]))))})"
                          for rid in r["regions"])
@@ -118,9 +139,11 @@ def export_markdown(selected: list[dict], meta: dict) -> str:
             L.append("- **Примеры страниц в выдаче:**")
             for u in r["sample_urls"]:
                 L.append(f"  - {u}")
-        L.append("- **Позиции по запросам:**")
+        L.append("- **Позиции по запросам (кликабельно):**")
+        q_urls = r.get("query_urls") or {}
         for q, p in sorted(r["queries"].items(), key=lambda kv: kv[1]):
-            L.append(f"  - {p}. {q}")
+            u = q_urls.get(q)
+            L.append(f"  - {p}. [{q}]({u})" if u else f"  - {p}. {q}")
         L.append("")
     return "\n".join(L)
 
@@ -134,28 +157,35 @@ def export_html(selected: list[dict], meta: dict) -> str:
     regions = ", ".join(f"{r['name']} (lr={r['lr']})" for r in meta["regions"])
     rows_html = []
     for r in selected:
+        best = r.get("best_url") or f"https://{r['domain']}"
         rows_html.append(f"""<tr>
 <td>{r['n']}</td>
-<td><a href="https://{r['domain']}" target="_blank" rel="noopener">{r['domain']}</a></td>
+<td><a href="{best}" target="_blank" rel="noopener">{r['domain']}</a></td>
 <td>{_esc(r['title'])}</td>
 <td>{r['regions_count']}</td><td>{r['queries_count']}</td>
 <td>{r['avg_pos']}</td><td>{r['best_pos']}</td>
 <td>{r['structure_label']}</td><td>{r['score']}</td></tr>""")
     cards = []
     for r in selected:
-        qs = "".join(f"<li><b>{p}.</b> {_esc(q)}</li>" for q, p in sorted(r["queries"].items(), key=lambda kv: kv[1]))
+        best = r.get("best_url") or f"https://{r['domain']}"
+        q_urls = r.get("query_urls") or {}
+        qs = "".join(
+            (f"<li><b>{p}.</b> <a href=\"{_esc(q_urls[q])}\" target=\"_blank\" rel=\"noopener\">{_esc(q)}</a></li>"
+             if q_urls.get(q) else f"<li><b>{p}.</b> {_esc(q)}</li>")
+            for q, p in sorted(r["queries"].items(), key=lambda kv: kv[1]))
         urls = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{_esc(u)}</a></li>' for u in r["sample_urls"])
         regs = ", ".join(f"{rid}: поз. {', '.join(map(str, sorted(set(r['regions'][rid]))))}" for rid in r["regions"])
         cards.append(f"""<section class="card">
-<h3>{r['n']}. {r['domain']}</h3>
+<h3>{r['n']}. <a href="{best}" target="_blank" rel="noopener">{r['domain']}</a></h3>
 <p class="muted">{_esc(r['title'])}</p>
 <ul>
+<li><b>Страница для проверки:</b> <a href="{best}" target="_blank" rel="noopener" class="mono">{_esc(best)}</a></li>
 <li><b>Регионы:</b> {_esc(regs)}</li>
 <li><b>Покрытие:</b> {r['queries_count']} запросов · ср. {r['avg_pos']} · лучшая {r['best_pos']} · топ-3: {r['top3_count']} · score {r['score']}</li>
 <li><b>Структура:</b> {r['structure_label']}{(' — ' + _esc(r['structure_note'])) if r['structure_note'] else ''}</li>
 </ul>
 {('<p class="muted">Примеры страниц:</p><ul class="urls">' + urls + '</ul>') if urls else ''}
-<details><summary>Позиции по запросам</summary><ol>{qs}</ol></details>
+<details><summary>Позиции по запросам (кликабельно)</summary><ol>{qs}</ol></details>
 </section>""")
     return f"""<!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
@@ -312,6 +342,7 @@ footer{color:var(--muted);font-size:12px;padding:18px 4px 8px;text-align:center}
     <table>
       <thead><tr>
         <th style="width:34px">✓</th><th style="width:34px">#</th><th>Домен / название</th>
+        <th>Страница в топе</th>
         <th>Регионы</th><th class="hide-sm">Запросы</th><th>Позиции</th>
         <th>Структура публикации</th><th>Score</th>
       </tr></thead>
@@ -352,16 +383,30 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 
 /* ---------- мета ---------- */
-$("subline").textContent = [
-  "источник: " + META.source,
-  "ПС: " + META.engine,
-  "глубина: " + META.depth,
-  META.generated_at
-].join(" · ");
+{
+  const eng = META.engines || {};
+  const engKeys = Object.keys(eng);
+  const engStr = engKeys.length
+    ? "движки: " + engKeys.map(k => k + " " + eng[k]).join(" · ")
+    : "";
+  $("subline").textContent = [
+    "источник: " + META.source,
+    "ПС: " + META.engine,
+    engStr,
+    "глубина: " + META.depth,
+    META.generated_at
+  ].filter(Boolean).join(" · ");
+}
 
 {
   const b = [];
-  if (META.is_demo) b.push('<div class="banner warn">⚠️ <b>ДЕМО-ДАННЫЕ.</b> Выдача синтетическая — пайплайн прогнан офлайн-источником <code>demo</code>. Для живого среза перезапустите с <code>--source xmlriver</code> / <code>--source yandex_cloud</code> / <code>--source direct</code>.</div>');
+  if (META.is_demo) b.push('<div class="banner warn">⚠️ <b>ДЕМО-ДАННЫЕ.</b> Выдача синтетическая — пайплайн прогнан офлайн-источником <code>demo</code>. Для живого среза перезапустите с <code>--source auto</code> (Яндекс→Google-фолбэк), <code>--source xmlriver</code> или <code>--source google_direct</code>.</div>');
+  const eng = META.engines || {};
+  if (Object.keys(eng).length > 1) {
+    b.push('<div class="banner info">ℹ️ Данные собраны двумя движками: ' +
+      esc(Object.entries(eng).map(([k,v]) => k + " — " + v + " поз.").join(", ")) +
+      '. Неполученные Яндексом запросы добраны Google (фолбэк от CAPTCHA).</div>');
+  }
   (META.warnings || []).forEach(w => b.push('<div class="banner warn">⚠️ ' + esc(w) + '</div>'));
   (META.fetch?.notes || []).forEach(n => b.push('<div class="banner info">ℹ️ ' + esc(n) + '</div>'));
   const failed = META.fetch?.failed || [];
@@ -436,11 +481,13 @@ function render(){
       return `<span class="badge b-reg" title="позиции: ${esc([...new Set(pos)].sort((a,b)=>a-b).join(", "))}">${esc(regionName(rid))} · ${best}</span>`;
     }).join("");
     const detail = openRows.has(c.domain) ? detailHtml(c) : "";
+    const pageUrl = c.best_url || ("https://" + c.domain);
     return `<tr class="row ${sel?"sel":""}" data-d="${esc(c.domain)}">
       <td><input type="checkbox" data-cb="${esc(c.domain)}" ${sel?"checked":""} ${dis?"disabled":""}></td>
       <td>${i+1}</td>
       <td><a class="dom" href="https://${esc(c.domain)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(c.domain)}</a>
           <div class="collapsed-note">${esc((c.title||"").slice(0,90))}</div></td>
+      <td><a class="mono" href="${esc(pageUrl)}" target="_blank" rel="noopener" title="${esc(pageUrl)}" onclick="event.stopPropagation()">${esc(pathShort(pageUrl))} ↗</a></td>
       <td>${regs}</td>
       <td class="hide-sm">${c.queries_count}<div class="pos">топ-3: ${c.top3_count}</div></td>
       <td class="pos">ср ${c.avg_pos}<br>лучш ${c.best_pos}</td>
@@ -455,18 +502,33 @@ function render(){
 
 function regionName(rid){ const r = META.regions.find(x=>x.id===rid); return r?r.name:rid; }
 
+function pathShort(u){
+  try{
+    const x = new URL(u);
+    const p = (x.pathname || "/").replace(/\/$/,"") || "/";
+    return p === "/" ? x.hostname : p;
+  }catch(e){ return u; }
+}
+
 function detailHtml(c){
+  const qu = c.query_urls || {};
   const qs = Object.entries(c.queries).sort((a,b)=>a[1]-b[1])
-    .map(([q,p]) => `<li><b>${p}.</b> ${esc(q)}</li>`).join("");
+    .map(([q,p]) => {
+      const u = qu[q];
+      return u ? `<li><b>${p}.</b> <a href="${esc(u)}" target="_blank" rel="noopener">${esc(q)} ↗</a></li>`
+               : `<li><b>${p}.</b> ${esc(q)}</li>`;
+    }).join("");
+  const best = c.best_url || ("https://" + c.domain);
   const urls = (c.sample_urls||[]).map(u => `<li><a href="${esc(u)}" target="_blank" rel="noopener" class="mono">${esc(u)}</a></li>`).join("");
   const regs = Object.entries(c.regions).map(([rid,pos]) =>
     `<li><b>${esc(regionName(rid))}:</b> поз. ${[...new Set(pos)].sort((a,b)=>a-b).join(", ")}</li>`).join("");
-  return `<tr class="detail"><td colspan="8"><div class="inner">
+  return `<tr class="detail"><td colspan="9"><div class="inner">
+    <b>Проверить самому:</b> <a href="${esc(best)}" target="_blank" rel="noopener" class="mono">${esc(best)}</a><br>
     <b>Как публикует страницы:</b> ${esc(c.structure_note || "нет описания")}<br>
     <b>Структура:</b> ${structBadge(c)}
     <ul>${regs}</ul>
     ${urls ? `<div class="collapsed-note">Примеры страниц в выдаче:</div><ul>${urls}</ul>` : ""}
-    <div class="collapsed-note">Позиции по запросам:</div><ul>${qs}</ul>
+    <div class="collapsed-note">Позиции по запросам (кликабельно):</div><ul>${qs}</ul>
   </div></td></tr>`;
 }
 
@@ -531,7 +593,8 @@ function toMarkdown(sel){
   sel.forEach((c,i) => {
     const regs = Object.keys(c.regions).map(regionName).join(", ");
     const title = (c.title||"—").replace(/\|/g,"\\|").slice(0,60);
-    L.push(`| ${i+1} | [${c.domain}](https://${c.domain}) | ${title} | ${regs} | ${c.queries_count} | ${c.avg_pos} | ${c.best_pos} | ${structLabel(c)} | ${c.score} |`);
+    const link = c.best_url || ("https://" + c.domain);
+    L.push(`| ${i+1} | [${c.domain}](${link}) | ${title} | ${regs} | ${c.queries_count} | ${c.avg_pos} | ${c.best_pos} | ${structLabel(c)} | ${c.score} |`);
   });
   L.push("");
   L.push("## Карточки конкурентов");
@@ -539,6 +602,8 @@ function toMarkdown(sel){
   sel.forEach((c,i) => {
     L.push(`### ${i+1}. ${c.domain}` + (c.title ? ` — ${c.title}` : ""));
     L.push("");
+    const best = c.best_url || ("https://" + c.domain);
+    L.push(`- **Страница для проверки:** [${best}](${best})`);
     const regs = Object.entries(c.regions).map(([rid,pos]) =>
       `${regionName(rid)} (поз. ${[...new Set(pos)].sort((a,b)=>a-b).join(", ")})`).join("; ");
     L.push(`- **Регионы в выдаче:** ${regs}`);
@@ -549,8 +614,12 @@ function toMarkdown(sel){
       L.push("- **Примеры страниц в выдаче:**");
       c.sample_urls.forEach(u => L.push(`  - ${u}`));
     }
-    L.push("- **Позиции по запросам:**");
-    Object.entries(c.queries).sort((a,b)=>a[1]-b[1]).forEach(([q,p]) => L.push(`  - ${p}. ${q}`));
+    L.push("- **Позиции по запросам (кликабельно):**");
+    const qu = c.query_urls || {};
+    Object.entries(c.queries).sort((a,b)=>a[1]-b[1]).forEach(([q,p]) => {
+      const u = qu[q];
+      L.push(u ? `  - ${p}. [${q}](${u})` : `  - ${p}. ${q}`);
+    });
     L.push("");
   });
   return L.join("\n");
@@ -562,18 +631,27 @@ function structLabel(c){
 function toHtml(sel){
   const m = META;
   const demo = m.is_demo ? '<div class="banner warn">⚠️ ДЕМО-ДАННЫЕ: синтетическая выдача.</div>' : "";
-  const rows = sel.map((c,i)=>`<tr><td>${i+1}</td><td><a href="https://${esc(c.domain)}">${esc(c.domain)}</a></td>
+  const rows = sel.map((c,i)=>{
+    const best = c.best_url || ("https://" + c.domain);
+    return `<tr><td>${i+1}</td><td><a href="${esc(best)}">${esc(c.domain)}</a></td>
     <td>${esc((c.title||"").slice(0,80))}</td><td>${Object.keys(c.regions).map(regionName).join(", ")}</td>
-    <td>${c.queries_count}</td><td>${c.avg_pos}</td><td>${c.best_pos}</td><td>${esc(structLabel(c))}</td><td>${c.score}</td></tr>`).join("");
+    <td>${c.queries_count}</td><td>${c.avg_pos}</td><td>${c.best_pos}</td><td>${esc(structLabel(c))}</td><td>${c.score}</td></tr>`;
+  }).join("");
   const cards = sel.map((c,i)=>{
-    const qs = Object.entries(c.queries).sort((a,b)=>a[1]-b[1]).map(([q,p])=>`<li><b>${p}.</b> ${esc(q)}</li>`).join("");
+    const best = c.best_url || ("https://" + c.domain);
+    const qu = c.query_urls || {};
+    const qs = Object.entries(c.queries).sort((a,b)=>a[1]-b[1]).map(([q,p])=>{
+      const u = qu[q];
+      return u ? `<li><b>${p}.</b> <a href="${esc(u)}">${esc(q)}</a></li>` : `<li><b>${p}.</b> ${esc(q)}</li>`;
+    }).join("");
     const urls = (c.sample_urls||[]).map(u=>`<li><a href="${esc(u)}">${esc(u)}</a></li>`).join("");
-    return `<section class="card"><h3>${i+1}. ${esc(c.domain)}</h3><p class="muted">${esc(c.title||"")}</p>
-      <ul><li><b>Регионы:</b> ${esc(Object.entries(c.regions).map(([rid,pos])=>regionName(rid)+": "+[...new Set(pos)].sort((a,b)=>a-b).join(", ")).join("; "))}</li>
+    return `<section class="card"><h3>${i+1}. <a href="${esc(best)}">${esc(c.domain)}</a></h3><p class="muted">${esc(c.title||"")}</p>
+      <ul><li><b>Страница для проверки:</b> <a href="${esc(best)}" class="mono">${esc(best)}</a></li>
+      <li><b>Регионы:</b> ${esc(Object.entries(c.regions).map(([rid,pos])=>regionName(rid)+": "+[...new Set(pos)].sort((a,b)=>a-b).join(", ")).join("; "))}</li>
       <li><b>Покрытие:</b> ${c.queries_count} запросов · ср. ${c.avg_pos} · лучшая ${c.best_pos} · топ-3: ${c.top3_count} · score ${c.score}</li>
       <li><b>Структура:</b> ${esc(structLabel(c))}${c.structure_note?" — "+esc(c.structure_note):""}</li></ul>
       ${urls?`<p class="muted">Примеры страниц:</p><ul class="urls">${urls}</ul>`:""}
-      <details><summary>Позиции по запросам</summary><ol>${qs}</ol></details></section>`;
+      <details><summary>Позиции по запросам (кликабельно)</summary><ol>${qs}</ol></details></section>`;
   }).join("");
   return `<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Конкуренты — ${stamp()}</title><style>

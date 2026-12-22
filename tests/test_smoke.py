@@ -18,6 +18,41 @@ from serp_pipeline import blocklist, render  # noqa: E402
 from serp_pipeline.__main__ import main as cli_main  # noqa: E402
 from serp_pipeline.aggregate import STRUCTURE_LABEL  # noqa: E402
 from serp_pipeline.config import load_config  # noqa: E402
+from serp_pipeline.sources import SourceReport, engines_summary, merge_fallback  # noqa: E402
+from serp_pipeline.sources.base import SerpItem  # noqa: E402
+from serp_pipeline.sources.google_direct import parse_google  # noqa: E402
+
+
+def test_google_parser():
+    """Парсер Google: органика, /url?q= редиректы, отсев внутренних ссылок."""
+    html = """
+    <div><a href="https://studio-prime.ru/landing"><h3>Студия Прайм — дизайн</h3></a></div>
+    <div><a href="/url?q=https://atelier-1.ru/uslugi&sa=U"><h3>Ателье-1</h3></a></div>
+    <div><a href="https://www.google.com/search?q=x"><h3>Внутренняя Google</h3></a></div>
+    <div><a href="https://studio-prime.ru/dup"><h3>Дубль домена</h3></a></div>
+    """
+    items = parse_google(html, "дизайн студия", "moscow", 10)
+    assert len(items) == 2, f"ожидалось 2 результата, получено {len(items)}"
+    assert items[0].domain == "studio-prime.ru"
+    assert items[1].url == "https://atelier-1.ru/uslugi", "редирект /url?q= не развёрнут"
+    assert all(i.engine == "google" for i in items)
+
+
+def test_merge_fallback():
+    """Фолбэк: пара, закрытая Google, выбывает из fetch_failed."""
+    y_items = [SerpItem(query="q1", region="moscow", position=1,
+                        url="https://a.ru/", domain="a.ru", engine="yandex")]
+    y_rep = SourceReport(source="yandex_direct", fetched=1,
+                         fetch_failed=[{"query": "q2", "region": "moscow", "reason": "captcha"}])
+    g_items = [SerpItem(query="q2", region="moscow", position=1,
+                        url="https://b.ru/x", domain="b.ru", engine="google")]
+    g_rep = SourceReport(source="google_direct", fetched=1)
+    items, rep = merge_fallback(y_items, y_rep, g_items, g_rep,
+                                "yandex_direct", "google_direct")
+    assert len(items) == 2
+    assert rep.fetch_failed == [], "закрытая пара должна выбыть из failed"
+    assert engines_summary(items) == {"yandex": 1, "google": 1}
+    assert any("Фолбэк" in n for n in rep.notes)
 
 
 def test_blocklist_filters_middlemen():
@@ -45,8 +80,9 @@ def test_full_demo_run(tmp_path: Path):
     assert rc == 0
 
     # 1. есть интерактивный html с валидным встроенным JSON
-    html_path = out / "competitors.html"
-    assert html_path.exists(), "нет competitors.html"
+    html_path = out / render.INTERACTIVE_NAME
+    assert html_path.exists(), f"нет файла {render.INTERACTIVE_NAME}"
+    assert not (out / "competitors.html").exists(), "устаревшее имя файла осталось"
     html = html_path.read_text(encoding="utf-8")
     m = re.search(r"const DATA = (\{.*?\});\n", html, re.S)
     assert m, "в html нет блока DATA"
@@ -83,6 +119,17 @@ def test_full_demo_run(tmp_path: Path):
     # 7. демо помечен
     assert meta["is_demo"] is True
     assert "ДЕМО" in html
+
+    # 7а. конечные ссылки на страницы конкурентов — в данных и в интерфейсе
+    assert meta.get("engines") == {"demo": 640}
+    for c in cands[:5]:
+        assert c.get("best_url", "").startswith("http"), f"нет best_url у {c['domain']}"
+        assert c.get("query_urls"), f"нет query_urls у {c['domain']}"
+    assert "Страница в топе" in html, "нет колонки «Страница в топе»"
+    assert cands[0]["best_url"] in html, "конечная ссылка не встроена в html"
+    # запросы кликабельны (ссылка на конкретную страницу)
+    some_query_url = next(iter(cands[0]["query_urls"].values()))
+    assert some_query_url in html, "ссылки запрос→страница не встроены в html"
 
     # 8. журнал исключений непуст и содержит посредников
     excluded = json.loads((out / "excluded.json").read_text(encoding="utf-8"))
@@ -139,6 +186,10 @@ def test_selection_rows_and_exports_pure():
 if __name__ == "__main__":
     test_blocklist_filters_middlemen()
     print("✅ test_blocklist_filters_middlemen")
+    test_google_parser()
+    print("✅ test_google_parser")
+    test_merge_fallback()
+    print("✅ test_merge_fallback")
     with tempfile.TemporaryDirectory() as td:
         test_full_demo_run(Path(td))
     print("✅ test_full_demo_run")

@@ -37,6 +37,8 @@ class Candidate:
     title: str = ""
     regions: dict = field(default_factory=dict)        # region_id -> [positions]
     queries: dict = field(default_factory=dict)        # query -> best position
+    query_urls: dict = field(default_factory=dict)     # query -> url лучшей позиции
+    best_url: str = ""                                 # url с лучшей позицией (для проверки)
     sample_urls: list[str] = field(default_factory=list)
     structure: str = "unknown"
     structure_note: str = ""
@@ -72,6 +74,7 @@ def aggregate(items: list[SerpItem], cfg: PipelineConfig,
     pages_info = pages_info or {}
     by_domain: dict[str, Candidate] = {}
 
+    best_seen: dict[str, int] = {}   # domain -> позиция лучшего url
     for it in items:
         if not it.domain:
             continue
@@ -80,6 +83,11 @@ def aggregate(items: list[SerpItem], cfg: PipelineConfig,
         prev = cand.queries.get(it.query)
         if prev is None or it.position < prev:
             cand.queries[it.query] = it.position
+            cand.query_urls[it.query] = it.url
+        # url с лучшей позицией — прямая ссылка для ручной проверки
+        if it.domain not in best_seen or it.position < best_seen[it.domain]:
+            best_seen[it.domain] = it.position
+            cand.best_url = it.url
         if it.title and not cand.title:
             cand.title = it.title
         if len(cand.sample_urls) < 6 and it.url not in cand.sample_urls:
