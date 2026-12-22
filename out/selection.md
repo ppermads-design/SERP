@@ -1,312 +1,221 @@
-# Конкуренты — выгрузка от 2026-12-22 15:51 UTC ⚠️ **ДЕМО-ДАННЫЕ** (синтетические, не живая выдача).
+# Конкуренты — выгрузка от 2026-12-22 20:19 RTZ 2 (зима)
 
-- **Источник:** `demo` · **ПС:** yandex · **Глубина выдачи:** 10
+- **Источник:** `auto(xmlriver_yandex)` · **ПС:** yandex · **Глубина выдачи:** 10
 - **Регионы:** Брест (lr=153), Минск (lr=157), Москва (lr=213), Санкт-Петербург (lr=2)
-- **Запросы (8):** дизайн студия интерьера; дизайн-студия интерьера; заказать дизайн проект квартиры; дизайн интерьера квартир под ключ; студия дизайна интерьера заказать; проект интерьера квартиры цена; интерьерное проектирование на заказ; сделать дизайн проект квартиры
-- **Кандидатов после фильтрации:** 33 · исключено URL-позиций посредников: 98
-- **Выбрано конкурентов:** 12
+- **Запросы (4):** волосковый перманент бровей; перманент бровей волосковая техника; сделать перманент бровей в волосковой технике; сколько стоит перманент бровей в волосковой технике
+- **Кандидатов после фильтрации:** 38 · исключено URL-позиций посредников: 36
+- **Выбрано конкурентов:** 13
 
 ## Сводная таблица
 
 | # | Домен | Название | Регионы | Запросов | Ср. поз. | Лучшая | Структура страниц | Score |
 |---|-------|----------|---------|----------|----------|--------|--------------------|-------|
-| 1 | [styleme.ru](https://styleme.ru/uslugi/dizajn) | Студия дизайна StyleMe (федеральная) | Брест, Минск, Москва, Санкт-Петербург | 8 | 4.5 | 1 | Отдельные страницы под запросы | 59.5 |
-| 2 | [studio-brest.by](https://studio-brest.by/portfolio) | Студия интерьера Brest Studio | Брест | 8 | 4.0 | 1 | Хабовая структура (разделы) | 32.0 |
-| 3 | [vernadsky-design.by](https://vernadsky-design.by/dizajn-interera) | Дизайн-бюро Внадского | Минск | 7 | 3.3 | 1 | Отдельные страницы под запросы | 30.7 |
-| 4 | [artinterior.by](https://artinterior.by/ceny) | АртИнтерьер Минск | Минск | 7 | 4.1 | 1 | Отдельные страницы под запросы | 29.9 |
-| 5 | [grandinterior.ru](https://grandinterior.ru/dizajn-proekt-kvartiry) | ГрандИнтерьер Петербург | Санкт-Петербург | 8 | 5.1 | 1 | Отдельные страницы под запросы | 27.9 |
-| 6 | [belrest-interior.by](https://belrest-interior.by/dizajn-kvartiry) | БелРест Интерьер | Брест | 7 | 5.0 | 1 | Отдельные страницы под запросы | 27.0 |
-| 7 | [interier-brest.by](https://interier-brest.by/uslugi/dizajn) | Интерьер-бюро «Брест-Интерьер» | Брест | 8 | 4.1 | 1 | Отдельные страницы под запросы | 26.9 |
-| 8 | [sever-design.ru](https://sever-design.ru/dizajn-interera) | Север Дизайн Бюро | Санкт-Петербург | 7 | 5.1 | 1 | Отдельные страницы под запросы | 26.9 |
-| 9 | [domdesign.by](https://domdesign.by/dizajn-proekt-kvartiry) | ДомДизайн — студия интерьера | Минск | 7 | 5.3 | 1 | Отдельные страницы под запросы | 26.7 |
-| 10 | [atelier-polesye.by](https://atelier-polesye.by/dizajn-interera) | Ателье интерьера «Полесье» | Брест | 7 | 5.6 | 1 | Отдельные страницы под запросы | 26.4 |
-| 11 | [palace-design.ru](https://palace-design.ru/ceny) | Palace Design — студия интерьера | Санкт-Петербург | 8 | 5.6 | 2 | Отдельные страницы под запросы | 25.4 |
-| 12 | [vanguard-design.ru](https://vanguard-design.ru/dizajn-kvartiry) | Vanguard Design Studio | Москва | 4 | 4.2 | 1 | Отдельные страницы под запросы | 22.8 |
+| 1 | [yudinastudio.ru](https://yudinastudio.ru/uslugi/tatuazh-brovej-voloskovaya-tehnika/) | Волосковый татуаж бровей в Москве — цены на... | Москва, Санкт-Петербург | 4 | 3.1 | 1 | Хабовая структура (разделы) | 27.9 |
+| 2 | [soul-permanent.ru](https://soul-permanent.ru/voloskovoy-tatuazh-brovey) | Микроблейдинг или волосковый метод — в чём разница... | Брест, Москва | 4 | 4.2 | 2 | Не определено | 22.8 |
+| 3 | [permanent-makeup.ru](https://permanent-makeup.ru/tatuaj-brovey/voloskovaya-tekhnika/) | Волосковые брови в СПб: фото, цена, отзывы | Санкт-Петербург | 3 | 3.7 | 1 | Не определено | 17.3 |
+| 4 | [allsymmetry.ru](https://allsymmetry.ru/voloskovaya) | Волосковая техника бровей в Москве — наноштрих | Минск, Москва | 2 | 4.3 | 2 | Не определено | 16.7 |
+| 5 | [permanent-gudlab.by](https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/) | Перманентный макияж (татуаж) бровей в волосковой... | Брест, Минск | 3 | 6.0 | 3 | Не определено | 16.0 |
+| 6 | [beauty-permanent.by](https://beauty-permanent.by/voloskovaya-tekhnika-brovei) | Волосковой татуаж бровей в Минске. Перманент... | Минск | 3 | 5.7 | 3 | Не определено | 13.3 |
+| 7 | [facultetkrasoti.ru](https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey) | Волосковый перманентный макияж бровей: описание... | Брест, Москва | 4 | 8.2 | 6 | Не определено | 12.8 |
+| 8 | [oblaka4you.ru](https://oblaka4you.ru/voloskovaya-tehnika-permanentnogo-makiyazha) | Волосковая техника перманентного макияжа бровей | Санкт-Петербург | 1 | 5.0 | 5 | Не определено | 10.0 |
+| 9 | [sm-estetica.ru](https://www.sm-estetica.ru/methods/permanent_makeup/tatuazh-brovey/voloskovy/) | Волосковый татуаж — цена перманентного макияжа... | Брест, Москва | 1 | 8.0 | 8 | Не определено | 10.0 |
+| 10 | [brovi.spb.ru](https://brovi.spb.ru/service/brovi/voloskovaya-tekhnika/) | Татуаж по выгодной цене от студии БРОВИ Permanent... | Санкт-Петербург | 3 | 7.3 | 6 | Не определено | 9.7 |
+| 11 | [face-art.ru](https://face-art.ru/tatuazh_brovej/voloskovyj_tatuazh/) | Волосковая техника татуажа бровей в СПб: цена на... | Санкт-Петербург | 3 | 9.0 | 8 | Не определено | 8.0 |
+| 12 | [browsekta.by](https://browsekta.by/uslugi/permanentnyj_makiyazh_brovej) | Перманентный макияж бровей в Минске — цена | Минск | 2 | 8.5 | 8 | Хабовая структура (разделы) | 9.5 |
+| 13 | [enibrow.ru](https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/) | Волосковый татуаж бровей в Москве — Натуральный... | Москва | 1 | 9.0 | 9 | Не определено | 6.0 |
 
 ## Карточки конкурентов
 
-### 1. styleme.ru — Студия дизайна StyleMe (федеральная)
+### 1. yudinastudio.ru — Волосковый татуаж бровей в Москве — цены на...
 
-- **Страница для проверки:** [https://styleme.ru/uslugi/dizajn](https://styleme.ru/uslugi/dizajn)
-- **Тип:** https://styleme.ru
-- **Регионы в выдаче:** Брест (поз. 3, 6, 7, 8), Минск (поз. 1, 3, 4, 8, 9), Москва (поз. 2, 3, 4, 5, 9), Санкт-Петербург (поз. 1, 2, 3, 4, 10)
-- **Покрытие запросов:** 8, ср. позиция 4.5, лучшая 1, топ-3: 14
-- **Структура публикации:** Отдельные страницы под запросы
-  - Демо: сайт создаёт отдельные посадочные страницы под запросы.
-- **Примеры страниц в выдаче:**
-  - https://styleme.ru/dizajn-interera
-  - https://styleme.ru/dizajn-proekt-kvartiry
-  - https://styleme.ru/uslugi/dizajn
-  - https://styleme.ru/dizajn-kvartiry
-  - https://styleme.ru/portfolio
-  - https://styleme.ru/ceny
-- **Позиции по запросам (кликабельно):**
-  - 1. [заказать дизайн проект квартиры](https://styleme.ru/uslugi/dizajn)
-  - 1. [интерьерное проектирование на заказ](https://styleme.ru/uslugi)
-  - 1. [сделать дизайн проект квартиры](https://styleme.ru/proekty)
-  - 2. [дизайн-студия интерьера](https://styleme.ru/dizajn-proekt-kvartiry)
-  - 2. [студия дизайна интерьера заказать](https://styleme.ru/portfolio)
-  - 3. [дизайн студия интерьера](https://styleme.ru/dizajn-interera)
-  - 3. [дизайн интерьера квартир под ключ](https://styleme.ru/dizajn-kvartiry)
-  - 3. [проект интерьера квартиры цена](https://styleme.ru/ceny)
-
-### 2. studio-brest.by — Студия интерьера Brest Studio
-
-- **Страница для проверки:** [https://studio-brest.by/portfolio](https://studio-brest.by/portfolio)
-- **Тип:** https://studio-brest.by
-- **Регионы в выдаче:** Брест (поз. 1, 2, 3, 4, 5, 10)
-- **Покрытие запросов:** 8, ср. позиция 4.0, лучшая 1, топ-3: 6
+- **Страница для проверки:** [https://yudinastudio.ru/uslugi/tatuazh-brovej-voloskovaya-tehnika/](https://yudinastudio.ru/uslugi/tatuazh-brovej-voloskovaya-tehnika/)
+- **Тип:** https://yudinastudio.ru
+- **Регионы в выдаче:** Москва (поз. 1, 2, 6), Санкт-Петербург (поз. 2, 5)
+- **Покрытие запросов:** 4, ср. позиция 3.1, лучшая 1, топ-3: 4
 - **Структура публикации:** Хабовая структура (разделы)
-  - Демо: контент собран в разделах-хабах.
+  - Трафик идёт в один раздел (хаб) — контент собран в рубриках, а не отдельной страницей под каждый запрос.
 - **Примеры страниц в выдаче:**
-  - https://studio-brest.by/uslugi
-  - https://studio-brest.by/portfolio
+  - https://yudinastudio.ru/uslugi/tatuazh-brovej-voloskovaya-tehnika/
+  - https://yudinastudio.ru/sankt-peterburg/s-uslugi/s-tatuazh-brovej-voloskovaya-tehnika/
 - **Позиции по запросам (кликабельно):**
-  - 1. [дизайн-студия интерьера](https://studio-brest.by/portfolio)
-  - 1. [студия дизайна интерьера заказать](https://studio-brest.by/uslugi)
-  - 1. [сделать дизайн проект квартиры](https://studio-brest.by/portfolio)
-  - 2. [заказать дизайн проект квартиры](https://studio-brest.by/uslugi)
-  - 3. [дизайн интерьера квартир под ключ](https://studio-brest.by/portfolio)
-  - 3. [проект интерьера квартиры цена](https://studio-brest.by/portfolio)
-  - 4. [дизайн студия интерьера](https://studio-brest.by/uslugi)
-  - 5. [интерьерное проектирование на заказ](https://studio-brest.by/uslugi)
+  - 1. [волосковый перманент бровей](https://yudinastudio.ru/uslugi/tatuazh-brovej-voloskovaya-tehnika/)
+  - 1. [перманент бровей волосковая техника](https://yudinastudio.ru/uslugi/tatuazh-brovej-voloskovaya-tehnika/)
+  - 2. [сделать перманент бровей в волосковой технике](https://yudinastudio.ru/uslugi/tatuazh-brovej-voloskovaya-tehnika/)
+  - 5. [сколько стоит перманент бровей в волосковой технике](https://yudinastudio.ru/sankt-peterburg/s-uslugi/s-tatuazh-brovej-voloskovaya-tehnika/)
 
-### 3. vernadsky-design.by — Дизайн-бюро Внадского
+### 2. soul-permanent.ru — Микроблейдинг или волосковый метод — в чём разница...
 
-- **Страница для проверки:** [https://vernadsky-design.by/dizajn-interera](https://vernadsky-design.by/dizajn-interera)
-- **Тип:** https://vernadsky-design.by
-- **Регионы в выдаче:** Минск (поз. 1, 2, 3, 4, 7)
-- **Покрытие запросов:** 7, ср. позиция 3.3, лучшая 1, топ-3: 4
-- **Структура публикации:** Отдельные страницы под запросы
-  - Демо: сайт создаёт отдельные посадочные страницы под запросы.
+- **Страница для проверки:** [https://soul-permanent.ru/voloskovoy-tatuazh-brovey](https://soul-permanent.ru/voloskovoy-tatuazh-brovey)
+- **Тип:** https://soul-permanent.ru
+- **Регионы в выдаче:** Брест (поз. 9), Москва (поз. 2, 3, 4)
+- **Покрытие запросов:** 4, ср. позиция 4.2, лучшая 2, топ-3: 3
+- **Структура публикации:** Не определено
+  - Мало данных в выдачи для классификации структуры.
 - **Примеры страниц в выдаче:**
-  - https://vernadsky-design.by/dizajn-interera
-  - https://vernadsky-design.by/dizajn-proekt-kvartiry
-  - https://vernadsky-design.by/uslugi/dizajn
-  - https://vernadsky-design.by/dizajn-kvartiry
-  - https://vernadsky-design.by/portfolio
-  - https://vernadsky-design.by/ceny
+  - https://soul-permanent.ru/tpost/mikroblejding-ili-voloskovyj-metod
+  - https://soul-permanent.ru/voloskovoy-tatuazh-brovey
 - **Позиции по запросам (кликабельно):**
-  - 1. [дизайн студия интерьера](https://vernadsky-design.by/dizajn-interera)
-  - 2. [дизайн интерьера квартир под ключ](https://vernadsky-design.by/dizajn-kvartiry)
-  - 2. [интерьерное проектирование на заказ](https://vernadsky-design.by/uslugi)
-  - 3. [проект интерьера квартиры цена](https://vernadsky-design.by/ceny)
-  - 4. [заказать дизайн проект квартиры](https://vernadsky-design.by/uslugi/dizajn)
-  - 4. [сделать дизайн проект квартиры](https://vernadsky-design.by/proekty)
-  - 7. [дизайн-студия интерьера](https://vernadsky-design.by/dizajn-proekt-kvartiry)
+  - 2. [волосковый перманент бровей](https://soul-permanent.ru/voloskovoy-tatuazh-brovey)
+  - 3. [перманент бровей волосковая техника](https://soul-permanent.ru/voloskovoy-tatuazh-brovey)
+  - 3. [сколько стоит перманент бровей в волосковой технике](https://soul-permanent.ru/voloskovoy-tatuazh-brovey)
+  - 4. [сделать перманент бровей в волосковой технике](https://soul-permanent.ru/voloskovoy-tatuazh-brovey)
 
-### 4. artinterior.by — АртИнтерьер Минск
+### 3. permanent-makeup.ru — Волосковые брови в СПб: фото, цена, отзывы
 
-- **Страница для проверки:** [https://artinterior.by/ceny](https://artinterior.by/ceny)
-- **Тип:** https://artinterior.by
-- **Регионы в выдаче:** Минск (поз. 1, 2, 3, 4, 7, 10)
-- **Покрытие запросов:** 7, ср. позиция 4.1, лучшая 1, топ-3: 4
-- **Структура публикации:** Отдельные страницы под запросы
-  - Демо: сайт создаёт отдельные посадочные страницы под запросы.
+- **Страница для проверки:** [https://permanent-makeup.ru/tatuaj-brovey/voloskovaya-tekhnika/](https://permanent-makeup.ru/tatuaj-brovey/voloskovaya-tekhnika/)
+- **Тип:** https://permanent-makeup.ru
+- **Регионы в выдаче:** Санкт-Петербург (поз. 1, 3, 7)
+- **Покрытие запросов:** 3, ср. позиция 3.7, лучшая 1, топ-3: 2
+- **Структура публикации:** Не определено
+  - Мало данных в выдачи для классификации структуры.
 - **Примеры страниц в выдаче:**
-  - https://artinterior.by/dizajn-interera
-  - https://artinterior.by/dizajn-proekt-kvartiry
-  - https://artinterior.by/uslugi/dizajn
-  - https://artinterior.by/dizajn-kvartiry
-  - https://artinterior.by/portfolio
-  - https://artinterior.by/ceny
+  - https://permanent-makeup.ru/tatuaj-brovey/voloskovaya-tekhnika/
 - **Позиции по запросам (кликабельно):**
-  - 1. [проект интерьера квартиры цена](https://artinterior.by/ceny)
-  - 2. [дизайн-студия интерьера](https://artinterior.by/dizajn-proekt-kvartiry)
-  - 2. [студия дизайна интерьера заказать](https://artinterior.by/portfolio)
-  - 3. [заказать дизайн проект квартиры](https://artinterior.by/uslugi/dizajn)
-  - 4. [дизайн студия интерьера](https://artinterior.by/dizajn-interera)
-  - 7. [интерьерное проектирование на заказ](https://artinterior.by/uslugi)
-  - 10. [дизайн интерьера квартир под ключ](https://artinterior.by/dizajn-kvartiry)
+  - 1. [перманент бровей волосковая техника](https://permanent-makeup.ru/tatuaj-brovey/voloskovaya-tekhnika/)
+  - 3. [сделать перманент бровей в волосковой технике](https://permanent-makeup.ru/tatuaj-brovey/voloskovaya-tekhnika/)
+  - 7. [волосковый перманент бровей](https://permanent-makeup.ru/tatuaj-brovey/voloskovaya-tekhnika/)
 
-### 5. grandinterior.ru — ГрандИнтерьер Петербург
+### 4. allsymmetry.ru — Волосковая техника бровей в Москве — наноштрих
 
-- **Страница для проверки:** [https://grandinterior.ru/dizajn-proekt-kvartiry](https://grandinterior.ru/dizajn-proekt-kvartiry)
-- **Тип:** https://grandinterior.ru
-- **Регионы в выдаче:** Санкт-Петербург (поз. 1, 3, 5, 7, 9, 10)
-- **Покрытие запросов:** 8, ср. позиция 5.1, лучшая 1, топ-3: 3
-- **Структура публикации:** Отдельные страницы под запросы
-  - Демо: сайт создаёт отдельные посадочные страницы под запросы.
+- **Страница для проверки:** [https://allsymmetry.ru/voloskovaya](https://allsymmetry.ru/voloskovaya)
+- **Тип:** https://allsymmetry.ru
+- **Регионы в выдаче:** Минск (поз. 6), Москва (поз. 2, 5)
+- **Покрытие запросов:** 2, ср. позиция 4.3, лучшая 2, топ-3: 1
+- **Структура публикации:** Не определено
+  - Мало данных в выдачи для классификации структуры.
 - **Примеры страниц в выдаче:**
-  - https://grandinterior.ru/dizajn-interera
-  - https://grandinterior.ru/dizajn-proekt-kvartiry
-  - https://grandinterior.ru/uslugi/dizajn
-  - https://grandinterior.ru/dizajn-kvartiry
-  - https://grandinterior.ru/portfolio
-  - https://grandinterior.ru/ceny
+  - https://allsymmetry.ru/voloskovaya
+  - https://allsymmetry.ru/tseny-permanent
 - **Позиции по запросам (кликабельно):**
-  - 1. [дизайн-студия интерьера](https://grandinterior.ru/dizajn-proekt-kvartiry)
-  - 1. [интерьерное проектирование на заказ](https://grandinterior.ru/uslugi)
-  - 3. [заказать дизайн проект квартиры](https://grandinterior.ru/uslugi/dizajn)
-  - 5. [студия дизайна интерьера заказать](https://grandinterior.ru/portfolio)
-  - 5. [проект интерьера квартиры цена](https://grandinterior.ru/ceny)
-  - 7. [сделать дизайн проект квартиры](https://grandinterior.ru/proekty)
-  - 9. [дизайн интерьера квартир под ключ](https://grandinterior.ru/dizajn-kvartiry)
-  - 10. [дизайн студия интерьера](https://grandinterior.ru/dizajn-interera)
+  - 2. [перманент бровей волосковая техника](https://allsymmetry.ru/voloskovaya)
+  - 5. [сколько стоит перманент бровей в волосковой технике](https://allsymmetry.ru/tseny-permanent)
 
-### 6. belrest-interior.by — БелРест Интерьер
+### 5. permanent-gudlab.by — Перманентный макияж (татуаж) бровей в волосковой...
 
-- **Страница для проверки:** [https://belrest-interior.by/dizajn-kvartiry](https://belrest-interior.by/dizajn-kvartiry)
-- **Тип:** https://belrest-interior.by
-- **Регионы в выдаче:** Брест (поз. 1, 2, 4, 6, 8, 9)
-- **Покрытие запросов:** 7, ср. позиция 5.0, лучшая 1, топ-3: 3
-- **Структура публикации:** Отдельные страницы под запросы
-  - Демо: сайт создаёт отдельные посадочные страницы под запросы.
+- **Страница для проверки:** [https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/](https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/)
+- **Тип:** https://permanent-gudlab.by
+- **Регионы в выдаче:** Брест (поз. 9), Минск (поз. 3, 4, 8)
+- **Покрытие запросов:** 3, ср. позиция 6.0, лучшая 3, топ-3: 1
+- **Структура публикации:** Не определено
+  - Мало данных в выдачи для классификации структуры.
 - **Примеры страниц в выдаче:**
-  - https://belrest-interior.by/dizajn-interera
-  - https://belrest-interior.by/dizajn-proekt-kvartiry
-  - https://belrest-interior.by/uslugi/dizajn
-  - https://belrest-interior.by/dizajn-kvartiry
-  - https://belrest-interior.by/portfolio
-  - https://belrest-interior.by/ceny
+  - https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/
 - **Позиции по запросам (кликабельно):**
-  - 1. [дизайн интерьера квартир под ключ](https://belrest-interior.by/dizajn-kvartiry)
-  - 1. [интерьерное проектирование на заказ](https://belrest-interior.by/uslugi)
-  - 2. [дизайн-студия интерьера](https://belrest-interior.by/dizajn-proekt-kvartiry)
-  - 4. [сделать дизайн проект квартиры](https://belrest-interior.by/proekty)
-  - 6. [студия дизайна интерьера заказать](https://belrest-interior.by/portfolio)
-  - 8. [дизайн студия интерьера](https://belrest-interior.by/dizajn-interera)
-  - 9. [проект интерьера квартиры цена](https://belrest-interior.by/ceny)
+  - 3. [сделать перманент бровей в волосковой технике](https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/)
+  - 4. [сколько стоит перманент бровей в волосковой технике](https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/)
+  - 8. [волосковый перманент бровей](https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/)
 
-### 7. interier-brest.by — Интерьер-бюро «Брест-Интерьер»
+### 6. beauty-permanent.by — Волосковой татуаж бровей в Минске. Перманент...
 
-- **Страница для проверки:** [https://interier-brest.by/uslugi/dizajn](https://interier-brest.by/uslugi/dizajn)
-- **Тип:** https://interier-brest.by
-- **Регионы в выдаче:** Брест (поз. 1, 2, 4, 5, 7)
-- **Покрытие запросов:** 8, ср. позиция 4.1, лучшая 1, топ-3: 2
-- **Структура публикации:** Отдельные страницы под запросы
-  - Демо: сайт создаёт отдельные посадочные страницы под запросы.
+- **Страница для проверки:** [https://beauty-permanent.by/voloskovaya-tekhnika-brovei](https://beauty-permanent.by/voloskovaya-tekhnika-brovei)
+- **Тип:** https://beauty-permanent.by
+- **Регионы в выдаче:** Минск (поз. 3, 5, 9)
+- **Покрытие запросов:** 3, ср. позиция 5.7, лучшая 3, топ-3: 1
+- **Структура публикации:** Не определено
+  - Мало данных в выдачи для классификации структуры.
 - **Примеры страниц в выдаче:**
-  - https://interier-brest.by/dizajn-interera
-  - https://interier-brest.by/dizajn-proekt-kvartiry
-  - https://interier-brest.by/uslugi/dizajn
-  - https://interier-brest.by/dizajn-kvartiry
-  - https://interier-brest.by/portfolio
-  - https://interier-brest.by/ceny
+  - https://beauty-permanent.by/voloskovaya-tekhnika-brovei
 - **Позиции по запросам (кликабельно):**
-  - 1. [заказать дизайн проект квартиры](https://interier-brest.by/uslugi/dizajn)
-  - 2. [сделать дизайн проект квартиры](https://interier-brest.by/proekty)
-  - 4. [дизайн-студия интерьера](https://interier-brest.by/dizajn-proekt-kvartiry)
-  - 4. [интерьерное проектирование на заказ](https://interier-brest.by/uslugi)
-  - 5. [дизайн студия интерьера](https://interier-brest.by/dizajn-interera)
-  - 5. [дизайн интерьера квартир под ключ](https://interier-brest.by/dizajn-kvartiry)
-  - 5. [студия дизайна интерьера заказать](https://interier-brest.by/portfolio)
-  - 7. [проект интерьера квартиры цена](https://interier-brest.by/ceny)
+  - 3. [сколько стоит перманент бровей в волосковой технике](https://beauty-permanent.by/voloskovaya-tekhnika-brovei)
+  - 5. [сделать перманент бровей в волосковой технике](https://beauty-permanent.by/voloskovaya-tekhnika-brovei)
+  - 9. [волосковый перманент бровей](https://beauty-permanent.by/voloskovaya-tekhnika-brovei)
 
-### 8. sever-design.ru — Север Дизайн Бюро
+### 7. facultetkrasoti.ru — Волосковый перманентный макияж бровей: описание...
 
-- **Страница для проверки:** [https://sever-design.ru/dizajn-interera](https://sever-design.ru/dizajn-interera)
-- **Тип:** https://sever-design.ru
-- **Регионы в выдаче:** Санкт-Петербург (поз. 1, 2, 6, 7, 9)
-- **Покрытие запросов:** 7, ср. позиция 5.1, лучшая 1, топ-3: 3
-- **Структура публикации:** Отдельные страницы под запросы
-  - Демо: сайт создаёт отдельные посадочные страницы под запросы.
+- **Страница для проверки:** [https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey](https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey)
+- **Тип:** https://facultetkrasoti.ru
+- **Регионы в выдаче:** Брест (поз. 10), Москва (поз. 6, 8, 9)
+- **Покрытие запросов:** 4, ср. позиция 8.2, лучшая 6, топ-3: 0
+- **Структура публикации:** Не определено
+  - Мало данных в выдачи для классификации структуры.
 - **Примеры страниц в выдаче:**
-  - https://sever-design.ru/dizajn-interera
-  - https://sever-design.ru/dizajn-proekt-kvartiry
-  - https://sever-design.ru/uslugi/dizajn
-  - https://sever-design.ru/dizajn-kvartiry
-  - https://sever-design.ru/portfolio
-  - https://sever-design.ru/ceny
+  - https://facultetkrasoti.ru/voloskovyi-tatuazh-brovej
+  - https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey
 - **Позиции по запросам (кликабельно):**
-  - 1. [дизайн студия интерьера](https://sever-design.ru/dizajn-interera)
-  - 2. [дизайн-студия интерьера](https://sever-design.ru/dizajn-proekt-kvartiry)
-  - 2. [сделать дизайн проект квартиры](https://sever-design.ru/proekty)
-  - 6. [проект интерьера квартиры цена](https://sever-design.ru/ceny)
-  - 7. [дизайн интерьера квартир под ключ](https://sever-design.ru/dizajn-kvartiry)
-  - 9. [заказать дизайн проект квартиры](https://sever-design.ru/uslugi/dizajn)
-  - 9. [студия дизайна интерьера заказать](https://sever-design.ru/portfolio)
+  - 6. [сделать перманент бровей в волосковой технике](https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey)
+  - 8. [перманент бровей волосковая техника](https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey)
+  - 8. [сколько стоит перманент бровей в волосковой технике](https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey)
+  - 9. [волосковый перманент бровей](https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey)
 
-### 9. domdesign.by — ДомДизайн — студия интерьера
+### 8. oblaka4you.ru — Волосковая техника перманентного макияжа бровей
 
-- **Страница для проверки:** [https://domdesign.by/dizajn-proekt-kvartiry](https://domdesign.by/dizajn-proekt-kvartiry)
-- **Тип:** https://domdesign.by
-- **Регионы в выдаче:** Минск (поз. 1, 2, 3, 7, 8)
-- **Покрытие запросов:** 7, ср. позиция 5.3, лучшая 1, топ-3: 3
-- **Структура публикации:** Отдельные страницы под запросы
-  - Демо: сайт создаёт отдельные посадочные страницы под запросы.
+- **Страница для проверки:** [https://oblaka4you.ru/voloskovaya-tehnika-permanentnogo-makiyazha](https://oblaka4you.ru/voloskovaya-tehnika-permanentnogo-makiyazha)
+- **Тип:** https://oblaka4you.ru
+- **Регионы в выдаче:** Санкт-Петербург (поз. 5)
+- **Покрытие запросов:** 1, ср. позиция 5.0, лучшая 5, топ-3: 0
+- **Структура публикации:** Не определено
+  - Мало данных в выдачи для классификации структуры.
 - **Примеры страниц в выдаче:**
-  - https://domdesign.by/dizajn-interera
-  - https://domdesign.by/dizajn-proekt-kvartiry
-  - https://domdesign.by/uslugi/dizajn
-  - https://domdesign.by/dizajn-kvartiry
-  - https://domdesign.by/portfolio
-  - https://domdesign.by/ceny
+  - https://oblaka4you.ru/voloskovaya-tehnika-permanentnogo-makiyazha
 - **Позиции по запросам (кликабельно):**
-  - 1. [дизайн-студия интерьера](https://domdesign.by/dizajn-proekt-kvartiry)
-  - 2. [проект интерьера квартиры цена](https://domdesign.by/ceny)
-  - 3. [дизайн интерьера квартир под ключ](https://domdesign.by/dizajn-kvartiry)
-  - 7. [дизайн студия интерьера](https://domdesign.by/dizajn-interera)
-  - 8. [заказать дизайн проект квартиры](https://domdesign.by/uslugi/dizajn)
-  - 8. [студия дизайна интерьера заказать](https://domdesign.by/portfolio)
-  - 8. [сделать дизайн проект квартиры](https://domdesign.by/proekty)
+  - 5. [перманент бровей волосковая техника](https://oblaka4you.ru/voloskovaya-tehnika-permanentnogo-makiyazha)
 
-### 10. atelier-polesye.by — Ателье интерьера «Полесье»
+### 9. sm-estetica.ru — Волосковый татуаж — цена перманентного макияжа...
 
-- **Страница для проверки:** [https://atelier-polesye.by/dizajn-interera](https://atelier-polesye.by/dizajn-interera)
-- **Тип:** https://atelier-polesye.by
-- **Регионы в выдаче:** Брест (поз. 1, 2, 3, 7, 8, 9)
-- **Покрытие запросов:** 7, ср. позиция 5.6, лучшая 1, топ-3: 3
-- **Структура публикации:** Отдельные страницы под запросы
-  - Демо: сайт создаёт отдельные посадочные страницы под запросы.
+- **Страница для проверки:** [https://www.sm-estetica.ru/methods/permanent_makeup/tatuazh-brovey/voloskovy/](https://www.sm-estetica.ru/methods/permanent_makeup/tatuazh-brovey/voloskovy/)
+- **Тип:** https://sm-estetica.ru
+- **Регионы в выдаче:** Брест (поз. 8), Москва (поз. 8)
+- **Покрытие запросов:** 1, ср. позиция 8.0, лучшая 8, топ-3: 0
+- **Структура публикации:** Не определено
+  - Мало данных в выдачи для классификации структуры.
 - **Примеры страниц в выдаче:**
-  - https://atelier-polesye.by/dizajn-interera
-  - https://atelier-polesye.by/dizajn-proekt-kvartiry
-  - https://atelier-polesye.by/uslugi/dizajn
-  - https://atelier-polesye.by/dizajn-kvartiry
-  - https://atelier-polesye.by/portfolio
-  - https://atelier-polesye.by/ceny
+  - https://www.sm-estetica.ru/methods/permanent_makeup/tatuazh-brovey/voloskovy/
 - **Позиции по запросам (кликабельно):**
-  - 1. [дизайн студия интерьера](https://atelier-polesye.by/dizajn-interera)
-  - 2. [дизайн интерьера квартир под ключ](https://atelier-polesye.by/dizajn-kvartiry)
-  - 3. [сделать дизайн проект квартиры](https://atelier-polesye.by/proekty)
-  - 7. [студия дизайна интерьера заказать](https://atelier-polesye.by/portfolio)
-  - 8. [дизайн-студия интерьера](https://atelier-polesye.by/dizajn-proekt-kvartiry)
-  - 9. [заказать дизайн проект квартиры](https://atelier-polesye.by/uslugi/dizajn)
-  - 9. [интерьерное проектирование на заказ](https://atelier-polesye.by/uslugi)
+  - 8. [волосковый перманент бровей](https://www.sm-estetica.ru/methods/permanent_makeup/tatuazh-brovey/voloskovy/)
 
-### 11. palace-design.ru — Palace Design — студия интерьера
+### 10. brovi.spb.ru — Татуаж по выгодной цене от студии БРОВИ Permanent...
 
-- **Страница для проверки:** [https://palace-design.ru/ceny](https://palace-design.ru/ceny)
-- **Тип:** https://palace-design.ru
-- **Регионы в выдаче:** Санкт-Петербург (поз. 2, 3, 5, 6, 7, 10)
-- **Покрытие запросов:** 8, ср. позиция 5.6, лучшая 2, топ-3: 2
-- **Структура публикации:** Отдельные страницы под запросы
-  - Демо: сайт создаёт отдельные посадочные страницы под запросы.
+- **Страница для проверки:** [https://brovi.spb.ru/service/brovi/voloskovaya-tekhnika/](https://brovi.spb.ru/service/brovi/voloskovaya-tekhnika/)
+- **Тип:** https://brovi.spb.ru
+- **Регионы в выдаче:** Санкт-Петербург (поз. 6, 7, 9)
+- **Покрытие запросов:** 3, ср. позиция 7.3, лучшая 6, топ-3: 0
+- **Структура публикации:** Не определено
+  - Мало данных в выдачи для классификации структуры.
 - **Примеры страниц в выдаче:**
-  - https://palace-design.ru/dizajn-interera
-  - https://palace-design.ru/dizajn-proekt-kvartiry
-  - https://palace-design.ru/uslugi/dizajn
-  - https://palace-design.ru/dizajn-kvartiry
-  - https://palace-design.ru/portfolio
-  - https://palace-design.ru/ceny
+  - https://brovi.spb.ru/service/brovi/voloskovaya-tekhnika/
 - **Позиции по запросам (кликабельно):**
-  - 2. [проект интерьера квартиры цена](https://palace-design.ru/ceny)
-  - 3. [интерьерное проектирование на заказ](https://palace-design.ru/uslugi)
-  - 5. [дизайн интерьера квартир под ключ](https://palace-design.ru/dizajn-kvartiry)
-  - 5. [сделать дизайн проект квартиры](https://palace-design.ru/proekty)
-  - 6. [дизайн студия интерьера](https://palace-design.ru/dizajn-interera)
-  - 7. [дизайн-студия интерьера](https://palace-design.ru/dizajn-proekt-kvartiry)
-  - 7. [заказать дизайн проект квартиры](https://palace-design.ru/uslugi/dizajn)
-  - 10. [студия дизайна интерьера заказать](https://palace-design.ru/portfolio)
+  - 6. [сделать перманент бровей в волосковой технике](https://brovi.spb.ru/service/brovi/voloskovaya-tekhnika/)
+  - 7. [сколько стоит перманент бровей в волосковой технике](https://brovi.spb.ru/service/brovi/voloskovaya-tekhnika/)
+  - 9. [перманент бровей волосковая техника](https://brovi.spb.ru/service/brovi/voloskovaya-tekhnika/)
 
-### 12. vanguard-design.ru — Vanguard Design Studio
+### 11. face-art.ru — Волосковая техника татуажа бровей в СПб: цена на...
 
-- **Страница для проверки:** [https://vanguard-design.ru/dizajn-kvartiry](https://vanguard-design.ru/dizajn-kvartiry)
-- **Тип:** https://vanguard-design.ru
-- **Регионы в выдаче:** Москва (поз. 1, 6, 9)
-- **Покрытие запросов:** 4, ср. позиция 4.2, лучшая 1, топ-3: 2
-- **Структура публикации:** Отдельные страницы под запросы
-  - Демо: сайт создаёт отдельные посадочные страницы под запросы.
+- **Страница для проверки:** [https://face-art.ru/tatuazh_brovej/voloskovyj_tatuazh/](https://face-art.ru/tatuazh_brovej/voloskovyj_tatuazh/)
+- **Тип:** https://face-art.ru
+- **Регионы в выдаче:** Санкт-Петербург (поз. 8, 9, 10)
+- **Покрытие запросов:** 3, ср. позиция 9.0, лучшая 8, топ-3: 0
+- **Структура публикации:** Не определено
+  - Мало данных в выдачи для классификации структуры.
 - **Примеры страниц в выдаче:**
-  - https://vanguard-design.ru/dizajn-interera
-  - https://vanguard-design.ru/dizajn-proekt-kvartiry
-  - https://vanguard-design.ru/uslugi/dizajn
-  - https://vanguard-design.ru/dizajn-kvartiry
-  - https://vanguard-design.ru/portfolio
-  - https://vanguard-design.ru/ceny
+  - https://face-art.ru/tatuazh_brovej/voloskovyj_tatuazh/
 - **Позиции по запросам (кликабельно):**
-  - 1. [дизайн интерьера квартир под ключ](https://vanguard-design.ru/dizajn-kvartiry)
-  - 1. [проект интерьера квартиры цена](https://vanguard-design.ru/ceny)
-  - 6. [заказать дизайн проект квартиры](https://vanguard-design.ru/uslugi/dizajn)
-  - 9. [сделать дизайн проект квартиры](https://vanguard-design.ru/proekty)
+  - 8. [перманент бровей волосковая техника](https://face-art.ru/tatuazh_brovej/voloskovyj_tatuazh/)
+  - 9. [сколько стоит перманент бровей в волосковой технике](https://face-art.ru/tatuazh_brovej/voloskovyj_tatuazh/)
+  - 10. [сделать перманент бровей в волосковой технике](https://face-art.ru/tatuazh_brovej/voloskovyj_tatuazh/)
+
+### 12. browsekta.by — Перманентный макияж бровей в Минске — цена
+
+- **Страница для проверки:** [https://browsekta.by/uslugi/permanentnyj_makiyazh_brovej](https://browsekta.by/uslugi/permanentnyj_makiyazh_brovej)
+- **Тип:** https://browsekta.by
+- **Регионы в выдаче:** Минск (поз. 8, 9)
+- **Покрытие запросов:** 2, ср. позиция 8.5, лучшая 8, топ-3: 0
+- **Структура публикации:** Хабовая структура (разделы)
+  - Трафик идёт в один раздел (хаб) — контент собран в рубриках, а не отдельной страницей под каждый запрос.
+- **Примеры страниц в выдаче:**
+  - https://browsekta.by/uslugi/permanentnyj_makiyazh_brovej
+- **Позиции по запросам (кликабельно):**
+  - 8. [сколько стоит перманент бровей в волосковой технике](https://browsekta.by/uslugi/permanentnyj_makiyazh_brovej)
+  - 9. [сделать перманент бровей в волосковой технике](https://browsekta.by/uslugi/permanentnyj_makiyazh_brovej)
+
+### 13. enibrow.ru — Волосковый татуаж бровей в Москве — Натуральный...
+
+- **Страница для проверки:** [https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/](https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/)
+- **Тип:** https://enibrow.ru
+- **Регионы в выдаче:** Москва (поз. 9)
+- **Покрытие запросов:** 1, ср. позиция 9.0, лучшая 9, топ-3: 0
+- **Структура публикации:** Не определено
+  - Мало данных в выдачи для классификации структуры.
+- **Примеры страниц в выдаче:**
+  - https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/
+- **Позиции по запросам (кликабельно):**
+  - 9. [сделать перманент бровей в волосковой технике](https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/)
