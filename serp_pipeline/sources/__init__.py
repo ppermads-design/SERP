@@ -77,8 +77,11 @@ def fetch_auto(cfg: PipelineConfig) -> tuple[list[SerpItem], SourceReport]:
     """Яндекс-приоритет с автоматическим переходом на Google при провале."""
     from . import direct, google_direct, xmlriver
 
+    # общий бюджет на весь прогон (якс + гугл-фолбэк), если ключи есть
+    budget = xmlriver.new_budget(cfg) if xmlriver.have_keys() else None
+
     if xmlriver.have_keys():
-        y_items, y_report = xmlriver.fetch(cfg, engine="yandex")
+        y_items, y_report = xmlriver.fetch(cfg, engine="yandex", budget=budget)
         y_name = "xmlriver_yandex"
     else:
         y_items, y_report = direct.fetch(cfg)
@@ -90,7 +93,8 @@ def fetch_auto(cfg: PipelineConfig) -> tuple[list[SerpItem], SourceReport]:
 
     if xmlriver.have_keys():
         g_items, g_report = xmlriver.fetch(cfg, engine="google",
-                                           only=y_report.fetch_failed)
+                                           only=y_report.fetch_failed,
+                                           budget=budget)
         g_name = "xmlriver_google"
     else:
         g_items, g_report = google_direct.fetch(cfg, only=y_report.fetch_failed)

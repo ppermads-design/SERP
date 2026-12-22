@@ -75,6 +75,8 @@ def cmd_run(args) -> int:
     cfg = load_config(args.config, args.queries)
     if args.depth:
         cfg.depth = args.depth
+    if getattr(args, "max_requests", None) is not None:
+        cfg.xmlriver["max_requests"] = args.max_requests
     if args.page_fetch:
         cfg.page_fetch = dict(cfg.page_fetch, enabled=True)
 
@@ -238,6 +240,9 @@ def cmd_doctor(args) -> int:
     }
     for k, v in env.items():
         print(f"  {k:<16} {'задан' if v else 'не задан'}")
+    print(f"  лимит XMLRiver:   {cfg.xmlriver.get('max_requests', 50)} обращений на прогон "
+          f"(переопределяется --max-requests; 0 = без лимита)")
+    print(f"  глубина выдачи:   {cfg.depth}")
     print(f"  доступные источники: {', '.join(SOURCES)}")
     print("  демо-сбор:     python3 -m serp_pipeline run --source demo")
     return 0
@@ -258,6 +263,9 @@ def main(argv: list[str] | None = None) -> int:
     p_run.add_argument("--queries", default=None, help="путь к списку запросов")
     p_run.add_argument("--out", default="out", help="каталог выходных файлов")
     p_run.add_argument("--depth", type=int, default=None, help="глубина выдачи (переопределяет конфиг)")
+    p_run.add_argument("--max-requests", type=int, default=None,
+                       help="лимит обращений XMLRiver на прогон "
+                            "(переопределяет xmlriver.max_requests; 0 = без лимита)")
     p_run.add_argument("--page-fetch", action="store_true", help="живо запросить главные страницы конкурентов")
     p_run.add_argument("--select", default=None, help="список доменов через запятую — сразу экспортировать")
     p_run.add_argument("--select-file", default=None, help="файл со списком доменов (по одному в строке)")

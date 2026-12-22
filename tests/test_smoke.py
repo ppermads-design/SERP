@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
 import sys
@@ -36,6 +37,51 @@ def test_google_parser():
     assert items[0].domain == "studio-prime.ru"
     assert items[1].url == "https://atelier-1.ru/uslugi", "редирект /url?q= не развёрнут"
     assert all(i.engine == "google" for i in items)
+
+
+def test_xmlriver_budget():
+    """Лимит обращений XMLRiver: счётчик, обрыв на лимите, честные budget_limit."""
+    from serp_pipeline.sources import xmlriver
+
+    saved = {k: os.environ.get(k) for k in ("XMLRIVER_USER", "XMLRIVER_KEY")}
+    os.environ["XMLRIVER_USER"] = "test_user"
+    os.environ["XMLRIVER_KEY"] = "test_key"
+    try:
+        cfg = load_config()
+        cfg.xmlriver["max_requests"] = 3
+
+        calls = {"n": 0}
+
+        def fake_fetch_page(endpoint, params, retries, budget=None):
+            xmlriver._take(budget)          # тот же учёт, что в настоящем _fetch_page
+            calls["n"] += 1
+            return [(f"https://site{calls['n']}.ru/", "T")]
+
+        orig = xmlriver._fetch_page
+        xmlriver._fetch_page = fake_fetch_page
+        try:
+            items, rep = xmlriver.fetch(cfg, engine="yandex")
+        finally:
+            xmlriver._fetch_page = orig
+
+        pairs_total = len(cfg.regions) * len(cfg.queries)   # 4 × 8 = 32
+        assert calls["n"] == 3, f"обращений {calls['n']} != 3 (лимит)"
+        # фейковая страница отдаёт по 1 URL → по 1 позиции на собранную пару
+        assert len(items) == 3, f"собрано {len(items)} позиций, ожидалось 3"
+        budget_fails = [f for f in rep.fetch_failed
+                        if str(f.get("reason", "")).startswith("budget_limit")]
+        assert len(budget_fails) == pairs_total - 3, \
+            f"budget_limit помечено {len(budget_fails)}, ожидалось {pairs_total - 3}"
+        assert any("Бюджет XMLRiver: 3/3" in n for n in rep.notes), \
+            "в отчёте нет строки о бюджете"
+        # недобранное — это «лимит», а не «пустая выдача»
+        assert all(f["reason"] == "budget_limit_3" for f in budget_fails)
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
 
 
 def test_merge_fallback():
@@ -121,7 +167,8 @@ def test_full_demo_run(tmp_path: Path):
     assert "ДЕМО" in html
 
     # 7а. конечные ссылки на страницы конкурентов — в данных и в интерфейсе
-    assert meta.get("engines") == {"demo": 640}
+    #     (depth 10 × 8 запросов × 4 региона = 320 позиций)
+    assert meta.get("engines") == {"demo": 320}, meta.get("engines")
     for c in cands[:5]:
         assert c.get("best_url", "").startswith("http"), f"нет best_url у {c['domain']}"
         assert c.get("query_urls"), f"нет query_urls у {c['domain']}"
@@ -188,6 +235,8 @@ if __name__ == "__main__":
     print("✅ test_blocklist_filters_middlemen")
     test_google_parser()
     print("✅ test_google_parser")
+    test_xmlriver_budget()
+    print("✅ test_xmlriver_budget")
     test_merge_fallback()
     print("✅ test_merge_fallback")
     with tempfile.TemporaryDirectory() as td:

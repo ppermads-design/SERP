@@ -8,7 +8,7 @@
     { "id": "spb",    "name": "Санкт-Петербург", "lr": 2,   "country": "RU", "google_loc": null }
   ],
   "_google_loc_comment": "google_loc — id Google-региона из справочника XMLRiver (для движка google). null = без привязки к городу; узнайте id на xmlriver.com и подставьте (Москва: 1011969 — из официального примера).",
-  "depth": 20,
+  "depth": 10,
   "min_competitors": 25,
   "selection": { "min": 10, "max": 15 },
   "page_fetch": {
@@ -29,7 +29,8 @@
     "google_domain": null,
     "groupby": 10,
     "max_retries": 4,
-    "_comment": "Нужны переменные окружения XMLRIVER_USER и XMLRIVER_KEY. Для google: loc из regions[].google_loc, lr=язык (RU), domain — id домена Google (опц.)."
+    "max_requests": 50,
+    "_comment": "Нужны переменные окружения XMLRIVER_USER и XMLRIVER_KEY. max_requests — жёсткий лимит обращений к XMLRiver на прогон (каждый HTTP-запрос, включая ретраи, = 1 обращение); 0 = без лимита. При исчерпании недобранные запросы честно помечаются budget_limit. Для google: loc из regions[].google_loc, lr=язык (RU), domain — id домена Google (опц.)."
   },
   "yandex_cloud": {
     "endpoint": "https://api.search.cloud.yandex.net/v1/search",
