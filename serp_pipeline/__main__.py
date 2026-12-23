@@ -4,6 +4,7 @@
   run      — полный цикл: сбор выдачи → фильтр → агрегация → интерактивный HTML
   export   — выгрузка выбранного набора в MD/HTML/JSON (по списку доменов)
   doctor   — проверка окружения (ключи источников, конфиг, запросы)
+  fetch-pages — скачать полные страницы конкурентов из selection в .html и .md
 
 Примеры:
   python3 -m serp_pipeline run --source demo
@@ -248,6 +249,12 @@ def cmd_doctor(args) -> int:
     return 0
 
 
+def cmd_fetch_pages(args) -> int:
+    """Скачивание полных страниц конкурентов из готового selection."""
+    from . import pages  # отдельный шаг, сбор выдачи не затрагивает
+    return pages.run(args)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="serp_pipeline",
                                  description="Подбор SEO-конкурентов из выдачи + интерактивный выбор")
@@ -282,6 +289,28 @@ def main(argv: list[str] | None = None) -> int:
     p_doc.add_argument("--config", default=None)
     p_doc.add_argument("--queries", default=None)
     p_doc.set_defaults(func=cmd_doctor)
+
+    p_pages = sub.add_parser(
+        "fetch-pages",
+        help="скачать полные страницы конкурентов из selection в .html и .md")
+    p_pages.add_argument("--selection", default="out/selection.json",
+                         help="результат export (по умолчанию out/selection.json)")
+    p_pages.add_argument("--out", default="out", help="каталог результатов")
+    p_pages.add_argument("--pages-dir", default=None,
+                         help="куда класть страницы (по умолчанию <out>/pages)")
+    p_pages.add_argument("--config", default=None, help="путь к pipeline.json")
+    p_pages.add_argument("--only", default=None,
+                         help="скачать только эти домены (через запятую)")
+    p_pages.add_argument("--timeout", type=float, default=20.0, help="таймаут запроса, сек")
+    p_pages.add_argument("--delay", type=float, default=1.0, help="пауза между доменами, сек")
+    p_pages.add_argument("--retries", type=int, default=2, help="попыток на домен")
+    p_pages.add_argument("--max-bytes", type=int, default=5_000_000,
+                         help="потолок размера страницы, байт")
+    p_pages.add_argument("--ignore-robots", action="store_true",
+                         help="не проверять robots.txt (по умолчанию соблюдается)")
+    p_pages.add_argument("--strict-tls", action="store_true",
+                         help="не отключать проверку TLS-сертификата на битых сайтах")
+    p_pages.set_defaults(func=cmd_fetch_pages)
 
     args = ap.parse_args(argv)
     return args.func(args)

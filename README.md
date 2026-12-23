@@ -117,8 +117,10 @@ serp_pipeline/
   page_structure.py   # классификация: отдельные страницы / хаб / главная
   render.py           # интерактивный HTML + экспорт MD/HTML/JSON
   sources/            # demo · direct · xmlriver · yandex_cloud
+  pages.py            # шаг fetch-pages: страницы конкурентов в .html и .md
   fixtures/           # синтетические демо-данные + их генератор (make_demo.py)
 tests/test_smoke.py   # смоук-тест всего конвейера
+tests/test_pages.py   # смоук-тест шага fetch-pages (без сети)
 out/                  # результаты запуска (сейчас — демо-пример)
 ```
 
@@ -171,10 +173,58 @@ python3 -m serp_pipeline run --source xmlriver --max-requests 0    # без ли
 | `out/serp_raw.json` | сырая выдача до фильтрации (с полем `engine` у каждой позиции) |
 | `out/excluded.json` | журнал исключённых посредников с причинами |
 | `out/selection.md` / `.html` / `.json` | выгрузка выбранного набора |
+| `out/pages/<домен>.html` / `.md` | полные страницы выбранных конкурентов (шаг `fetch-pages`) |
+| `out/pages/index.json` | журнал `fetch-pages`: что скачано, что пропущено и почему |
 
 Смоук-тест: `python3 tests/test_smoke.py` (6 групп: фильтр, парсер Google,
 лимит обращений XMLRiver, фолбэк-склейка, полный демо-прогон, чистые
 экспортёры)
+
+---
+
+## Скачивание страниц конкурентов (`fetch-pages`)
+
+Отдельный шаг **после** экспорта выбора: берёт готовый `out/selection.json` и
+сохраняет по каждому домену исходник страницы и текстовую разметку для
+SEO-анализа. Сбор выдачи (`run`), фильтр и экспорт (`export`) не затрагиваются.
+
+```
+python3 -m serp_pipeline fetch-pages --selection out/selection.json --out out
+python3 -m serp_pipeline fetch-pages --only yudinastudio.ru,brovi.spb.ru   # часть доменов
+python3 -m serp_pipeline fetch-pages --ignore-robots --strict-tls          # см. ниже
+```
+
+Что получается в `<out>/pages/`:
+
+| Файл | Что внутри |
+|---|---|
+| `yudinastudio.ru.html` | исходник страницы: байты как отдал сервер (кодировка сохраняется) |
+| `yudinastudio.ru.md` | контент в Markdown: H1–H6, абзацы, списки с вложенностью, таблицы, цитаты, код, ссылки и картинки с абсолютными URL |
+| `index.json` | журнал прогона: `ok` / `skipped` / `failed` с причиной по каждому домену |
+
+В начале `.md` — front matter с фактами для анализа: `url`, `final_url`,
+`http_status`, `fetched_at`, `encoding`, `tls`, `bytes`, `sha256`, `title`,
+`h1`, `description`, `canonical`, `meta_robots`, `lang`, `headings`
+(сколько h1/h2), `images`, `words`.
+
+Правила шага:
+
+- **Что скачивается:** страница, которая реально ранжируется (`best_url` из
+  selection), а не главная домена.
+- **Посредники не качаются.** Каждый домен проверяется тем же
+  `config/blocklist.json`: Яндекс (все сервисы и зеркала), 103.by, соцсети
+  (VK, Одноклассники и прочие), Redsale, агрегаторы, карты, маркетплейсы —
+  пропускаются, даже если попали в selection.
+- **Имена файлов** — по домену; если домен встретился дважды, второй файл
+  получает суффикс (`example.ru-2.md`).
+- **robots.txt соблюдается** (флаг `--ignore-robots` отключает проверку).
+- **Битый TLS:** если сертификат сайта не проходит проверку, страница
+  докачивается без проверки сертификата, а в front matter пишется
+  `tls: unverified…` (`--strict-tls` такой обход запрещает).
+- **Антибот.** Сайты с защитой вроде Qrator/Cloudflare отдают 403/401 — шаг
+  пишет `failed` с кодом в `index.json`, а не подставляет заглушку.
+- Пауза между доменами (`--delay`, по умолчанию 1 с), ретраи (`--retries`),
+  потолок размера (`--max-bytes`, по умолчанию 5 МБ), таймаут (`--timeout`).
 
 ---
 

@@ -8,7 +8,7 @@
     },
     "aggregator": {
       "label": "Агрегатор/каталог",
-      "domains": ["cian.ru", "tiu.ru", "pulscen.ru", "flagma.ru", "li.ru", "biz?ru", "kompanii.ru", "vse-firmy.ru", "yellowpages", "sprav?ru", "top-100.ru", "sravni.ru", "banki.ru", "postupi.online", "vuzopedia.ru", "tutortop.ru"],
+      "domains": ["cian.ru", "tiu.ru", "pulscen.ru", "flagma.ru", "li.ru", "biz?ru", "kompanii.ru", "vse-firmy.ru", "yellowpages", "sprav?ru", "top-100.ru", "sravni.ru", "banki.ru", "postupi.online", "vuzopedia.ru", "tutortop.ru", "103.by", "prodoctorov.ru"],
       "path_patterns": ["/catalog/", "/katalog/"]
     },
     "marketplace": {
@@ -23,7 +23,7 @@
     },
     "discount": {
       "label": "Площадка скидок/купонов",
-      "domains": ["biglion.ru", "biglions.ru", "kupon.ru", "coupons", "groupon", "skidki?", "kupikupi?", "lemonade?"],
+      "domains": ["biglion.ru", "biglions.ru", "kupon.ru", "coupons", "groupon", "skidki?", "kupikupi?", "lemonade?", "redsale.by", "redsale.ru"],
       "path_patterns": ["/coupon/", "/kupon/"]
     },
     "ads": {
@@ -43,8 +43,13 @@
     },
     "social": {
       "label": "Соцсети/мессенджеры",
-      "domains": ["vk.com", "instagram.com", "facebook.com", "t.me", "telegram.me", "ok.ru", "twitter.com", "x.com", "linkedin.com", "tiktok.com", "pinterest.com"],
+      "domains": ["vk.com", "vk.ru", "vk.link", "vk.me", "instagram.com", "facebook.com", "fb.com", "t.me", "telegram.me", "telegram.org", "ok.ru", "odnoklassniki.ru", "twitter.com", "x.com", "linkedin.com", "tiktok.com", "pinterest.com", "threads.net", "snapchat.com", "whatsapp.com", "viber.com", "wechat.com", "livejournal.com", "reddit.com", "discord.gg", "yappy.space"],
       "path_patterns": []
+    },
+    "yandex": {
+      "label": "Яндекс (сервисы и зеркала)",
+      "domains": ["yandex.ru", "yandex.by", "yandex.com", "yandex.kz", "yandex.uz", "yandex.com.tr", "yandex.az", "yandex.md", "yandex.net", "ya.ru", "yastatic.net", "yandexcloud.net", "dzen.ru", "zen.yandex.ru"],
+      "path_patterns": ["yandex.ru/search", "yandex.by/search"]
     }
   }
 }
