@@ -302,6 +302,16 @@ tr.row.sel{background:#e9f3ff}
 .btn-md{background:#34a853;color:#fff} .btn-html{background:#4285f4;color:#fff} .btn-json{background:#5f6368;color:#fff}
 .btn-md:disabled,.btn-html:disabled,.btn-json:disabled{opacity:.45;cursor:not-allowed}
 .selbar .warnmsg{color:#ffcf70;font-size:13px}
+.regcols{display:flex;gap:24px;flex-wrap:wrap;margin:4px 0 10px}
+.regcol{min-width:240px;flex:0 1 auto}
+.regcol .regh{font-weight:650;font-size:13px;margin-bottom:3px}
+.regcol ul{margin:0;padding-left:18px}
+ul.pages{list-style:none;padding-left:0;margin:4px 0 10px}
+ul.pages li{margin:2px 0}
+label.pg{display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer}
+label.pg .pgnum{color:var(--muted);font-size:12px;min-width:28px;font-variant-numeric:tabular-nums}
+label.pg a{overflow-wrap:anywhere}
+label.pg input{cursor:pointer}
 .copybox{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-top:12px;padding:12px 14px}
 .copyhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 .copyhead b{font-size:14px}
@@ -397,7 +407,9 @@ const DATA = __DATA_JSON__;
 const META = DATA.meta;
 const CANDS = DATA.candidates;
 const SEL = new Set();
+const PAGES = new Set();   // выбранные страницы: "domain|url"
 const openRows = new Set();
+let NUM = {};            // номер строки в текущей таблице: domain -> N
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -491,6 +503,7 @@ function structBadge(c){
 
 function render(){
   const list = filtered();
+  NUM = {}; list.forEach((c, i) => { NUM[c.domain] = i + 1; });
   const maxSel = META.selection.max, minSel = META.selection.min;
   const rows = list.map((c, i) => {
     const sel = SEL.has(c.domain);
@@ -500,7 +513,7 @@ function render(){
       const best = Math.min(...pos);
       return `<span class="badge b-reg" title="позиции: ${esc([...new Set(pos)].sort((a,b)=>a-b).join(", "))}">${esc(regionName(rid))} · ${best}</span>`;
     }).join("");
-    const detail = openRows.has(c.domain) ? detailHtml(c) : "";
+    const detail = openRows.has(c.domain) ? detailHtml(c, i+1) : "";
     const pageUrl = c.best_url || ("https://" + c.domain);
     return `<tr class="row ${sel?"sel":""}" data-d="${esc(c.domain)}">
       <td><input type="checkbox" data-cb="${esc(c.domain)}" ${sel?"checked":""} ${dis?"disabled":""}></td>
@@ -530,29 +543,57 @@ function pathShort(u){
   }catch(e){ return u; }
 }
 
-function detailHtml(c){
-  const qu = c.query_urls || {};
-  const qs = Object.entries(c.queries).sort((a,b)=>a[1]-b[1])
-    .map(([q,p]) => {
+function detailHtml(c, n){
+  const best = c.best_url || ("https://" + c.domain);
+  // позиции по запросам внутри каждого города — колонками
+  let qBlocks = "";
+  const rq = c.region_queries || null;
+  if (rq && Object.keys(rq).length){
+    qBlocks = `<div class="regcols">${Object.entries(rq).map(([rid, qmap]) => {
+      const items = Object.entries(qmap).sort((a,b)=>a[1].pos-b[1].pos).map(([q,v]) =>
+        `<li><b>${v.pos}.</b> <a href="${esc(v.url)}" target="_blank" rel="noopener" title="${esc(v.url)}">${esc(q)} ↗</a></li>`).join("");
+      return `<div class="regcol"><div class="regh">${esc(regionName(rid))}</div><ul>${items}</ul></div>`;
+    }).join("")}</div>`;
+  } else {
+    const qu = c.query_urls || {};
+    const qs = Object.entries(c.queries).sort((a,b)=>a[1]-b[1]).map(([q,p]) => {
       const u = qu[q];
       return u ? `<li><b>${p}.</b> <a href="${esc(u)}" target="_blank" rel="noopener">${esc(q)} ↗</a></li>`
                : `<li><b>${p}.</b> ${esc(q)}</li>`;
     }).join("");
-  const best = c.best_url || ("https://" + c.domain);
-  const urls = (c.sample_urls||[]).map(u => `<li><a href="${esc(u)}" target="_blank" rel="noopener" class="mono">${esc(u)}</a></li>`).join("");
+    qBlocks = `<ul>${qs}</ul>`;
+  }
+  const pages = (c.sample_urls || []).slice(0, 6);
+  const urls = pages.map((u, k) => {
+    const key = c.domain + "|" + u;
+    const on = PAGES.has(key) ? "checked" : "";
+    return `<li><label class="pg"><input type="checkbox" data-pg="${esc(key)}" ${on}>` +
+           `<span class="pgnum">${n}.${k+1}</span>` +
+           `<a href="${esc(u)}" target="_blank" rel="noopener" class="mono" onclick="event.stopPropagation()">${esc(u)}</a></label></li>`;
+  }).join("");
   const regs = Object.entries(c.regions).map(([rid,pos]) =>
     `<li><b>${esc(regionName(rid))}:</b> поз. ${[...new Set(pos)].sort((a,b)=>a-b).join(", ")}</li>`).join("");
   return `<tr class="detail"><td colspan="9"><div class="inner">
     <b>Проверить самому:</b> <a href="${esc(best)}" target="_blank" rel="noopener" class="mono">${esc(best)}</a><br>
     <b>Как публикует страницы:</b> ${esc(c.structure_note || "нет описания")}<br>
     <b>Структура:</b> ${structBadge(c)}
-    <ul>${regs}</ul>
-    ${urls ? `<div class="collapsed-note">Примеры страниц в выдаче:</div><ul>${urls}</ul>` : ""}
-    <div class="collapsed-note">Позиции по запросам (кликабельно):</div><ul>${qs}</ul>
+    ${urls ? `<div class="collapsed-note">Примеры страниц в выдаче (отметьте нужные для скачивания):</div><ul class="pages">${urls}</ul>` : ""}
+    <div class="collapsed-note">Позиции по запросам по городам (кликабельно):</div>${qBlocks}
   </div></td></tr>`;
 }
 
 $("tbody").addEventListener("click", e => {
+  const pcb = e.target.closest("input[data-pg]");
+  if (pcb){
+    const key = pcb.dataset.pg, d = key.split("|")[0];
+    if (pcb.checked){
+      PAGES.add(key);
+      if (!SEL.has(d) && SEL.size < META.selection.max) SEL.add(d);   // страница тянет домен
+    } else {
+      PAGES.delete(key);
+    }
+    render(); return;
+  }
   const cb = e.target.closest("input[type=checkbox]");
   if (cb){
     const d = cb.dataset.cb;
@@ -577,16 +618,40 @@ function updateSelBar(){
   const ok = SEL.size >= min && SEL.size <= max;
   $("expMd").disabled = !ok; $("expHtml").disabled = !ok; $("expJson").disabled = !ok;
   $("expHint").textContent = ok ? "файлы сохранятся в «Загрузки»" : "";
-  // быстрый экспорт: чистый список доменов для вставки в чат
+  // быстрый экспорт: домены и отмеченные страницы для вставки в чат
   const ta = $("pickList");
-  if (ta) ta.value = selectedList().map(c => c.domain).join("\n");
+  if (ta) ta.value = SEL.size ? pickListText() : "";
   $("btnCopy").classList.toggle("none", SEL.size === 0);
   try{ localStorage.setItem("serp_sel", JSON.stringify([...SEL])); }catch(e){}
+  try{ localStorage.setItem("serp_pages", JSON.stringify([...PAGES])); }catch(e){}
 }
 
 /* ---------- экспорт ---------- */
 function selectedList(){
   return [...SEL].map(d => CANDS.find(c=>c.domain===d)).filter(Boolean);
+}
+/* ---------- текст для копирования: домены и отмеченные страницы ---------- */
+function shortOf(u){
+  try{
+    const x = new URL(u);
+    const p = (x.pathname || "/").replace(/\/+$/, "");
+    return x.hostname.replace(/^www\./,"") + p;
+  }catch(e){ return String(u).replace(/^https?:\/\//,"").replace(/\/+$/,""); }
+}
+function pickListText(){
+  const lines = ["Список выбранных доменов:"];
+  CANDS.forEach((c, idx) => {
+    if (!SEL.has(c.domain)) return;
+    const n = NUM[c.domain] || idx + 1;
+    const best = c.best_url || ("https://" + c.domain);
+    lines.push(`${n}. ${shortOf(best)}`);
+    (c.sample_urls || []).forEach((u, k) => {
+      if (!PAGES.has(c.domain + "|" + u)) return;
+      if (shortOf(u) === shortOf(best)) return;        // тот же адрес, что и в строке домена
+      lines.push(`${n}.${k+1} ${shortOf(u)}`);
+    });
+  });
+  return lines.join("\n");
 }
 function stamp(){ return (META.generated_at||"").slice(0,10); }
 function download(name, text, mime){
@@ -759,6 +824,10 @@ $("btnCopy").addEventListener("click", () => {
 try{
   const saved = JSON.parse(localStorage.getItem("serp_sel") || "[]");
   saved.forEach(d => { if (CANDS.some(c=>c.domain===d) && SEL.size < META.selection.max) SEL.add(d); });
+}catch(e){}
+try{
+  const savedPages = JSON.parse(localStorage.getItem("serp_pages") || "[]");
+  savedPages.forEach(k => { if (CANDS.some(c=>k.startsWith(c.domain + "|"))) PAGES.add(k); });
 }catch(e){}
 
 $("footer").textContent = `serp-pipeline · данные встроены в файл · выгрузка ${META.generated_at}`;

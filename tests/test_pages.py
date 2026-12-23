@@ -113,6 +113,30 @@ def test_fetch_files_and_filters():
     print("✅ test_fetch_files_and_filters")
 
 
+def test_pasted_list():
+    text = """Список выбранных доменов:
+1. permanent-barishni.by/ceny
+1.2 permanent-barishni.by/blog/hairstrokes
+3.4 example.ru/a/b
+example.ru/a/b
+5 vk.com
+"""
+    entries = pages.parse_pasted_list(text)
+    urls = [e["url"] for e in entries]
+    assert urls == [
+        "https://permanent-barishni.by/ceny",
+        "https://permanent-barishni.by/blog/hairstrokes",
+        "https://example.ru/a/b",
+        "https://vk.com/",
+    ], urls
+    assert [e["domain"] for e in entries][:2] == ["permanent-barishni.by", "permanent-barishni.by"]
+    assert pages.page_name("permanent-barishni.by", "https://permanent-barishni.by/ceny") == \
+        "permanent-barishni.by__ceny"
+    assert pages.page_name("example.ru", "https://example.ru/") == "example.ru"
+    assert pages.page_name("example.ru", "https://example.ru/a/b/") == "example.ru__a-b"
+    print("✅ test_pasted_list")
+
+
 def test_friendly_names():
     assert pages._safe_name("example.ru") == "example.ru"
     assert pages._safe_name("sub.domain.by") == "sub.domain.by"
@@ -123,5 +147,6 @@ def test_friendly_names():
 if __name__ == "__main__":
     test_markdown_content()
     test_friendly_names()
+    test_pasted_list()
     test_fetch_files_and_filters()
     print("Все тесты fetch-pages прошли.")

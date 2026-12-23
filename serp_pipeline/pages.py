@@ -22,6 +22,7 @@ import io
 import json
 import re
 import ssl
+import sys
 import time
 import urllib.error
 import urllib.parse
@@ -660,26 +661,85 @@ def load_selection(path: Path) -> tuple[dict, list[dict]]:
     return meta, selected
 
 
+NUM_PREFIX = re.compile(r"^\s*\d+(?:\.\d+)?\.?\s+")
+
+
+def parse_pasted_list(text: str) -> list[dict]:
+    """Разобрать список, скопированный из HTML выбора.
+
+    Формат строк: «1. domain.by/path», «1.2 domain.by/blog/post»,
+    «Список выбранных доменов:» — заголовок пропускается.
+    """
+    out: list[dict] = []
+    seen: set[str] = set()
+    for raw in text.splitlines():
+        line = raw.strip().strip("\u00a0")
+        if not line or line.lower().startswith("список выбранных"):
+            continue
+        line = NUM_PREFIX.sub("", line).strip().rstrip(",")
+        if not line or line.startswith("#"):
+            continue
+        if "://" in line:
+            url = line
+        elif "/" in line:
+            url = "https://" + line
+        else:
+            url = "https://" + line + "/"
+        domain = url.split("://", 1)[1].split("/", 1)[0].lower().removeprefix("www.")
+        marker = url.rstrip("/").lower()
+        if marker in seen:
+            continue
+        seen.add(marker)
+        out.append({"domain": domain, "url": url})
+    return out
+
+
+def page_name(domain: str, url: str) -> str:
+    """Имя файла: домен + путь через дефис (домен без схемы и www)."""
+    parsed = urllib.parse.urlparse(url if "://" in url else "https://" + url)
+    path = (parsed.path or "").strip("/")
+    base = _safe_name(domain)
+    if not path:
+        return base
+    slug = re.sub(r"[^0-9A-Za-zА-Яа-яЁё._-]+", "-", path.replace("/", "-")).strip("-._")
+    return f"{base}__{slug[:80]}" if slug else base
+
+
 def run(args) -> int:
     out_dir = Path(args.out)
     pages_dir = Path(args.pages_dir) if args.pages_dir else out_dir / "pages"
     pages_dir.mkdir(parents=True, exist_ok=True)
 
     cfg = load_config(args.config, None)
-    sel_path = Path(args.selection)
-    if not sel_path.exists():
-        print(f"❌ Нет файла selection: {sel_path}")
-        print("   Сначала: python3 -m serp_pipeline export --data out/competitors.json --select ... --out out")
-        return 2
-    meta, selected = load_selection(sel_path)
+    use_page_names = False
+    list_src = getattr(args, "list", None)
+    if list_src:
+        # список, скопированный из HTML выбора: «1. domain.by/path», «1.2 domain.by/blog/post»
+        text = sys.stdin.read() if list_src == "-" else Path(list_src).read_text(encoding="utf-8")
+        entries = parse_pasted_list(text)
+        if not entries:
+            print("❌ В списке не нашлось ни одного домена.")
+            return 2
+        sel_path = Path(list_src) if list_src != "-" else Path("(stdin)")
+        meta = {"is_demo": False, "from_list": str(sel_path), "counts": {"candidates": len(entries)}}
+        selected = [{"domain": e["domain"], "best_url": e["url"], "url": e["url"]} for e in entries]
+        use_page_names = True
+        print(f"▶ Страницы конкурентов · список: {sel_path} · адресов: {len(selected)} · папка: {pages_dir}")
+    else:
+        sel_path = Path(args.selection)
+        if not sel_path.exists():
+            print(f"❌ Нет файла selection: {sel_path}")
+            print("   Сначала: python3 -m serp_pipeline export --data out/competitors.json --select ... --out out")
+            print("   Или передайте готовый список: --list selection-list.txt (- = stdin)")
+            return 2
+        meta, selected = load_selection(sel_path)
+        print(f"▶ Страницы конкурентов · selection: {sel_path} · доменов: {len(selected)} "
+              f"· папка: {pages_dir}")
+        if meta.get("is_demo"):
+            print("  ⚠️  selection собран на демо-данных — страницы будут демо-доменов.")
     only = set()
     if args.only:
         only = {d.strip().lower().removeprefix("www.") for d in args.only.split(",") if d.strip()}
-
-    print(f"▶ Страницы конкурентов · selection: {sel_path} · доменов: {len(selected)} "
-          f"· папка: {pages_dir}")
-    if meta.get("is_demo"):
-        print("  ⚠️  selection собран на демо-данных — страницы будут демо-доменов.")
 
     journal = []
     used_names: set[str] = set()
@@ -781,7 +841,7 @@ def run(args) -> int:
         html, encoding = _decode(body, headers or {})
         md, page_meta = html_to_markdown(html, final_url or url)
 
-        base_name = _safe_name(domain)
+        base_name = page_name(domain, url) if use_page_names else _safe_name(domain)
         name = base_name
         n = 2
         while name in used_names:          # один домен дважды — domain.com-2

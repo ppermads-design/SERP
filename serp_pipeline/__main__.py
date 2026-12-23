@@ -301,6 +301,9 @@ def main(argv: list[str] | None = None) -> int:
     p_pages.add_argument("--config", default=None, help="путь к pipeline.json")
     p_pages.add_argument("--only", default=None,
                          help="скачать только эти домены (через запятую)")
+    p_pages.add_argument("--list", default=None,
+                         help="список из HTML выбора («1. domain.by/path», «1.2 domain.by/blog/x»); "
+                              "файл или - для stdin")
     p_pages.add_argument("--timeout", type=float, default=20.0, help="таймаут запроса, сек")
     p_pages.add_argument("--delay", type=float, default=1.0, help="пауза между доменами, сек")
     p_pages.add_argument("--retries", type=int, default=2, help="попыток на домен")

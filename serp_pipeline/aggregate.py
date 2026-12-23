@@ -36,6 +36,7 @@ class Candidate:
     domain: str
     title: str = ""
     regions: dict = field(default_factory=dict)        # region_id -> [positions]
+    region_queries: dict = field(default_factory=dict)  # region_id -> {query: {pos, url}}
     queries: dict = field(default_factory=dict)        # query -> best position
     query_urls: dict = field(default_factory=dict)     # query -> url лучшей позиции
     best_url: str = ""                                 # url с лучшей позицией (для проверки)
@@ -80,6 +81,11 @@ def aggregate(items: list[SerpItem], cfg: PipelineConfig,
             continue
         cand = by_domain.setdefault(it.domain, Candidate(domain=it.domain))
         cand.regions.setdefault(it.region, []).append(it.position)
+        # позиция и адрес по каждому запросу внутри города — для карточки в HTML
+        rq = cand.region_queries.setdefault(it.region, {})
+        prev_v = rq.get(it.query)
+        if prev_v is None or it.position < prev_v.get("pos", 999):
+            rq[it.query] = {"pos": it.position, "url": it.url}
         prev = cand.queries.get(it.query)
         if prev is None or it.position < prev:
             cand.queries[it.query] = it.position
