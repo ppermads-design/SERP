@@ -302,6 +302,17 @@ tr.row.sel{background:#e9f3ff}
 .btn-md{background:#34a853;color:#fff} .btn-html{background:#4285f4;color:#fff} .btn-json{background:#5f6368;color:#fff}
 .btn-md:disabled,.btn-html:disabled,.btn-json:disabled{opacity:.45;cursor:not-allowed}
 .selbar .warnmsg{color:#ffcf70;font-size:13px}
+.copybox{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-top:12px;padding:12px 14px}
+.copyhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.copyhead b{font-size:14px}
+.copyhead .copynote{color:var(--muted);font-size:12px}
+.btn-copy{margin-left:auto;border:0;border-radius:8px;padding:9px 16px;font-size:13px;font-weight:650;cursor:pointer;background:var(--accent);color:#fff}
+.btn-copy.done{background:var(--ok)}
+.btn-copy.none{background:#9aa4b2;cursor:not-allowed}
+#pickList{width:100%;box-sizing:border-box;min-height:92px;max-height:240px;resize:vertical;
+  font-family:ui-monospace,SFMono-Regular,Consolas,"Courier New",monospace;font-size:13px;line-height:1.55;
+  padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fbfcfd;color:var(--ink)}
+#pickList:focus{outline:2px solid rgba(11,87,208,.25);border-color:var(--accent)}
 footer{color:var(--muted);font-size:12px;padding:18px 4px 8px;text-align:center}
 .mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
 .collapsed-note{color:var(--muted);font-size:12px}
@@ -357,6 +368,15 @@ footer{color:var(--muted);font-size:12px;padding:18px 4px 8px;text-align:center}
       <div id="exclTable"></div>
       <p class="collapsed-note">Эти домены не попадают в кандидаты и в экспорт — по требованию: только конкретные организации, оказывающие услуги, без посредников.</p>
     </details>
+  </div>
+
+  <div class="copybox">
+    <div class="copyhead">
+      <b>Список выбранных доменов</b>
+      <span class="copynote" id="copyNote">по одному в строке — готово для вставки в чат с агентом</span>
+      <button class="btn-copy none" id="btnCopy" type="button">Скопировать список</button>
+    </div>
+    <textarea id="pickList" readonly spellcheck="false" placeholder="Отметьте конкурентов галочками — домены появятся здесь, по одному в строке"></textarea>
   </div>
 
   <div class="selbar">
@@ -557,6 +577,10 @@ function updateSelBar(){
   const ok = SEL.size >= min && SEL.size <= max;
   $("expMd").disabled = !ok; $("expHtml").disabled = !ok; $("expJson").disabled = !ok;
   $("expHint").textContent = ok ? "файлы сохранятся в «Загрузки»" : "";
+  // быстрый экспорт: чистый список доменов для вставки в чат
+  const ta = $("pickList");
+  if (ta) ta.value = selectedList().map(c => c.domain).join("\n");
+  $("btnCopy").classList.toggle("none", SEL.size === 0);
   try{ localStorage.setItem("serp_sel", JSON.stringify([...SEL])); }catch(e){}
 }
 
@@ -678,6 +702,45 @@ function toJson(sel){
 $("expMd").addEventListener("click", () => download(`competitors-selected-${stamp()}.md`, toMarkdown(selectedList()), "text/markdown"));
 $("expHtml").addEventListener("click", () => download(`competitors-selected-${stamp()}.html`, toHtml(selectedList()), "text/html"));
 $("expJson").addEventListener("click", () => download(`competitors-selected-${stamp()}.json`, toJson(selectedList()), "application/json"));
+
+/* ---------- быстрое копирование списка доменов ---------- */
+function selectList(){
+  const ta = $("pickList");
+  ta.removeAttribute("readonly");
+  ta.focus(); ta.select();
+  if (ta.setSelectionRange) ta.setSelectionRange(0, ta.value.length);
+  ta.setAttribute("readonly","readonly");
+}
+function legacyCopy(){
+  try{ selectList(); return document.execCommand("copy") === true; }
+  catch(e){ return false; }
+}
+function flashCopy(ok, text){
+  const btn = $("btnCopy");
+  btn.textContent = text;
+  btn.classList.toggle("done", !!ok);
+  setTimeout(()=>{ btn.textContent = "Скопировать список"; btn.classList.remove("done"); }, 2000);
+}
+$("btnCopy").addEventListener("click", () => {
+  const btn = $("btnCopy"), text = ($("pickList").value || "").trim();
+  if (!text){
+    btn.textContent = "Сначала отметьте конкурентов";
+    setTimeout(()=>{ btn.textContent = "Скопировать список"; }, 1800);
+    return;
+  }
+  // 1) синхронный путь по жесту пользователя (работает и на file://)
+  if (legacyCopy()){ flashCopy(true, "Скопировано!"); return; }
+  // 2) Clipboard API (если браузер разрешает)
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text)
+      .then(()=>flashCopy(true, "Скопировано!"))
+      .catch(()=>{ selectList(); flashCopy(false, "Нажмите Ctrl+C"); });
+    return;
+  }
+  // 3) последний рубеж: список выделен, остаётся нажать Ctrl+C
+  selectList();
+  flashCopy(false, "Нажмите Ctrl+C");
+});
 
 /* ---------- исключённые ---------- */
 {
