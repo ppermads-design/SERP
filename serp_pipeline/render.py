@@ -567,7 +567,9 @@ function detailHtml(c, n){
   const urls = pages.map((u, k) => {
     const key = c.domain + "|" + u;
     const on = PAGES.has(key) ? "checked" : "";
-    return `<li><label class="pg"><input type="checkbox" data-pg="${esc(key)}" ${on}>` +
+    const same = shortOf(u) === shortOf(best);
+    return `<li><label class="pg" title="${same ? "совпадает с основной страницей домена — в списке идёт строкой " + n : ""}">` +
+           `<input type="checkbox" data-pg="${esc(key)}" ${on}>` +
            `<span class="pgnum">${n}.${k+1}</span>` +
            `<a href="${esc(u)}" target="_blank" rel="noopener" class="mono" onclick="event.stopPropagation()">${esc(u)}</a></label></li>`;
   }).join("");
