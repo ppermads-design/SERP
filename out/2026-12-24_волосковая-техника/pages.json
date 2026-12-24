@@ -1,0 +1,114 @@
+{
+  "at": "2026-12-24 11:11",
+  "dir": "H:/SERP-страницы/2026-12-24_волосковая-техника",
+  "ok": 12,
+  "failed": 1,
+  "skipped": 0,
+  "words": 31740,
+  "items": [
+    {
+      "domain": "yudinastudio.ru",
+      "url": "https://yudinastudio.ru/uslugi/tatuazh-brovej-voloskovaya-tehnika/",
+      "status": "ok",
+      "words": 1885,
+      "bytes": 121540,
+      "reason": ""
+    },
+    {
+      "domain": "soul-permanent.ru",
+      "url": "https://soul-permanent.ru/voloskovoy-tatuazh-brovey",
+      "status": "ok",
+      "words": 1639,
+      "bytes": 856347,
+      "reason": ""
+    },
+    {
+      "domain": "permanent-makeup.ru",
+      "url": "https://permanent-makeup.ru/tatuaj-brovey/voloskovaya-tekhnika/",
+      "status": "ok",
+      "words": 12361,
+      "bytes": 3337909,
+      "reason": ""
+    },
+    {
+      "domain": "allsymmetry.ru",
+      "url": "https://allsymmetry.ru/voloskovaya",
+      "status": "ok",
+      "words": 602,
+      "bytes": 326139,
+      "reason": ""
+    },
+    {
+      "domain": "permanent-gudlab.by",
+      "url": "https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/",
+      "status": "ok",
+      "words": 496,
+      "bytes": 351016,
+      "reason": ""
+    },
+    {
+      "domain": "beauty-permanent.by",
+      "url": "https://beauty-permanent.by/voloskovaya-tekhnika-brovei",
+      "status": "ok",
+      "words": 742,
+      "bytes": 141985,
+      "reason": ""
+    },
+    {
+      "domain": "facultetkrasoti.ru",
+      "url": "https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey",
+      "status": "ok",
+      "words": 2247,
+      "bytes": 1347931,
+      "reason": ""
+    },
+    {
+      "domain": "oblaka4you.ru",
+      "url": "https://oblaka4you.ru/voloskovaya-tehnika-permanentnogo-makiyazha",
+      "status": "ok",
+      "words": 4621,
+      "bytes": 147541,
+      "reason": ""
+    },
+    {
+      "domain": "sm-estetica.ru",
+      "url": "https://www.sm-estetica.ru/methods/permanent_makeup/tatuazh-brovey/voloskovy/",
+      "status": "failed",
+      "words": 0,
+      "bytes": 0,
+      "reason": "HTTPError: HTTP Error 401: Unauthorized"
+    },
+    {
+      "domain": "brovi.spb.ru",
+      "url": "https://brovi.spb.ru/service/brovi/voloskovaya-tekhnika/",
+      "status": "ok",
+      "words": 463,
+      "bytes": 70292,
+      "reason": ""
+    },
+    {
+      "domain": "face-art.ru",
+      "url": "https://face-art.ru/tatuazh_brovej/voloskovyj_tatuazh/",
+      "status": "ok",
+      "words": 3150,
+      "bytes": 155305,
+      "reason": ""
+    },
+    {
+      "domain": "browsekta.by",
+      "url": "https://browsekta.by/uslugi/permanentnyj_makiyazh_brovej",
+      "status": "ok",
+      "words": 878,
+      "bytes": 431686,
+      "reason": ""
+    },
+    {
+      "domain": "enibrow.ru",
+      "url": "https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/",
+      "status": "ok",
+      "words": 2656,
+      "bytes": 384646,
+      "reason": ""
+    }
+  ]
+}

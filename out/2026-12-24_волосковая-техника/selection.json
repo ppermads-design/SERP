@@ -1,0 +1,564 @@
+{
+  "meta": {
+    "generated_at": "2026-12-22 20:19 RTZ 2 (зима)",
+    "source": "auto(xmlriver_yandex)",
+    "engine": "yandex",
+    "is_demo": false,
+    "depth": 10,
+    "min_competitors": 25,
+    "selection": {
+      "min": 10,
+      "max": 15
+    },
+    "regions": [
+      {
+        "id": "brest",
+        "name": "Брест",
+        "lr": 153
+      },
+      {
+        "id": "minsk",
+        "name": "Минск",
+        "lr": 157
+      },
+      {
+        "id": "moscow",
+        "name": "Москва",
+        "lr": 213
+      },
+      {
+        "id": "spb",
+        "name": "Санкт-Петербург",
+        "lr": 2
+      }
+    ],
+    "queries": [
+      "волосковый перманент бровей",
+      "перманент бровей волосковая техника",
+      "сделать перманент бровей в волосковой технике",
+      "сколько стоит перманент бровей в волосковой технике"
+    ],
+    "counts": {
+      "raw_results": 156,
+      "excluded_urls": 36,
+      "excluded_summary_items": 4,
+      "candidates": 38
+    },
+    "fetch": {
+      "failed": [],
+      "notes": [
+        "Бюджет XMLRiver: 23/50 обращений; пар без данных из-за лимита: 0 (лимит не достигнут)"
+      ]
+    },
+    "warnings": [],
+    "excluded_summary": [
+      {
+        "category": "maps",
+        "label": "Карты/справочники",
+        "count": 13,
+        "domains": [
+          "2gis.ru",
+          "yandex.by",
+          "yandex.ru",
+          "zoon.by",
+          "zoon.ru"
+        ]
+      },
+      {
+        "category": "intermediary",
+        "label": "Посредник/платформа услуг",
+        "count": 10,
+        "domains": [
+          "avito.ru",
+          "profi.ru"
+        ]
+      },
+      {
+        "category": "media",
+        "label": "Медиа/UGC/отзывы",
+        "count": 7,
+        "domains": [
+          "irecommend.ru",
+          "youtube.com"
+        ]
+      },
+      {
+        "category": "social",
+        "label": "Соцсети/мессенджеры",
+        "count": 6,
+        "domains": [
+          "ru.pinterest.com"
+        ]
+      }
+    ],
+    "engines": {
+      "yandex": 156
+    }
+  },
+  "selected": [
+    {
+      "domain": "yudinastudio.ru",
+      "title": "Волосковый татуаж бровей в Москве — цены на...",
+      "score": 27.9,
+      "structure": "hub",
+      "structure_note": "Трафик идёт в один раздел (хаб) — контент собран в рубриках, а не отдельной страницей под каждый запрос.",
+      "regions": {
+        "moscow": [
+          1,
+          1,
+          2,
+          6
+        ],
+        "spb": [
+          2,
+          5,
+          5
+        ]
+      },
+      "regions_count": 2,
+      "queries": {
+        "волосковый перманент бровей": 1,
+        "перманент бровей волосковая техника": 1,
+        "сделать перманент бровей в волосковой технике": 2,
+        "сколько стоит перманент бровей в волосковой технике": 5
+      },
+      "query_urls": {
+        "волосковый перманент бровей": "https://yudinastudio.ru/uslugi/tatuazh-brovej-voloskovaya-tehnika/",
+        "перманент бровей волосковая техника": "https://yudinastudio.ru/uslugi/tatuazh-brovej-voloskovaya-tehnika/",
+        "сделать перманент бровей в волосковой технике": "https://yudinastudio.ru/uslugi/tatuazh-brovej-voloskovaya-tehnika/",
+        "сколько стоит перманент бровей в волосковой технике": "https://yudinastudio.ru/sankt-peterburg/s-uslugi/s-tatuazh-brovej-voloskovaya-tehnika/"
+      },
+      "best_url": "https://yudinastudio.ru/uslugi/tatuazh-brovej-voloskovaya-tehnika/",
+      "queries_count": 4,
+      "best_pos": 1,
+      "avg_pos": 3.1,
+      "top3_count": 4,
+      "sample_urls": [
+        "https://yudinastudio.ru/uslugi/tatuazh-brovej-voloskovaya-tehnika/",
+        "https://yudinastudio.ru/sankt-peterburg/s-uslugi/s-tatuazh-brovej-voloskovaya-tehnika/"
+      ],
+      "n": 1,
+      "structure_label": "Хабовая структура (разделы)"
+    },
+    {
+      "domain": "soul-permanent.ru",
+      "title": "Микроблейдинг или волосковый метод — в чём разница...",
+      "score": 22.8,
+      "structure": "unknown",
+      "structure_note": "Мало данных в выдачи для классификации структуры.",
+      "regions": {
+        "brest": [
+          9
+        ],
+        "moscow": [
+          2,
+          3,
+          4,
+          3
+        ]
+      },
+      "regions_count": 2,
+      "queries": {
+        "волосковый перманент бровей": 2,
+        "перманент бровей волосковая техника": 3,
+        "сделать перманент бровей в волосковой технике": 4,
+        "сколько стоит перманент бровей в волосковой технике": 3
+      },
+      "query_urls": {
+        "волосковый перманент бровей": "https://soul-permanent.ru/voloskovoy-tatuazh-brovey",
+        "перманент бровей волосковая техника": "https://soul-permanent.ru/voloskovoy-tatuazh-brovey",
+        "сделать перманент бровей в волосковой технике": "https://soul-permanent.ru/voloskovoy-tatuazh-brovey",
+        "сколько стоит перманент бровей в волосковой технике": "https://soul-permanent.ru/voloskovoy-tatuazh-brovey"
+      },
+      "best_url": "https://soul-permanent.ru/voloskovoy-tatuazh-brovey",
+      "queries_count": 4,
+      "best_pos": 2,
+      "avg_pos": 4.2,
+      "top3_count": 3,
+      "sample_urls": [
+        "https://soul-permanent.ru/tpost/mikroblejding-ili-voloskovyj-metod",
+        "https://soul-permanent.ru/voloskovoy-tatuazh-brovey"
+      ],
+      "n": 2,
+      "structure_label": "Не определено"
+    },
+    {
+      "domain": "permanent-makeup.ru",
+      "title": "Волосковые брови в СПб: фото, цена, отзывы",
+      "score": 17.3,
+      "structure": "unknown",
+      "structure_note": "Мало данных в выдачи для классификации структуры.",
+      "regions": {
+        "spb": [
+          7,
+          1,
+          3
+        ]
+      },
+      "regions_count": 1,
+      "queries": {
+        "волосковый перманент бровей": 7,
+        "перманент бровей волосковая техника": 1,
+        "сделать перманент бровей в волосковой технике": 3
+      },
+      "query_urls": {
+        "волосковый перманент бровей": "https://permanent-makeup.ru/tatuaj-brovey/voloskovaya-tekhnika/",
+        "перманент бровей волосковая техника": "https://permanent-makeup.ru/tatuaj-brovey/voloskovaya-tekhnika/",
+        "сделать перманент бровей в волосковой технике": "https://permanent-makeup.ru/tatuaj-brovey/voloskovaya-tekhnika/"
+      },
+      "best_url": "https://permanent-makeup.ru/tatuaj-brovey/voloskovaya-tekhnika/",
+      "queries_count": 3,
+      "best_pos": 1,
+      "avg_pos": 3.7,
+      "top3_count": 2,
+      "sample_urls": [
+        "https://permanent-makeup.ru/tatuaj-brovey/voloskovaya-tekhnika/"
+      ],
+      "n": 3,
+      "structure_label": "Не определено"
+    },
+    {
+      "domain": "allsymmetry.ru",
+      "title": "Волосковая техника бровей в Москве — наноштрих",
+      "score": 16.7,
+      "structure": "unknown",
+      "structure_note": "Мало данных в выдачи для классификации структуры.",
+      "regions": {
+        "minsk": [
+          6
+        ],
+        "moscow": [
+          2,
+          5
+        ]
+      },
+      "regions_count": 2,
+      "queries": {
+        "перманент бровей волосковая техника": 2,
+        "сколько стоит перманент бровей в волосковой технике": 5
+      },
+      "query_urls": {
+        "перманент бровей волосковая техника": "https://allsymmetry.ru/voloskovaya",
+        "сколько стоит перманент бровей в волосковой технике": "https://allsymmetry.ru/tseny-permanent"
+      },
+      "best_url": "https://allsymmetry.ru/voloskovaya",
+      "queries_count": 2,
+      "best_pos": 2,
+      "avg_pos": 4.3,
+      "top3_count": 1,
+      "sample_urls": [
+        "https://allsymmetry.ru/voloskovaya",
+        "https://allsymmetry.ru/tseny-permanent"
+      ],
+      "n": 4,
+      "structure_label": "Не определено"
+    },
+    {
+      "domain": "permanent-gudlab.by",
+      "title": "Перманентный макияж (татуаж) бровей в волосковой...",
+      "score": 16.0,
+      "structure": "unknown",
+      "structure_note": "Мало данных в выдачи для классификации структуры.",
+      "regions": {
+        "brest": [
+          9
+        ],
+        "minsk": [
+          8,
+          3,
+          4
+        ]
+      },
+      "regions_count": 2,
+      "queries": {
+        "сколько стоит перманент бровей в волосковой технике": 4,
+        "волосковый перманент бровей": 8,
+        "сделать перманент бровей в волосковой технике": 3
+      },
+      "query_urls": {
+        "сколько стоит перманент бровей в волосковой технике": "https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/",
+        "волосковый перманент бровей": "https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/",
+        "сделать перманент бровей в волосковой технике": "https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/"
+      },
+      "best_url": "https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/",
+      "queries_count": 3,
+      "best_pos": 3,
+      "avg_pos": 6.0,
+      "top3_count": 1,
+      "sample_urls": [
+        "https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/"
+      ],
+      "n": 5,
+      "structure_label": "Не определено"
+    },
+    {
+      "domain": "beauty-permanent.by",
+      "title": "Волосковой татуаж бровей в Минске. Перманент...",
+      "score": 13.3,
+      "structure": "unknown",
+      "structure_note": "Мало данных в выдачи для классификации структуры.",
+      "regions": {
+        "minsk": [
+          9,
+          5,
+          3
+        ]
+      },
+      "regions_count": 1,
+      "queries": {
+        "волосковый перманент бровей": 9,
+        "сделать перманент бровей в волосковой технике": 5,
+        "сколько стоит перманент бровей в волосковой технике": 3
+      },
+      "query_urls": {
+        "волосковый перманент бровей": "https://beauty-permanent.by/voloskovaya-tekhnika-brovei",
+        "сделать перманент бровей в волосковой технике": "https://beauty-permanent.by/voloskovaya-tekhnika-brovei",
+        "сколько стоит перманент бровей в волосковой технике": "https://beauty-permanent.by/voloskovaya-tekhnika-brovei"
+      },
+      "best_url": "https://beauty-permanent.by/voloskovaya-tekhnika-brovei",
+      "queries_count": 3,
+      "best_pos": 3,
+      "avg_pos": 5.7,
+      "top3_count": 1,
+      "sample_urls": [
+        "https://beauty-permanent.by/voloskovaya-tekhnika-brovei"
+      ],
+      "n": 6,
+      "structure_label": "Не определено"
+    },
+    {
+      "domain": "facultetkrasoti.ru",
+      "title": "Волосковый перманентный макияж бровей: описание...",
+      "score": 12.8,
+      "structure": "unknown",
+      "structure_note": "Мало данных в выдачи для классификации структуры.",
+      "regions": {
+        "brest": [
+          10
+        ],
+        "moscow": [
+          9,
+          8,
+          6,
+          8
+        ]
+      },
+      "regions_count": 2,
+      "queries": {
+        "волосковый перманент бровей": 9,
+        "перманент бровей волосковая техника": 8,
+        "сделать перманент бровей в волосковой технике": 6,
+        "сколько стоит перманент бровей в волосковой технике": 8
+      },
+      "query_urls": {
+        "волосковый перманент бровей": "https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey",
+        "перманент бровей волосковая техника": "https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey",
+        "сделать перманент бровей в волосковой технике": "https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey",
+        "сколько стоит перманент бровей в волосковой технике": "https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey"
+      },
+      "best_url": "https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey",
+      "queries_count": 4,
+      "best_pos": 6,
+      "avg_pos": 8.2,
+      "top3_count": 0,
+      "sample_urls": [
+        "https://facultetkrasoti.ru/voloskovyi-tatuazh-brovej",
+        "https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey"
+      ],
+      "n": 7,
+      "structure_label": "Не определено"
+    },
+    {
+      "domain": "oblaka4you.ru",
+      "title": "Волосковая техника перманентного макияжа бровей",
+      "score": 10.0,
+      "structure": "unknown",
+      "structure_note": "Мало данных в выдачи для классификации структуры.",
+      "regions": {
+        "spb": [
+          5
+        ]
+      },
+      "regions_count": 1,
+      "queries": {
+        "перманент бровей волосковая техника": 5
+      },
+      "query_urls": {
+        "перманент бровей волосковая техника": "https://oblaka4you.ru/voloskovaya-tehnika-permanentnogo-makiyazha"
+      },
+      "best_url": "https://oblaka4you.ru/voloskovaya-tehnika-permanentnogo-makiyazha",
+      "queries_count": 1,
+      "best_pos": 5,
+      "avg_pos": 5.0,
+      "top3_count": 0,
+      "sample_urls": [
+        "https://oblaka4you.ru/voloskovaya-tehnika-permanentnogo-makiyazha"
+      ],
+      "n": 8,
+      "structure_label": "Не определено"
+    },
+    {
+      "domain": "sm-estetica.ru",
+      "title": "Волосковый татуаж — цена перманентного макияжа...",
+      "score": 10.0,
+      "structure": "unknown",
+      "structure_note": "Мало данных в выдачи для классификации структуры.",
+      "regions": {
+        "brest": [
+          8
+        ],
+        "moscow": [
+          8
+        ]
+      },
+      "regions_count": 2,
+      "queries": {
+        "волосковый перманент бровей": 8
+      },
+      "query_urls": {
+        "волосковый перманент бровей": "https://www.sm-estetica.ru/methods/permanent_makeup/tatuazh-brovey/voloskovy/"
+      },
+      "best_url": "https://www.sm-estetica.ru/methods/permanent_makeup/tatuazh-brovey/voloskovy/",
+      "queries_count": 1,
+      "best_pos": 8,
+      "avg_pos": 8.0,
+      "top3_count": 0,
+      "sample_urls": [
+        "https://www.sm-estetica.ru/methods/permanent_makeup/tatuazh-brovey/voloskovy/"
+      ],
+      "n": 9,
+      "structure_label": "Не определено"
+    },
+    {
+      "domain": "brovi.spb.ru",
+      "title": "Татуаж по выгодной цене от студии БРОВИ Permanent...",
+      "score": 9.7,
+      "structure": "unknown",
+      "structure_note": "Мало данных в выдачи для классификации структуры.",
+      "regions": {
+        "spb": [
+          9,
+          6,
+          7
+        ]
+      },
+      "regions_count": 1,
+      "queries": {
+        "перманент бровей волосковая техника": 9,
+        "сделать перманент бровей в волосковой технике": 6,
+        "сколько стоит перманент бровей в волосковой технике": 7
+      },
+      "query_urls": {
+        "перманент бровей волосковая техника": "https://brovi.spb.ru/service/brovi/voloskovaya-tekhnika/",
+        "сделать перманент бровей в волосковой технике": "https://brovi.spb.ru/service/brovi/voloskovaya-tekhnika/",
+        "сколько стоит перманент бровей в волосковой технике": "https://brovi.spb.ru/service/brovi/voloskovaya-tekhnika/"
+      },
+      "best_url": "https://brovi.spb.ru/service/brovi/voloskovaya-tekhnika/",
+      "queries_count": 3,
+      "best_pos": 6,
+      "avg_pos": 7.3,
+      "top3_count": 0,
+      "sample_urls": [
+        "https://brovi.spb.ru/service/brovi/voloskovaya-tekhnika/"
+      ],
+      "n": 10,
+      "structure_label": "Не определено"
+    },
+    {
+      "domain": "face-art.ru",
+      "title": "Волосковая техника татуажа бровей в СПб: цена на...",
+      "score": 8.0,
+      "structure": "unknown",
+      "structure_note": "Мало данных в выдачи для классификации структуры.",
+      "regions": {
+        "spb": [
+          8,
+          10,
+          9
+        ]
+      },
+      "regions_count": 1,
+      "queries": {
+        "перманент бровей волосковая техника": 8,
+        "сделать перманент бровей в волосковой технике": 10,
+        "сколько стоит перманент бровей в волосковой технике": 9
+      },
+      "query_urls": {
+        "перманент бровей волосковая техника": "https://face-art.ru/tatuazh_brovej/voloskovyj_tatuazh/",
+        "сделать перманент бровей в волосковой технике": "https://face-art.ru/tatuazh_brovej/voloskovyj_tatuazh/",
+        "сколько стоит перманент бровей в волосковой технике": "https://face-art.ru/tatuazh_brovej/voloskovyj_tatuazh/"
+      },
+      "best_url": "https://face-art.ru/tatuazh_brovej/voloskovyj_tatuazh/",
+      "queries_count": 3,
+      "best_pos": 8,
+      "avg_pos": 9.0,
+      "top3_count": 0,
+      "sample_urls": [
+        "https://face-art.ru/tatuazh_brovej/voloskovyj_tatuazh/"
+      ],
+      "n": 11,
+      "structure_label": "Не определено"
+    },
+    {
+      "domain": "browsekta.by",
+      "title": "Перманентный макияж бровей в Минске — цена",
+      "score": 9.5,
+      "structure": "hub",
+      "structure_note": "Трафик идёт в один раздел (хаб) — контент собран в рубриках, а не отдельной страницей под каждый запрос.",
+      "regions": {
+        "minsk": [
+          9,
+          8
+        ]
+      },
+      "regions_count": 1,
+      "queries": {
+        "сделать перманент бровей в волосковой технике": 9,
+        "сколько стоит перманент бровей в волосковой технике": 8
+      },
+      "query_urls": {
+        "сделать перманент бровей в волосковой технике": "https://browsekta.by/uslugi/permanentnyj_makiyazh_brovej",
+        "сколько стоит перманент бровей в волосковой технике": "https://browsekta.by/uslugi/permanentnyj_makiyazh_brovej"
+      },
+      "best_url": "https://browsekta.by/uslugi/permanentnyj_makiyazh_brovej",
+      "queries_count": 2,
+      "best_pos": 8,
+      "avg_pos": 8.5,
+      "top3_count": 0,
+      "sample_urls": [
+        "https://browsekta.by/uslugi/permanentnyj_makiyazh_brovej"
+      ],
+      "n": 12,
+      "structure_label": "Хабовая структура (разделы)"
+    },
+    {
+      "domain": "enibrow.ru",
+      "title": "Волосковый татуаж бровей в Москве — Натуральный...",
+      "score": 6.0,
+      "structure": "unknown",
+      "structure_note": "Мало данных в выдачи для классификации структуры.",
+      "regions": {
+        "moscow": [
+          9
+        ]
+      },
+      "regions_count": 1,
+      "queries": {
+        "сделать перманент бровей в волосковой технике": 9
+      },
+      "query_urls": {
+        "сделать перманент бровей в волосковой технике": "https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/"
+      },
+      "best_url": "https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/",
+      "queries_count": 1,
+      "best_pos": 9,
+      "avg_pos": 9.0,
+      "top3_count": 0,
+      "sample_urls": [
+        "https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/"
+      ],
+      "n": 13,
+      "structure_label": "Не определено"
+    }
+  ]
+}

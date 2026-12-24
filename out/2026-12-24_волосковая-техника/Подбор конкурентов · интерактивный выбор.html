@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Подбор конкурентов — интерактивный выбор</title>
+<style>
+:root{
+  --bg:#f4f6f8; --panel:#fff; --line:#e2e6ea; --ink:#14181d; --muted:#5f6b7a;
+  --accent:#0b57d0; --ok:#137333; --warn:#b06000; --danger:#c5221f;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+header{background:#101418;color:#fff;padding:16px 20px}
+header h1{margin:0;font-size:18px;font-weight:650}
+header .sub{color:#9fb0c3;font-size:12px;margin-top:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+.banner{padding:10px 14px;border-radius:8px;margin-bottom:12px;font-size:13px;border:1px solid}
+.banner.warn{background:#fff8e1;border-color:#f0d060;color:#6b5200}
+.banner.info{background:#e8f0fe;border-color:#c2d7fb;color:#174ea6}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:130px}
+.stat b{display:block;font-size:20px}
+.stat span{color:var(--muted);font-size:12px}
+.controls{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.controls input[type=search]{padding:8px 10px;border:1px solid var(--line);border-radius:8px;min-width:220px;font-size:14px}
+.controls select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:14px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13px;user-select:none}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.toggle{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;user-select:none}
+.tablewrap{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:9px 10px;border-bottom:1px solid #eef1f4;text-align:left;vertical-align:top}
+th{background:#f0f3f6;position:sticky;top:0;z-index:2;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:#445}
+tr.row:hover{background:#f7faff;cursor:pointer}
+tr.row.sel{background:#e9f3ff}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap}
+.b-sep{background:#e6f4ea;color:var(--ok)} .b-hub{background:#fef7e0;color:var(--warn)}
+.b-home{background:#f1f3f4;color:#5f6b7a} .b-unk{background:#f1f3f4;color:#80868b}
+.b-reg{background:#e8f0fe;color:#174ea6;margin-right:4px}
+.dom{font-weight:650;color:var(--ink);text-decoration:none}
+.dom:hover{text-decoration:underline}
+.score{font-weight:700}
+.pos{color:var(--muted);font-size:12px;white-space:nowrap}
+.detail{background:#fbfcfe}
+.detail .inner{padding:6px 4px 10px;font-size:13px;color:#334}
+.detail ul{margin:6px 0;padding-left:18px}
+.excluded{margin-top:14px}
+.excluded details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.excluded summary{cursor:pointer;font-weight:600}
+.excluded table{margin-top:10px;font-size:12px}
+.selbar{position:sticky;bottom:0;background:#101418;color:#fff;border-radius:10px;margin-top:14px;padding:12px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;z-index:5}
+.selbar .cnt{font-size:15px;font-weight:650}
+.selbar .hint{color:#9fb0c3;font-size:12px}
+.selbar button{border:0;border-radius:8px;padding:10px 16px;font-size:14px;font-weight:650;cursor:pointer}
+.btn-md{background:#34a853;color:#fff} .btn-html{background:#4285f4;color:#fff} .btn-json{background:#5f6368;color:#fff}
+.btn-md:disabled,.btn-html:disabled,.btn-json:disabled{opacity:.45;cursor:not-allowed}
+.selbar .warnmsg{color:#ffcf70;font-size:13px}
+.regcols{display:flex;gap:24px;flex-wrap:wrap;margin:4px 0 10px}
+.regcol{min-width:240px;flex:0 1 auto}
+.regcol .regh{font-weight:650;font-size:13px;margin-bottom:3px}
+.regcol ul{margin:0;padding-left:18px}
+ul.pages{list-style:none;padding-left:0;margin:4px 0 10px}
+ul.pages li{margin:2px 0}
+label.pg{display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer}
+label.pg .pgnum{color:var(--muted);font-size:12px;min-width:28px;font-variant-numeric:tabular-nums}
+label.pg a{overflow-wrap:anywhere}
+label.pg input{cursor:pointer}
+.copybox{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-top:12px;padding:12px 14px}
+.copyhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.copyhead b{font-size:14px}
+.copyhead .copynote{color:var(--muted);font-size:12px}
+.btn-copy{margin-left:auto;border:0;border-radius:8px;padding:9px 16px;font-size:13px;font-weight:650;cursor:pointer;background:var(--accent);color:#fff}
+.btn-copy.done{background:var(--ok)}
+.btn-copy.none{background:#9aa4b2;cursor:not-allowed}
+#pickList{width:100%;box-sizing:border-box;min-height:92px;max-height:240px;resize:vertical;
+  font-family:ui-monospace,SFMono-Regular,Consolas,"Courier New",monospace;font-size:13px;line-height:1.55;
+  padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fbfcfd;color:var(--ink)}
+#pickList:focus{outline:2px solid rgba(11,87,208,.25);border-color:var(--accent)}
+footer{color:var(--muted);font-size:12px;padding:18px 4px 8px;text-align:center}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+.collapsed-note{color:var(--muted);font-size:12px}
+@media (max-width:900px){ .hide-sm{display:none} }
+</style>
+</head>
+<body>
+<header>
+  <h1>Подбор конкурентов · интерактивный выбор</h1>
+  <div class="sub" id="subline"></div>
+</header>
+<div class="wrap">
+  <div id="banners"></div>
+  <div class="stats" id="stats"></div>
+
+  <div class="controls">
+    <input type="search" id="q" placeholder="Поиск по домену / названию / запросу…">
+    <span id="regionChips" style="display:flex;gap:6px;flex-wrap:wrap"></span>
+    <select id="structFilter">
+      <option value="">Структура: все</option>
+      <option value="separate">Отдельные страницы под запросы</option>
+      <option value="hub">Хабовая структура</option>
+      <option value="homepage">Всё на главной</option>
+      <option value="unknown">Не определено</option>
+    </select>
+    <label class="toggle"><input type="checkbox" id="onlySeparate"> только «отдельные страницы»</label>
+    <select id="sort">
+      <option value="score">Сортировка: Score ↓</option>
+      <option value="avg">Ср. позиция ↑</option>
+      <option value="regions">Регионов ↓</option>
+      <option value="queries">Запросов ↓</option>
+      <option value="domain">Домен A→Z</option>
+    </select>
+    <button class="chip" id="clearSel" type="button">Сбросить выбор</button>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr>
+        <th style="width:34px">✓</th><th style="width:34px">#</th><th>Домен / название</th>
+        <th>Страница в топе</th>
+        <th>Регионы</th><th class="hide-sm">Запросы</th><th>Позиции</th>
+        <th>Структура публикации</th><th>Score</th>
+      </tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+  <div class="collapsed-note" id="shownNote"></div>
+
+  <div class="excluded">
+    <details id="exclBox">
+      <summary id="exclSummary"></summary>
+      <div id="exclTable"></div>
+      <p class="collapsed-note">Эти домены не попадают в кандидаты и в экспорт — по требованию: только конкретные организации, оказывающие услуги, без посредников.</p>
+    </details>
+  </div>
+
+  <div class="copybox">
+    <div class="copyhead">
+      <b>Список выбранных доменов</b>
+      <span class="copynote" id="copyNote">по одному в строке — готово для вставки в чат с агентом</span>
+      <button class="btn-copy none" id="btnCopy" type="button">Скопировать список</button>
+    </div>
+    <textarea id="pickList" readonly spellcheck="false" placeholder="Отметьте конкурентов галочками — домены появятся здесь, по одному в строке"></textarea>
+  </div>
+
+  <div class="selbar">
+    <span class="cnt" id="selCnt"></span>
+    <span class="warnmsg" id="selWarn"></span>
+    <span style="flex:1"></span>
+    <button class="btn-md" id="expMd">Экспорт Markdown</button>
+    <button class="btn-html" id="expHtml">Экспорт HTML</button>
+    <button class="btn-json" id="expJson">JSON</button>
+    <span class="hint" id="expHint"></span>
+  </div>
+
+  <footer id="footer"></footer>
+</div>
+
+<script>
+const DATA = {"meta": {"generated_at": "2026-12-22 20:19 RTZ 2 (зима)", "source": "auto(xmlriver_yandex)", "engine": "yandex", "is_demo": false, "depth": 10, "min_competitors": 25, "selection": {"min": 10, "max": 15}, "regions": [{"id": "brest", "name": "Брест", "lr": 153}, {"id": "minsk", "name": "Минск", "lr": 157}, {"id": "moscow", "name": "Москва", "lr": 213}, {"id": "spb", "name": "Санкт-Петербург", "lr": 2}], "queries": ["волосковый перманент бровей", "перманент бровей волосковая техника", "сделать перманент бровей в волосковой технике", "сколько стоит перманент бровей в волосковой технике"], "counts": {"raw_results": 156, "excluded_urls": 36, "excluded_summary_items": 4, "candidates": 33}, "fetch": {"failed": [], "notes": ["Бюджет XMLRiver: 23/50 обращений; пар без данных из-за лимита: 0 (лимит не достигнут)"]}, "warnings": [], "excluded_summary": [{"category": "maps", "label": "Карты/справочники", "count": 13, "domains": ["2gis.ru", "yandex.by", "yandex.ru", "zoon.by", "zoon.ru"]}, {"category": "intermediary", "label": "Посредник/платформа услуг", "count": 10, "domains": ["avito.ru", "profi.ru"]}, {"category": "media", "label": "Медиа/UGC/отзывы", "count": 7, "domains": ["irecommend.ru", "youtube.com"]}, {"category": "social", "label": "Соцсети/мессенджеры", "count": 6, "domains": ["ru.pinterest.com"]}], "engines": {"yandex": 156}, "refiltered": {"at": "2026-12-23 17:14", "reason": "повторный прогон blocklist после добавления Яндекс-сервисов, 103.by, Redsale и соцсетей", "blocklist": "ветка feature/fetch-pages", "removed": [{"domain": "uslugi.yandex.ru", "category": "yandex", "label": "Яндекс (сервисы и зеркала)"}, {"domain": "yandex.by", "category": "yandex", "label": "Яндекс (сервисы и зеркала)"}, {"domain": "103.by", "category": "aggregator", "label": "Агрегатор/каталог"}, {"domain": "vk.ru", "category": "social", "label": "Соцсети/мессенджеры"}, {"domain": "redsale.by", "category": "discount", "label": "Площадка скидок/купонов"}]}, "reaggregated": {"at": "2026-12-23 17:50", "reason": "пересборка из out/serp_raw.json с матрицей «город × запрос» (без нового сбора)"}}, "candidates": [{"domain": "permanent-barishni.by", "title": "Волосковая техника бровей в Минске: перманентный...", "score": 35.1, "structure": "separate", "structure_note": "В выдаче 3 разных глубоких адресов — сайт создаёт отдельные страницы под запросы (предпочтительный тип).", "regions": {"brest": [3, 4, 10, 1], "minsk": [1, 1, 1, 2]}, "regions_count": 2, "region_queries": {"brest": {"волосковый перманент бровей": {"pos": 3, "url": "https://permanent-barishni.by/uslugi/voloskovaya"}, "перманент бровей волосковая техника": {"pos": 4, "url": "https://permanent-barishni.by/blog/hairstrokes"}, "сделать перманент бровей в волосковой технике": {"pos": 10, "url": "https://permanent-barishni.by/uslugi/voloskovaya"}, "сколько стоит перманент бровей в волосковой технике": {"pos": 1, "url": "https://permanent-barishni.by/ceny"}}, "minsk": {"волосковый перманент бровей": {"pos": 1, "url": "https://permanent-barishni.by/uslugi/voloskovaya"}, "перманент бровей волосковая техника": {"pos": 1, "url": "https://permanent-barishni.by/uslugi/voloskovaya"}, "сделать перманент бровей в волосковой технике": {"pos": 1, "url": "https://permanent-barishni.by/uslugi/voloskovaya"}, "сколько стоит перманент бровей в волосковой технике": {"pos": 2, "url": "https://permanent-barishni.by/uslugi/voloskovaya"}}}, "queries": {"волосковый перманент бровей": 1, "перманент бровей волосковая техника": 1, "сделать перманент бровей в волосковой технике": 1, "сколько стоит перманент бровей в волосковой технике": 1}, "query_urls": {"волосковый перманент бровей": "https://permanent-barishni.by/uslugi/voloskovaya", "перманент бровей волосковая техника": "https://permanent-barishni.by/uslugi/voloskovaya", "сделать перманент бровей в волосковой технике": "https://permanent-barishni.by/uslugi/voloskovaya", "сколько стоит перманент бровей в волосковой технике": "https://permanent-barishni.by/ceny"}, "best_url": "https://permanent-barishni.by/ceny", "queries_count": 4, "best_pos": 1, "avg_pos": 2.9, "top3_count": 6, "sample_urls": ["https://permanent-barishni.by/uslugi/voloskovaya", "https://permanent-barishni.by/blog/hairstrokes", "https://permanent-barishni.by/ceny"]}, {"domain": "yudinastudio.ru", "title": "Волосковый татуаж бровей в Москве — цены на...", "score": 27.9, "structure": "hub", "structure_note": "Трафик идёт в один раздел (хаб) — контент собран в рубриках, а не отдельной страницей под каждый запрос.", "regions": {"moscow": [1, 1, 2, 6], "spb": [2, 5, 5]}, "regions_count": 2, "region_queries": {"moscow": {"волосковый перманент бровей": {"pos": 1, "url": "https://yudinastudio.ru/uslugi/tatuazh-brovej-voloskovaya-tehnika/"}, "перманент бровей волосковая техника": {"pos": 1, "url": "https://yudinastudio.ru/uslugi/tatuazh-brovej-voloskovaya-tehnika/"}, "сделать перманент бровей в волосковой технике": {"pos": 2, "url": "https://yudinastudio.ru/uslugi/tatuazh-brovej-voloskovaya-tehnika/"}, "сколько стоит перманент бровей в волосковой технике": {"pos": 6, "url": "https://yudinastudio.ru/uslugi/tatuazh-brovej-voloskovaya-tehnika/"}}, "spb": {"перманент бровей волосковая техника": {"pos": 2, "url": "https://yudinastudio.ru/sankt-peterburg/s-uslugi/s-tatuazh-brovej-voloskovaya-tehnika/"}, "сделать перманент бровей в волосковой технике": {"pos": 5, "url": "https://yudinastudio.ru/sankt-peterburg/s-uslugi/s-tatuazh-brovej-voloskovaya-tehnika/"}, "сколько стоит перманент бровей в волосковой технике": {"pos": 5, "url": "https://yudinastudio.ru/sankt-peterburg/s-uslugi/s-tatuazh-brovej-voloskovaya-tehnika/"}}}, "queries": {"волосковый перманент бровей": 1, "перманент бровей волосковая техника": 1, "сделать перманент бровей в волосковой технике": 2, "сколько стоит перманент бровей в волосковой технике": 5}, "query_urls": {"волосковый перманент бровей": "https://yudinastudio.ru/uslugi/tatuazh-brovej-voloskovaya-tehnika/", "перманент бровей волосковая техника": "https://yudinastudio.ru/uslugi/tatuazh-brovej-voloskovaya-tehnika/", "сделать перманент бровей в волосковой технике": "https://yudinastudio.ru/uslugi/tatuazh-brovej-voloskovaya-tehnika/", "сколько стоит перманент бровей в волосковой технике": "https://yudinastudio.ru/sankt-peterburg/s-uslugi/s-tatuazh-brovej-voloskovaya-tehnika/"}, "best_url": "https://yudinastudio.ru/uslugi/tatuazh-brovej-voloskovaya-tehnika/", "queries_count": 4, "best_pos": 1, "avg_pos": 3.1, "top3_count": 4, "sample_urls": ["https://yudinastudio.ru/uslugi/tatuazh-brovej-voloskovaya-tehnika/", "https://yudinastudio.ru/sankt-peterburg/s-uslugi/s-tatuazh-brovej-voloskovaya-tehnika/"]}, {"domain": "margopm.ru", "title": "Волосковая техника бровей - плюсы, минусы и отличие...", "score": 26.6, "structure": "hub", "structure_note": "Трафик идёт в один раздел (хаб) — контент собран в рубриках, а не отдельной страницей под каждый запрос.", "regions": {"brest": [1, 1, 6], "moscow": [5, 7], "spb": [8, 3]}, "regions_count": 3, "region_queries": {"brest": {"волосковый перманент бровей": {"pos": 1, "url": "https://margopm.ru/blog/voloskovaya-tehnika-brovei"}, "перманент бровей волосковая техника": {"pos": 1, "url": "https://margopm.ru/blog/voloskovaya-tehnika-brovei"}, "сделать перманент бровей в волосковой технике": {"pos": 6, "url": "https://margopm.ru/blog/voloskovaya-tehnika-brovei"}}, "moscow": {"волосковый перманент бровей": {"pos": 5, "url": "https://margopm.ru/blog/voloskovaya-tehnika-brovei"}, "перманент бровей волосковая техника": {"pos": 7, "url": "https://margopm.ru/blog/voloskovaya-tehnika-brovei"}}, "spb": {"волосковый перманент бровей": {"pos": 8, "url": "https://margopm.ru/blog/voloskovaya-tehnika-brovei"}, "перманент бровей волосковая техника": {"pos": 3, "url": "https://margopm.ru/blog/voloskovaya-tehnika-brovei"}}}, "queries": {"волосковый перманент бровей": 1, "перманент бровей волосковая техника": 1, "сделать перманент бровей в волосковой технике": 6}, "query_urls": {"волосковый перманент бровей": "https://margopm.ru/blog/voloskovaya-tehnika-brovei", "перманент бровей волосковая техника": "https://margopm.ru/blog/voloskovaya-tehnika-brovei", "сделать перманент бровей в волосковой технике": "https://margopm.ru/blog/voloskovaya-tehnika-brovei"}, "best_url": "https://margopm.ru/blog/voloskovaya-tehnika-brovei", "queries_count": 3, "best_pos": 1, "avg_pos": 4.4, "top3_count": 3, "sample_urls": ["https://margopm.ru/blog/voloskovaya-tehnika-brovei"]}, {"domain": "soul-permanent.ru", "title": "Микроблейдинг или волосковый метод — в чём разница...", "score": 22.8, "structure": "unknown", "structure_note": "Мало данных в выдачи для классификации структуры.", "regions": {"brest": [9], "moscow": [2, 3, 4, 3]}, "regions_count": 2, "region_queries": {"brest": {"волосковый перманент бровей": {"pos": 9, "url": "https://soul-permanent.ru/tpost/mikroblejding-ili-voloskovyj-metod"}}, "moscow": {"волосковый перманент бровей": {"pos": 2, "url": "https://soul-permanent.ru/voloskovoy-tatuazh-brovey"}, "перманент бровей волосковая техника": {"pos": 3, "url": "https://soul-permanent.ru/voloskovoy-tatuazh-brovey"}, "сделать перманент бровей в волосковой технике": {"pos": 4, "url": "https://soul-permanent.ru/voloskovoy-tatuazh-brovey"}, "сколько стоит перманент бровей в волосковой технике": {"pos": 3, "url": "https://soul-permanent.ru/voloskovoy-tatuazh-brovey"}}}, "queries": {"волосковый перманент бровей": 2, "перманент бровей волосковая техника": 3, "сделать перманент бровей в волосковой технике": 4, "сколько стоит перманент бровей в волосковой технике": 3}, "query_urls": {"волосковый перманент бровей": "https://soul-permanent.ru/voloskovoy-tatuazh-brovey", "перманент бровей волосковая техника": "https://soul-permanent.ru/voloskovoy-tatuazh-brovey", "сделать перманент бровей в волосковой технике": "https://soul-permanent.ru/voloskovoy-tatuazh-brovey", "сколько стоит перманент бровей в волосковой технике": "https://soul-permanent.ru/voloskovoy-tatuazh-brovey"}, "best_url": "https://soul-permanent.ru/voloskovoy-tatuazh-brovey", "queries_count": 4, "best_pos": 2, "avg_pos": 4.2, "top3_count": 3, "sample_urls": ["https://soul-permanent.ru/tpost/mikroblejding-ili-voloskovyj-metod", "https://soul-permanent.ru/voloskovoy-tatuazh-brovey"]}, {"domain": "brovi-shop.ru", "title": "Перманентный макияж бровей волосковыйм методом...", "score": 21.0, "structure": "hub", "structure_note": "Трафик идёт в один раздел (хаб) — контент собран в рубриках, а не отдельной страницей под каждый запрос.", "regions": {"brest": [2, 3], "moscow": [7]}, "regions_count": 2, "region_queries": {"brest": {"волосковый перманент бровей": {"pos": 2, "url": "https://brovi-shop.ru/blog/permanentnyy-makiyazh-brovey-voloskovyym-metodom/"}, "перманент бровей волосковая техника": {"pos": 3, "url": "https://brovi-shop.ru/blog/permanentnyy-makiyazh-brovey-voloskovyym-metodom/"}}, "moscow": {"волосковый перманент бровей": {"pos": 7, "url": "https://brovi-shop.ru/blog/permanentnyy-makiyazh-brovey-voloskovyym-metodom/"}}}, "queries": {"волосковый перманент бровей": 2, "перманент бровей волосковая техника": 3}, "query_urls": {"волосковый перманент бровей": "https://brovi-shop.ru/blog/permanentnyy-makiyazh-brovey-voloskovyym-metodom/", "перманент бровей волосковая техника": "https://brovi-shop.ru/blog/permanentnyy-makiyazh-brovey-voloskovyym-metodom/"}, "best_url": "https://brovi-shop.ru/blog/permanentnyy-makiyazh-brovey-voloskovyym-metodom/", "queries_count": 2, "best_pos": 2, "avg_pos": 4.0, "top3_count": 2, "sample_urls": ["https://brovi-shop.ru/blog/permanentnyy-makiyazh-brovey-voloskovyym-metodom/"]}, {"domain": "permanent-makeup.ru", "title": "Волосковые брови в СПб: фото, цена, отзывы", "score": 17.3, "structure": "unknown", "structure_note": "Мало данных в выдачи для классификации структуры.", "regions": {"spb": [7, 1, 3]}, "regions_count": 1, "region_queries": {"spb": {"волосковый перманент бровей": {"pos": 7, "url": "https://permanent-makeup.ru/tatuaj-brovey/voloskovaya-tekhnika/"}, "перманент бровей волосковая техника": {"pos": 1, "url": "https://permanent-makeup.ru/tatuaj-brovey/voloskovaya-tekhnika/"}, "сделать перманент бровей в волосковой технике": {"pos": 3, "url": "https://permanent-makeup.ru/tatuaj-brovey/voloskovaya-tekhnika/"}}}, "queries": {"волосковый перманент бровей": 7, "перманент бровей волосковая техника": 1, "сделать перманент бровей в волосковой технике": 3}, "query_urls": {"волосковый перманент бровей": "https://permanent-makeup.ru/tatuaj-brovey/voloskovaya-tekhnika/", "перманент бровей волосковая техника": "https://permanent-makeup.ru/tatuaj-brovey/voloskovaya-tekhnika/", "сделать перманент бровей в волосковой технике": "https://permanent-makeup.ru/tatuaj-brovey/voloskovaya-tekhnika/"}, "best_url": "https://permanent-makeup.ru/tatuaj-brovey/voloskovaya-tekhnika/", "queries_count": 3, "best_pos": 1, "avg_pos": 3.7, "top3_count": 2, "sample_urls": ["https://permanent-makeup.ru/tatuaj-brovey/voloskovaya-tekhnika/"]}, {"domain": "pmstudioschool.ru", "title": "Больше, чем эстетика: как волосковая техника бровей...", "score": 16.8, "structure": "hub", "structure_note": "Трафик идёт в один раздел (хаб) — контент собран в рубриках, а не отдельной страницей под каждый запрос.", "regions": {"brest": [6, 5], "minsk": [10, 10], "moscow": [6, 6]}, "regions_count": 3, "region_queries": {"brest": {"волосковый перманент бровей": {"pos": 6, "url": "https://pmstudioschool.ru/blog/tpost/6ov96uul91-bolshe-chem-estetika-kak-voloskovaya-teh"}, "перманент бровей волосковая техника": {"pos": 5, "url": "https://pmstudioschool.ru/blog/tpost/6ov96uul91-bolshe-chem-estetika-kak-voloskovaya-teh"}}, "minsk": {"волосковый перманент бровей": {"pos": 10, "url": "https://pmstudioschool.ru/blog/tpost/6ov96uul91-bolshe-chem-estetika-kak-voloskovaya-teh"}, "перманент бровей волосковая техника": {"pos": 10, "url": "https://pmstudioschool.ru/blog/tpost/6ov96uul91-bolshe-chem-estetika-kak-voloskovaya-teh"}}, "moscow": {"волосковый перманент бровей": {"pos": 6, "url": "https://pmstudioschool.ru/blog/tpost/6ov96uul91-bolshe-chem-estetika-kak-voloskovaya-teh"}, "перманент бровей волосковая техника": {"pos": 6, "url": "https://pmstudioschool.ru/blog/tpost/6ov96uul91-bolshe-chem-estetika-kak-voloskovaya-teh"}}}, "queries": {"волосковый перманент бровей": 6, "перманент бровей волосковая техника": 5}, "query_urls": {"волосковый перманент бровей": "https://pmstudioschool.ru/blog/tpost/6ov96uul91-bolshe-chem-estetika-kak-voloskovaya-teh", "перманент бровей волосковая техника": "https://pmstudioschool.ru/blog/tpost/6ov96uul91-bolshe-chem-estetika-kak-voloskovaya-teh"}, "best_url": "https://pmstudioschool.ru/blog/tpost/6ov96uul91-bolshe-chem-estetika-kak-voloskovaya-teh", "queries_count": 2, "best_pos": 5, "avg_pos": 7.2, "top3_count": 0, "sample_urls": ["https://pmstudioschool.ru/blog/tpost/6ov96uul91-bolshe-chem-estetika-kak-voloskovaya-teh"]}, {"domain": "allsymmetry.ru", "title": "Волосковая техника бровей в Москве — наноштрих", "score": 16.7, "structure": "unknown", "structure_note": "Мало данных в выдачи для классификации структуры.", "regions": {"minsk": [6], "moscow": [2, 5]}, "regions_count": 2, "region_queries": {"minsk": {"перманент бровей волосковая техника": {"pos": 6, "url": "https://allsymmetry.ru/voloskovaya"}}, "moscow": {"перманент бровей волосковая техника": {"pos": 2, "url": "https://allsymmetry.ru/voloskovaya"}, "сколько стоит перманент бровей в волосковой технике": {"pos": 5, "url": "https://allsymmetry.ru/tseny-permanent"}}}, "queries": {"перманент бровей волосковая техника": 2, "сколько стоит перманент бровей в волосковой технике": 5}, "query_urls": {"перманент бровей волосковая техника": "https://allsymmetry.ru/voloskovaya", "сколько стоит перманент бровей в волосковой технике": "https://allsymmetry.ru/tseny-permanent"}, "best_url": "https://allsymmetry.ru/voloskovaya", "queries_count": 2, "best_pos": 2, "avg_pos": 4.3, "top3_count": 1, "sample_urls": ["https://allsymmetry.ru/voloskovaya", "https://allsymmetry.ru/tseny-permanent"]}, {"domain": "salonveronika.ru", "title": "Волосковый татуаж: плюсы и этапы проведения.", "score": 16.3, "structure": "hub", "structure_note": "Трафик идёт в один раздел (хаб) — контент собран в рубриках, а не отдельной страницей под каждый запрос.", "regions": {"brest": [4, 2, 8]}, "regions_count": 1, "region_queries": {"brest": {"волосковый перманент бровей": {"pos": 4, "url": "https://salonveronika.ru/info/blog/voloskovyy-tatuazh/"}, "перманент бровей волосковая техника": {"pos": 2, "url": "https://salonveronika.ru/info/blog/voloskovyy-tatuazh/"}, "сделать перманент бровей в волосковой технике": {"pos": 8, "url": "https://salonveronika.ru/info/blog/voloskovyy-tatuazh/"}}}, "queries": {"волосковый перманент бровей": 4, "перманент бровей волосковая техника": 2, "сделать перманент бровей в волосковой технике": 8}, "query_urls": {"волосковый перманент бровей": "https://salonveronika.ru/info/blog/voloskovyy-tatuazh/", "перманент бровей волосковая техника": "https://salonveronika.ru/info/blog/voloskovyy-tatuazh/", "сделать перманент бровей в волосковой технике": "https://salonveronika.ru/info/blog/voloskovyy-tatuazh/"}, "best_url": "https://salonveronika.ru/info/blog/voloskovyy-tatuazh/", "queries_count": 3, "best_pos": 2, "avg_pos": 4.7, "top3_count": 1, "sample_urls": ["https://salonveronika.ru/info/blog/voloskovyy-tatuazh/"]}, {"domain": "permanent-gudlab.by", "title": "Перманентный макияж (татуаж) бровей в волосковой...", "score": 16.0, "structure": "unknown", "structure_note": "Мало данных в выдачи для классификации структуры.", "regions": {"brest": [9], "minsk": [8, 3, 4]}, "regions_count": 2, "region_queries": {"brest": {"сколько стоит перманент бровей в волосковой технике": {"pos": 9, "url": "https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/"}}, "minsk": {"волосковый перманент бровей": {"pos": 8, "url": "https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/"}, "сделать перманент бровей в волосковой технике": {"pos": 3, "url": "https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/"}, "сколько стоит перманент бровей в волосковой технике": {"pos": 4, "url": "https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/"}}}, "queries": {"сколько стоит перманент бровей в волосковой технике": 4, "волосковый перманент бровей": 8, "сделать перманент бровей в волосковой технике": 3}, "query_urls": {"сколько стоит перманент бровей в волосковой технике": "https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/", "волосковый перманент бровей": "https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/", "сделать перманент бровей в волосковой технике": "https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/"}, "best_url": "https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/", "queries_count": 3, "best_pos": 3, "avg_pos": 6.0, "top3_count": 1, "sample_urls": ["https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/"]}, {"domain": "spb.krasotaimedicina.ru", "title": "Волосковый татуаж бровей — цены от 6000 руб....", "score": 13.8, "structure": "unknown", "structure_note": "Мало данных в выдачи для классификации структуры.", "regions": {"spb": [4, 10, 8, 3]}, "regions_count": 1, "region_queries": {"spb": {"волосковый перманент бровей": {"pos": 4, "url": "https://spb.krasotaimedicina.ru/treatment/eyebrow-tattooing/hatching"}, "перманент бровей волосковая техника": {"pos": 10, "url": "https://spb.krasotaimedicina.ru/treatment/eyebrow-tattooing/hatching"}, "сделать перманент бровей в волосковой технике": {"pos": 8, "url": "https://spb.krasotaimedicina.ru/treatment/eyebrow-tattooing/hatching"}, "сколько стоит перманент бровей в волосковой технике": {"pos": 3, "url": "https://spb.krasotaimedicina.ru/treatment/eyebrow-tattooing/hatching"}}}, "queries": {"волосковый перманент бровей": 4, "перманент бровей волосковая техника": 10, "сделать перманент бровей в волосковой технике": 8, "сколько стоит перманент бровей в волосковой технике": 3}, "query_urls": {"волосковый перманент бровей": "https://spb.krasotaimedicina.ru/treatment/eyebrow-tattooing/hatching", "перманент бровей волосковая техника": "https://spb.krasotaimedicina.ru/treatment/eyebrow-tattooing/hatching", "сделать перманент бровей в волосковой технике": "https://spb.krasotaimedicina.ru/treatment/eyebrow-tattooing/hatching", "сколько стоит перманент бровей в волосковой технике": "https://spb.krasotaimedicina.ru/treatment/eyebrow-tattooing/hatching"}, "best_url": "https://spb.krasotaimedicina.ru/treatment/eyebrow-tattooing/hatching", "queries_count": 4, "best_pos": 3, "avg_pos": 6.2, "top3_count": 1, "sample_urls": ["https://spb.krasotaimedicina.ru/treatment/eyebrow-tattooing/hatching"]}, {"domain": "beauty-permanent.by", "title": "Волосковой татуаж бровей в Минске. Перманент...", "score": 13.3, "structure": "unknown", "structure_note": "Мало данных в выдачи для классификации структуры.", "regions": {"minsk": [9, 5, 3]}, "regions_count": 1, "region_queries": {"minsk": {"волосковый перманент бровей": {"pos": 9, "url": "https://beauty-permanent.by/voloskovaya-tekhnika-brovei"}, "сделать перманент бровей в волосковой технике": {"pos": 5, "url": "https://beauty-permanent.by/voloskovaya-tekhnika-brovei"}, "сколько стоит перманент бровей в волосковой технике": {"pos": 3, "url": "https://beauty-permanent.by/voloskovaya-tekhnika-brovei"}}}, "queries": {"волосковый перманент бровей": 9, "сделать перманент бровей в волосковой технике": 5, "сколько стоит перманент бровей в волосковой технике": 3}, "query_urls": {"волосковый перманент бровей": "https://beauty-permanent.by/voloskovaya-tekhnika-brovei", "сделать перманент бровей в волосковой технике": "https://beauty-permanent.by/voloskovaya-tekhnika-brovei", "сколько стоит перманент бровей в волосковой технике": "https://beauty-permanent.by/voloskovaya-tekhnika-brovei"}, "best_url": "https://beauty-permanent.by/voloskovaya-tekhnika-brovei", "queries_count": 3, "best_pos": 3, "avg_pos": 5.7, "top3_count": 1, "sample_urls": ["https://beauty-permanent.by/voloskovaya-tekhnika-brovei"]}, {"domain": "freestyle-brest.by", "title": "Перманентный макияж в Бресте — FreeStyle", "score": 13.0, "structure": "unknown", "structure_note": "Мало данных в выдачи для классификации структуры.", "regions": {"brest": [2, 8]}, "regions_count": 1, "region_queries": {"brest": {"сделать перманент бровей в волосковой технике": {"pos": 2, "url": "https://freestyle-brest.by/permanent/"}, "сколько стоит перманент бровей в волосковой технике": {"pos": 8, "url": "https://freestyle-brest.by/permanent/"}}}, "queries": {"сделать перманент бровей в волосковой технике": 2, "сколько стоит перманент бровей в волосковой технике": 8}, "query_urls": {"сделать перманент бровей в волосковой технике": "https://freestyle-brest.by/permanent/", "сколько стоит перманент бровей в волосковой технике": "https://freestyle-brest.by/permanent/"}, "best_url": "https://freestyle-brest.by/permanent/", "queries_count": 2, "best_pos": 2, "avg_pos": 5.0, "top3_count": 1, "sample_urls": ["https://freestyle-brest.by/permanent/"]}, {"domain": "facultetkrasoti.ru", "title": "Волосковый перманентный макияж бровей: описание...", "score": 12.8, "structure": "unknown", "structure_note": "Мало данных в выдачи для классификации структуры.", "regions": {"brest": [10], "moscow": [9, 8, 6, 8]}, "regions_count": 2, "region_queries": {"brest": {"волосковый перманент бровей": {"pos": 10, "url": "https://facultetkrasoti.ru/voloskovyi-tatuazh-brovej"}}, "moscow": {"волосковый перманент бровей": {"pos": 9, "url": "https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey"}, "перманент бровей волосковая техника": {"pos": 8, "url": "https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey"}, "сделать перманент бровей в волосковой технике": {"pos": 6, "url": "https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey"}, "сколько стоит перманент бровей в волосковой технике": {"pos": 8, "url": "https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey"}}}, "queries": {"волосковый перманент бровей": 9, "перманент бровей волосковая техника": 8, "сделать перманент бровей в волосковой технике": 6, "сколько стоит перманент бровей в волосковой технике": 8}, "query_urls": {"волосковый перманент бровей": "https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey", "перманент бровей волосковая техника": "https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey", "сделать перманент бровей в волосковой технике": "https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey", "сколько стоит перманент бровей в волосковой технике": "https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey"}, "best_url": "https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey", "queries_count": 4, "best_pos": 6, "avg_pos": 8.2, "top3_count": 0, "sample_urls": ["https://facultetkrasoti.ru/voloskovyi-tatuazh-brovej", "https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey"]}, {"domain": "bellanika.by", "title": "Перманентный макияж в Минске - цены и фото на...", "score": 12.5, "structure": "hub", "structure_note": "Трафик идёт в один раздел (хаб) — контент собран в рубриках, а не отдельной страницей под каждый запрос.", "regions": {"minsk": [7, 4, 10, 9]}, "regions_count": 1, "region_queries": {"minsk": {"волосковый перманент бровей": {"pos": 7, "url": "https://bellanika.by/uslugi/permanentnyj-makiyazh/"}, "перманент бровей волосковая техника": {"pos": 4, "url": "https://bellanika.by/uslugi/permanentnyj-makiyazh/"}, "сделать перманент бровей в волосковой технике": {"pos": 10, "url": "https://bellanika.by/uslugi/permanentnyj-makiyazh/permanentnyj-makiyazh-brovej/"}, "сколько стоит перманент бровей в волосковой технике": {"pos": 9, "url": "https://bellanika.by/uslugi/permanentnyj-makiyazh/permanentnyj-makiyazh-brovej/"}}}, "queries": {"волосковый перманент бровей": 7, "перманент бровей волосковая техника": 4, "сделать перманент бровей в волосковой технике": 10, "сколько стоит перманент бровей в волосковой технике": 9}, "query_urls": {"волосковый перманент бровей": "https://bellanika.by/uslugi/permanentnyj-makiyazh/", "перманент бровей волосковая техника": "https://bellanika.by/uslugi/permanentnyj-makiyazh/", "сделать перманент бровей в волосковой технике": "https://bellanika.by/uslugi/permanentnyj-makiyazh/permanentnyj-makiyazh-brovej/", "сколько стоит перманент бровей в волосковой технике": "https://bellanika.by/uslugi/permanentnyj-makiyazh/permanentnyj-makiyazh-brovej/"}, "best_url": "https://bellanika.by/uslugi/permanentnyj-makiyazh/", "queries_count": 4, "best_pos": 4, "avg_pos": 7.5, "top3_count": 0, "sample_urls": ["https://bellanika.by/uslugi/permanentnyj-makiyazh/", "https://bellanika.by/uslugi/permanentnyj-makiyazh/permanentnyj-makiyazh-brovej/"]}, {"domain": "permanent-brest.by", "title": "Цены на перманентный макияж в Бресте — Брови...", "score": 12.5, "structure": "unknown", "structure_note": "Мало данных в выдачи для классификации структуры.", "regions": {"brest": [9, 2]}, "regions_count": 1, "region_queries": {"brest": {"сделать перманент бровей в волосковой технике": {"pos": 9, "url": "https://permanent-brest.by/price"}, "сколько стоит перманент бровей в волосковой технике": {"pos": 2, "url": "https://permanent-brest.by/price"}}}, "queries": {"сделать перманент бровей в волосковой технике": 9, "сколько стоит перманент бровей в волосковой технике": 2}, "query_urls": {"сделать перманент бровей в волосковой технике": "https://permanent-brest.by/price", "сколько стоит перманент бровей в волосковой технике": "https://permanent-brest.by/price"}, "best_url": "https://permanent-brest.by/price", "queries_count": 2, "best_pos": 2, "avg_pos": 5.5, "top3_count": 1, "sample_urls": ["https://permanent-brest.by/price"]}, {"domain": "permanentbrest.by", "title": "Перманентный макияж в Бресте", "score": 12.0, "structure": "homepage", "structure_note": "По всем запросам в выдаче фигурирует только главная — сайт не раздаёт трафик на отдельные посадочные.", "regions": {"brest": [3, 7]}, "regions_count": 1, "region_queries": {"brest": {"сделать перманент бровей в волосковой технике": {"pos": 3, "url": "https://permanentbrest.by/"}, "сколько стоит перманент бровей в волосковой технике": {"pos": 7, "url": "https://permanentbrest.by/"}}}, "queries": {"сделать перманент бровей в волосковой технике": 3, "сколько стоит перманент бровей в волосковой технике": 7}, "query_urls": {"сделать перманент бровей в волосковой технике": "https://permanentbrest.by/", "сколько стоит перманент бровей в волосковой технике": "https://permanentbrest.by/"}, "best_url": "https://permanentbrest.by/", "queries_count": 2, "best_pos": 3, "avg_pos": 5.0, "top3_count": 1, "sample_urls": ["https://permanentbrest.by/"]}, {"domain": "krasotaimedicina.ru", "title": "Волосковый татуаж бровей — цены от 6000 руб....", "score": 11.0, "structure": "unknown", "structure_note": "Мало данных в выдачи для классификации структуры.", "regions": {"moscow": [4]}, "regions_count": 1, "region_queries": {"moscow": {"сколько стоит перманент бровей в волосковой технике": {"pos": 4, "url": "https://www.krasotaimedicina.ru/treatment/eyebrow-tattooing/hatching"}}}, "queries": {"сколько стоит перманент бровей в волосковой технике": 4}, "query_urls": {"сколько стоит перманент бровей в волосковой технике": "https://www.krasotaimedicina.ru/treatment/eyebrow-tattooing/hatching"}, "best_url": "https://www.krasotaimedicina.ru/treatment/eyebrow-tattooing/hatching", "queries_count": 1, "best_pos": 4, "avg_pos": 4.0, "top3_count": 0, "sample_urls": ["https://www.krasotaimedicina.ru/treatment/eyebrow-tattooing/hatching"]}, {"domain": "oblaka4you.ru", "title": "Волосковая техника перманентного макияжа бровей", "score": 10.0, "structure": "unknown", "structure_note": "Мало данных в выдачи для классификации структуры.", "regions": {"spb": [5]}, "regions_count": 1, "region_queries": {"spb": {"перманент бровей волосковая техника": {"pos": 5, "url": "https://oblaka4you.ru/voloskovaya-tehnika-permanentnogo-makiyazha"}}}, "queries": {"перманент бровей волосковая техника": 5}, "query_urls": {"перманент бровей волосковая техника": "https://oblaka4you.ru/voloskovaya-tehnika-permanentnogo-makiyazha"}, "best_url": "https://oblaka4you.ru/voloskovaya-tehnika-permanentnogo-makiyazha", "queries_count": 1, "best_pos": 5, "avg_pos": 5.0, "top3_count": 0, "sample_urls": ["https://oblaka4you.ru/voloskovaya-tehnika-permanentnogo-makiyazha"]}, {"domain": "queensstudio.by", "title": "Перманент и татуаж бровей в Минске — пудровые...", "score": 10.0, "structure": "unknown", "structure_note": "Мало данных в выдачи для классификации структуры.", "regions": {"minsk": [6, 6]}, "regions_count": 1, "region_queries": {"minsk": {"сделать перманент бровей в волосковой технике": {"pos": 6, "url": "https://queensstudio.by/permanentnyy_makiyazh_brovey"}, "сколько стоит перманент бровей в волосковой технике": {"pos": 6, "url": "https://queensstudio.by/permanentnyy_makiyazh_brovey"}}}, "queries": {"сделать перманент бровей в волосковой технике": 6, "сколько стоит перманент бровей в волосковой технике": 6}, "query_urls": {"сделать перманент бровей в волосковой технике": "https://queensstudio.by/permanentnyy_makiyazh_brovey", "сколько стоит перманент бровей в волосковой технике": "https://queensstudio.by/permanentnyy_makiyazh_brovey"}, "best_url": "https://queensstudio.by/permanentnyy_makiyazh_brovey", "queries_count": 2, "best_pos": 6, "avg_pos": 6.0, "top3_count": 0, "sample_urls": ["https://queensstudio.by/permanentnyy_makiyazh_brovey"]}, {"domain": "sm-estetica.ru", "title": "Волосковый татуаж — цена перманентного макияжа...", "score": 10.0, "structure": "unknown", "structure_note": "Мало данных в выдачи для классификации структуры.", "regions": {"brest": [8], "moscow": [8]}, "regions_count": 2, "region_queries": {"brest": {"волосковый перманент бровей": {"pos": 8, "url": "https://www.sm-estetica.ru/methods/permanent_makeup/tatuazh-brovey/voloskovy/"}}, "moscow": {"волосковый перманент бровей": {"pos": 8, "url": "https://www.sm-estetica.ru/methods/permanent_makeup/tatuazh-brovey/voloskovy/"}}}, "queries": {"волосковый перманент бровей": 8}, "query_urls": {"волосковый перманент бровей": "https://www.sm-estetica.ru/methods/permanent_makeup/tatuazh-brovey/voloskovy/"}, "best_url": "https://www.sm-estetica.ru/methods/permanent_makeup/tatuazh-brovey/voloskovy/", "queries_count": 1, "best_pos": 8, "avg_pos": 8.0, "top3_count": 0, "sample_urls": ["https://www.sm-estetica.ru/methods/permanent_makeup/tatuazh-brovey/voloskovy/"]}, {"domain": "brovi.spb.ru", "title": "Татуаж по выгодной цене от студии БРОВИ Permanent...", "score": 9.7, "structure": "unknown", "structure_note": "Мало данных в выдачи для классификации структуры.", "regions": {"spb": [9, 6, 7]}, "regions_count": 1, "region_queries": {"spb": {"перманент бровей волосковая техника": {"pos": 9, "url": "https://brovi.spb.ru/service/brovi/voloskovaya-tekhnika/"}, "сделать перманент бровей в волосковой технике": {"pos": 6, "url": "https://brovi.spb.ru/service/brovi/voloskovaya-tekhnika/"}, "сколько стоит перманент бровей в волосковой технике": {"pos": 7, "url": "https://brovi.spb.ru/service/brovi/voloskovaya-tekhnika/"}}}, "queries": {"перманент бровей волосковая техника": 9, "сделать перманент бровей в волосковой технике": 6, "сколько стоит перманент бровей в волосковой технике": 7}, "query_urls": {"перманент бровей волосковая техника": "https://brovi.spb.ru/service/brovi/voloskovaya-tekhnika/", "сделать перманент бровей в волосковой технике": "https://brovi.spb.ru/service/brovi/voloskovaya-tekhnika/", "сколько стоит перманент бровей в волосковой технике": "https://brovi.spb.ru/service/brovi/voloskovaya-tekhnika/"}, "best_url": "https://brovi.spb.ru/service/brovi/voloskovaya-tekhnika/", "queries_count": 3, "best_pos": 6, "avg_pos": 7.3, "top3_count": 0, "sample_urls": ["https://brovi.spb.ru/service/brovi/voloskovaya-tekhnika/"]}, {"domain": "browsekta.by", "title": "Перманентный макияж бровей в Минске — цена", "score": 9.5, "structure": "hub", "structure_note": "Трафик идёт в один раздел (хаб) — контент собран в рубриках, а не отдельной страницей под каждый запрос.", "regions": {"minsk": [9, 8]}, "regions_count": 1, "region_queries": {"minsk": {"сделать перманент бровей в волосковой технике": {"pos": 9, "url": "https://browsekta.by/uslugi/permanentnyj_makiyazh_brovej"}, "сколько стоит перманент бровей в волосковой технике": {"pos": 8, "url": "https://browsekta.by/uslugi/permanentnyj_makiyazh_brovej"}}}, "queries": {"сделать перманент бровей в волосковой технике": 9, "сколько стоит перманент бровей в волосковой технике": 8}, "query_urls": {"сделать перманент бровей в волосковой технике": "https://browsekta.by/uslugi/permanentnyj_makiyazh_brovej", "сколько стоит перманент бровей в волосковой технике": "https://browsekta.by/uslugi/permanentnyj_makiyazh_brovej"}, "best_url": "https://browsekta.by/uslugi/permanentnyj_makiyazh_brovej", "queries_count": 2, "best_pos": 8, "avg_pos": 8.5, "top3_count": 0, "sample_urls": ["https://browsekta.by/uslugi/permanentnyj_makiyazh_brovej"]}, {"domain": "dobryakovastudio.ru", "title": "Волосковый татуаж бровей - цена в Санкт-Петербурге", "score": 9.5, "structure": "unknown", "structure_note": "Мало данных в выдачи для классификации структуры.", "regions": {"spb": [7, 6]}, "regions_count": 1, "region_queries": {"spb": {"перманент бровей волосковая техника": {"pos": 7, "url": "https://dobryakovastudio.ru/tatuazh-brovey/voloskovy"}, "сколько стоит перманент бровей в волосковой технике": {"pos": 6, "url": "https://dobryakovastudio.ru/price"}}}, "queries": {"перманент бровей волосковая техника": 7, "сколько стоит перманент бровей в волосковой технике": 6}, "query_urls": {"перманент бровей волосковая техника": "https://dobryakovastudio.ru/tatuazh-brovey/voloskovy", "сколько стоит перманент бровей в волосковой технике": "https://dobryakovastudio.ru/price"}, "best_url": "https://dobryakovastudio.ru/price", "queries_count": 2, "best_pos": 6, "avg_pos": 6.5, "top3_count": 0, "sample_urls": ["https://dobryakovastudio.ru/tatuazh-brovey/voloskovy", "https://dobryakovastudio.ru/price"]}, {"domain": "face-art.ru", "title": "Волосковая техника татуажа бровей в СПб: цена на...", "score": 8.0, "structure": "unknown", "structure_note": "Мало данных в выдачи для классификации структуры.", "regions": {"spb": [8, 10, 9]}, "regions_count": 1, "region_queries": {"spb": {"перманент бровей волосковая техника": {"pos": 8, "url": "https://face-art.ru/tatuazh_brovej/voloskovyj_tatuazh/"}, "сделать перманент бровей в волосковой технике": {"pos": 10, "url": "https://face-art.ru/tatuazh_brovej/voloskovyj_tatuazh/"}, "сколько стоит перманент бровей в волосковой технике": {"pos": 9, "url": "https://face-art.ru/tatuazh_brovej/voloskovyj_tatuazh/"}}}, "queries": {"перманент бровей волосковая техника": 8, "сделать перманент бровей в волосковой технике": 10, "сколько стоит перманент бровей в волосковой технике": 9}, "query_urls": {"перманент бровей волосковая техника": "https://face-art.ru/tatuazh_brovej/voloskovyj_tatuazh/", "сделать перманент бровей в волосковой технике": "https://face-art.ru/tatuazh_brovej/voloskovyj_tatuazh/", "сколько стоит перманент бровей в волосковой технике": "https://face-art.ru/tatuazh_brovej/voloskovyj_tatuazh/"}, "best_url": "https://face-art.ru/tatuazh_brovej/voloskovyj_tatuazh/", "queries_count": 3, "best_pos": 8, "avg_pos": 9.0, "top3_count": 0, "sample_urls": ["https://face-art.ru/tatuazh_brovej/voloskovyj_tatuazh/"]}, {"domain": "tochka-krasoty.com", "title": "Волосковая техника в перманентном макияже: почему...", "score": 8.0, "structure": "hub", "structure_note": "Трафик идёт в один раздел (хаб) — контент собран в рубриках, а не отдельной страницей под каждый запрос.", "regions": {"brest": [9]}, "regions_count": 1, "region_queries": {"brest": {"перманент бровей волосковая техника": {"pos": 9, "url": "https://tochka-krasoty.com/blog/sovety-pokupatelyam/pochemu-voloskovaya-tekhnika-odna-iz-samykh-slozhnykh-i-vostrebovannykh-v-permanentnom-makiyazhe/"}}}, "queries": {"перманент бровей волосковая техника": 9}, "query_urls": {"перманент бровей волосковая техника": "https://tochka-krasoty.com/blog/sovety-pokupatelyam/pochemu-voloskovaya-tekhnika-odna-iz-samykh-slozhnykh-i-vostrebovannykh-v-permanentnom-makiyazhe/"}, "best_url": "https://tochka-krasoty.com/blog/sovety-pokupatelyam/pochemu-voloskovaya-tekhnika-odna-iz-samykh-slozhnykh-i-vostrebovannykh-v-permanentnom-makiyazhe/", "queries_count": 1, "best_pos": 9, "avg_pos": 9.0, "top3_count": 0, "sample_urls": ["https://tochka-krasoty.com/blog/sovety-pokupatelyam/pochemu-voloskovaya-tekhnika-odna-iz-samykh-slozhnykh-i-vostrebovannykh-v-permanentnom-makiyazhe/"]}, {"domain": "wake-up-brows.ru", "title": "ТАТУАЖ БРОВЕЙ в Москве. Перманентный макияж...", "score": 8.0, "structure": "unknown", "structure_note": "Мало данных в выдачи для классификации структуры.", "regions": {"moscow": [7]}, "regions_count": 1, "region_queries": {"moscow": {"сделать перманент бровей в волосковой технике": {"pos": 7, "url": "https://wake-up-brows.ru/tatuazh-brovej.html"}}}, "queries": {"сделать перманент бровей в волосковой технике": 7}, "query_urls": {"сделать перманент бровей в волосковой технике": "https://wake-up-brows.ru/tatuazh-brovej.html"}, "best_url": "https://wake-up-brows.ru/tatuazh-brovej.html", "queries_count": 1, "best_pos": 7, "avg_pos": 7.0, "top3_count": 0, "sample_urls": ["https://wake-up-brows.ru/tatuazh-brovej.html"]}, {"domain": "isterika.me", "title": "Перманент бровей по цене 4990 ₽ в салоне Истерика...", "score": 7.0, "structure": "unknown", "structure_note": "Мало данных в выдачи для классификации структуры.", "regions": {"spb": [8]}, "regions_count": 1, "region_queries": {"spb": {"сколько стоит перманент бровей в волосковой технике": {"pos": 8, "url": "https://isterika.me/makeup/permanentnyj-makijazh-brovej"}}}, "queries": {"сколько стоит перманент бровей в волосковой технике": 8}, "query_urls": {"сколько стоит перманент бровей в волосковой технике": "https://isterika.me/makeup/permanentnyj-makijazh-brovej"}, "best_url": "https://isterika.me/makeup/permanentnyj-makijazh-brovej", "queries_count": 1, "best_pos": 8, "avg_pos": 8.0, "top3_count": 0, "sample_urls": ["https://isterika.me/makeup/permanentnyj-makijazh-brovej"]}, {"domain": "kimme.ru", "title": "Перманентный макияж в Санкт-Петербурге | Наталья Ким", "score": 7.0, "structure": "homepage", "structure_note": "По всем запросам в выдаче фигурирует только главная — сайт не раздаёт трафик на отдельные посадочные.", "regions": {"spb": [7]}, "regions_count": 1, "region_queries": {"spb": {"сделать перманент бровей в волосковой технике": {"pos": 7, "url": "https://kimme.ru/"}}}, "queries": {"сделать перманент бровей в волосковой технике": 7}, "query_urls": {"сделать перманент бровей в волосковой технике": "https://kimme.ru/"}, "best_url": "https://kimme.ru/", "queries_count": 1, "best_pos": 7, "avg_pos": 7.0, "top3_count": 0, "sample_urls": ["https://kimme.ru/"]}, {"domain": "safina.by", "title": "Перманентный макияж (татуаж) в Минске: брови, губы...", "score": 7.0, "structure": "hub", "structure_note": "Трафик идёт в один раздел (хаб) — контент собран в рубриках, а не отдельной страницей под каждый запрос.", "regions": {"brest": [10]}, "regions_count": 1, "region_queries": {"brest": {"сколько стоит перманент бровей в волосковой технике": {"pos": 10, "url": "https://safina.by/services/brows/makeup/permanent"}}}, "queries": {"сколько стоит перманент бровей в волосковой технике": 10}, "query_urls": {"сколько стоит перманент бровей в волосковой технике": "https://safina.by/services/brows/makeup/permanent"}, "best_url": "https://safina.by/services/brows/makeup/permanent", "queries_count": 1, "best_pos": 10, "avg_pos": 10.0, "top3_count": 0, "sample_urls": ["https://safina.by/services/brows/makeup/permanent"]}, {"domain": "enibrow.ru", "title": "Волосковый татуаж бровей в Москве — Натуральный...", "score": 6.0, "structure": "unknown", "structure_note": "Мало данных в выдачи для классификации структуры.", "regions": {"moscow": [9]}, "regions_count": 1, "region_queries": {"moscow": {"сделать перманент бровей в волосковой технике": {"pos": 9, "url": "https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/"}}}, "queries": {"сделать перманент бровей в волосковой технике": 9}, "query_urls": {"сделать перманент бровей в волосковой технике": "https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/"}, "best_url": "https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/", "queries_count": 1, "best_pos": 9, "avg_pos": 9.0, "top3_count": 0, "sample_urls": ["https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/"]}, {"domain": "mylevelcenter.ru", "title": "Перманентный макияж бровей в Москве — цены, фото...", "score": 6.0, "structure": "unknown", "structure_note": "Мало данных в выдачи для классификации структуры.", "regions": {"moscow": [9]}, "regions_count": 1, "region_queries": {"moscow": {"сколько стоит перманент бровей в волосковой технике": {"pos": 9, "url": "https://mylevelcenter.ru/permanent-brow"}}}, "queries": {"сколько стоит перманент бровей в волосковой технике": 9}, "query_urls": {"сколько стоит перманент бровей в волосковой технике": "https://mylevelcenter.ru/permanent-brow"}, "best_url": "https://mylevelcenter.ru/permanent-brow", "queries_count": 1, "best_pos": 9, "avg_pos": 9.0, "top3_count": 0, "sample_urls": ["https://mylevelcenter.ru/permanent-brow"]}, {"domain": "permablend.ru", "title": "Техника волоскового татуажа бровей, фото до и после", "score": 5.0, "structure": "unknown", "structure_note": "Мало данных в выдачи для классификации структуры.", "regions": {"brest": [10]}, "regions_count": 1, "region_queries": {"brest": {"перманент бровей волосковая техника": {"pos": 10, "url": "https://permablend.ru/article/voloskoviy-tatuazh-brovei/"}}}, "queries": {"перманент бровей волосковая техника": 10}, "query_urls": {"перманент бровей волосковая техника": "https://permablend.ru/article/voloskoviy-tatuazh-brovei/"}, "best_url": "https://permablend.ru/article/voloskoviy-tatuazh-brovei/", "queries_count": 1, "best_pos": 10, "avg_pos": 10.0, "top3_count": 0, "sample_urls": ["https://permablend.ru/article/voloskoviy-tatuazh-brovei/"]}], "excluded_sample": [{"url": "https://www.youtube.com/watch?v=sNF8upKhJqE", "domain": "youtube.com", "label": "Медиа/UGC/отзывы", "query": "волосковый перманент бровей", "region": "brest", "position": 5}, {"url": "https://ru.pinterest.com/ideas/волосковая-техника-перманент/899653154360/", "domain": "ru.pinterest.com", "label": "Соцсети/мессенджеры", "query": "волосковый перманент бровей", "region": "brest", "position": 7}, {"url": "https://ru.pinterest.com/ideas/волосковая-техника-перманент/899653154360/", "domain": "ru.pinterest.com", "label": "Соцсети/мессенджеры", "query": "перманент бровей волосковая техника", "region": "brest", "position": 7}, {"url": "https://www.youtube.com/watch?v=sNF8upKhJqE", "domain": "youtube.com", "label": "Медиа/UGC/отзывы", "query": "перманент бровей волосковая техника", "region": "brest", "position": 8}, {"url": "https://yandex.by/maps/org/permanentny_makiyazh/233987416149/", "domain": "yandex.by", "label": "Карты/справочники", "query": "сделать перманент бровей в волосковой технике", "region": "brest", "position": 1}, {"url": "https://www.youtube.com/watch?v=sNF8upKhJqE", "domain": "youtube.com", "label": "Медиа/UGC/отзывы", "query": "сделать перманент бровей в волосковой технике", "region": "brest", "position": 4}, {"url": "https://yandex.by/maps/org/studiya_permanenta_yekateriny_logvinyuk/167877479759/prices/", "domain": "yandex.by", "label": "Карты/справочники", "query": "сколько стоит перманент бровей в волосковой технике", "region": "brest", "position": 5}, {"url": "https://yandex.by/maps/157/minsk/search/Волосковый татуаж/", "domain": "yandex.by", "label": "Карты/справочники", "query": "волосковый перманент бровей", "region": "minsk", "position": 2}, {"url": "https://www.youtube.com/watch?v=z-onS-Oyu7c", "domain": "youtube.com", "label": "Медиа/UGC/отзывы", "query": "волосковый перманент бровей", "region": "minsk", "position": 3}, {"url": "https://ru.pinterest.com/ideas/волосковая-техника-перманент/899653154360/", "domain": "ru.pinterest.com", "label": "Соцсети/мессенджеры", "query": "волосковый перманент бровей", "region": "minsk", "position": 4}, {"url": "https://yandex.by/maps/157/minsk/search/Волосковый татуаж/", "domain": "yandex.by", "label": "Карты/справочники", "query": "перманент бровей волосковая техника", "region": "minsk", "position": 2}, {"url": "https://www.youtube.com/watch?v=sNF8upKhJqE", "domain": "youtube.com", "label": "Медиа/UGC/отзывы", "query": "перманент бровей волосковая техника", "region": "minsk", "position": 3}, {"url": "https://ru.pinterest.com/ideas/волосковая-техника-перманент/899653154360/", "domain": "ru.pinterest.com", "label": "Соцсети/мессенджеры", "query": "перманент бровей волосковая техника", "region": "minsk", "position": 5}, {"url": "https://irecommend.ru/content/glavnoe-gramotnyi-master-kotoryi-ne-sovershit-oshibok-i-sdelaet-vam-brovi-te-chto-idut-imenn", "domain": "irecommend.ru", "label": "Медиа/UGC/отзывы", "query": "перманент бровей волосковая техника", "region": "minsk", "position": 8}, {"url": "https://yandex.by/maps/157/minsk/search/Волосковый татуаж/", "domain": "yandex.by", "label": "Карты/справочники", "query": "сделать перманент бровей в волосковой технике", "region": "minsk", "position": 2}, {"url": "https://zoon.by/minsk/beauty/type/tatuazh_voloskovoj_tehnikoj/", "domain": "zoon.by", "label": "Карты/справочники", "query": "сделать перманент бровей в волосковой технике", "region": "minsk", "position": 8}, {"url": "https://www.avito.ru/moskva/predlozheniya_uslug?q=брови волосковая техника", "domain": "avito.ru", "label": "Посредник/платформа услуг", "query": "волосковый перманент бровей", "region": "moscow", "position": 3}, {"url": "https://ru.pinterest.com/ideas/волосковая-техника-перманент/899653154360/", "domain": "ru.pinterest.com", "label": "Соцсети/мессенджеры", "query": "волосковый перманент бровей", "region": "moscow", "position": 10}, {"url": "https://www.avito.ru/moskva/predlozheniya_uslug/tag/tatuazh-brovej-voloskovyj", "domain": "avito.ru", "label": "Посредник/платформа услуг", "query": "перманент бровей волосковая техника", "region": "moscow", "position": 5}, {"url": "https://www.avito.ru/moskva/predlozheniya_uslug?q=брови волосковая техника", "domain": "avito.ru", "label": "Посредник/платформа услуг", "query": "сделать перманент бровей в волосковой технике", "region": "moscow", "position": 1}, {"url": "https://yandex.ru/maps/org/luchshiye_brovi/152731912155/", "domain": "yandex.ru", "label": "Карты/справочники", "query": "сделать перманент бровей в волосковой технике", "region": "moscow", "position": 5}, {"url": "https://zoon.ru/msk/beauty/type/tatuazh_voloskovoj_tehnikoj/", "domain": "zoon.ru", "label": "Карты/справочники", "query": "сделать перманент бровей в волосковой технике", "region": "moscow", "position": 8}, {"url": "https://www.avito.ru/moskva/predlozheniya_uslug?q=брови волосковая техника", "domain": "avito.ru", "label": "Посредник/платформа услуг", "query": "сколько стоит перманент бровей в волосковой технике", "region": "moscow", "position": 1}, {"url": "https://zoon.ru/msk/beauty/price/tatuazh_voloskovoj_tehnikoj/", "domain": "zoon.ru", "label": "Карты/справочники", "query": "сколько стоит перманент бровей в волосковой технике", "region": "moscow", "position": 7}, {"url": "https://www.avito.ru/sankt-peterburg/predlozheniya_uslug?q=Волосковые брови", "domain": "avito.ru", "label": "Посредник/платформа услуг", "query": "волосковый перманент бровей", "region": "spb", "position": 1}, {"url": "https://profi.ru/geo-spb/krasota/voloskovyj-tatuazh-brovej/", "domain": "profi.ru", "label": "Посредник/платформа услуг", "query": "волосковый перманент бровей", "region": "spb", "position": 3}, {"url": "https://yandex.ru/maps/2/saint-petersburg/search/Волосковый татуаж бровей/", "domain": "yandex.ru", "label": "Карты/справочники", "query": "волосковый перманент бровей", "region": "spb", "position": 5}, {"url": "https://irecommend.ru/content/tatuazh-brovei-v-tekhnike-voloskovoe-napylenie", "domain": "irecommend.ru", "label": "Медиа/UGC/отзывы", "query": "волосковый перманент бровей", "region": "spb", "position": 6}, {"url": "https://2gis.ru/spb/search/Волосковый татуаж бровей", "domain": "2gis.ru", "label": "Карты/справочники", "query": "волосковый перманент бровей", "region": "spb", "position": 9}, {"url": "https://ru.pinterest.com/ideas/волосковая-техника-перманент/899653154360/", "domain": "ru.pinterest.com", "label": "Соцсети/мессенджеры", "query": "волосковый перманент бровей", "region": "spb", "position": 10}, {"url": "https://www.avito.ru/sankt-peterburg/predlozheniya_uslug/krasota-ASgBAgICAUSYC6qfAQ?q=брови волосковая техника", "domain": "avito.ru", "label": "Посредник/платформа услуг", "query": "перманент бровей волосковая техника", "region": "spb", "position": 6}, {"url": "https://www.avito.ru/sankt-peterburg/predlozheniya_uslug/krasota-ASgBAgICAUSYC6qfAQ?q=брови волосковая техника", "domain": "avito.ru", "label": "Посредник/платформа услуг", "query": "сделать перманент бровей в волосковой технике", "region": "spb", "position": 1}, {"url": "https://yandex.ru/maps/2/saint-petersburg/category/permanent_makeup_studio/243767624613/", "domain": "yandex.ru", "label": "Карты/справочники", "query": "сделать перманент бровей в волосковой технике", "region": "spb", "position": 4}, {"url": "https://www.avito.ru/sankt-peterburg/predlozheniya_uslug/krasota-ASgBAgICAUSYC6qfAQ?q=брови волосковая техника", "domain": "avito.ru", "label": "Посредник/платформа услуг", "query": "сколько стоит перманент бровей в волосковой технике", "region": "spb", "position": 2}, {"url": "https://profi.ru/geo-spb/krasota/voloskovyi-tatuazh/price/", "domain": "profi.ru", "label": "Посредник/платформа услуг", "query": "сколько стоит перманент бровей в волосковой технике", "region": "spb", "position": 4}, {"url": "https://zoon.ru/spb/beauty/type/permanentnyj_makiyazh_brovej/", "domain": "zoon.ru", "label": "Карты/справочники", "query": "сколько стоит перманент бровей в волосковой технике", "region": "spb", "position": 10}]};
+const META = DATA.meta;
+const CANDS = DATA.candidates;
+const SEL = new Set();
+const PAGES = new Set();   // выбранные страницы: "domain|url"
+const openRows = new Set();
+let NUM = {};            // номер строки в текущей таблице: domain -> N
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+/* ---------- мета ---------- */
+{
+  const eng = META.engines || {};
+  const engKeys = Object.keys(eng);
+  const engStr = engKeys.length
+    ? "движки: " + engKeys.map(k => k + " " + eng[k]).join(" · ")
+    : "";
+  $("subline").textContent = [
+    "источник: " + META.source,
+    "ПС: " + META.engine,
+    engStr,
+    "глубина: " + META.depth,
+    META.generated_at
+  ].filter(Boolean).join(" · ");
+}
+
+{
+  const b = [];
+  if (META.is_demo) b.push('<div class="banner warn">⚠️ <b>ДЕМО-ДАННЫЕ.</b> Выдача синтетическая — пайплайн прогнан офлайн-источником <code>demo</code>. Для живого среза перезапустите с <code>--source auto</code> (Яндекс→Google-фолбэк), <code>--source xmlriver</code> или <code>--source google_direct</code>.</div>');
+  const eng = META.engines || {};
+  if (Object.keys(eng).length > 1) {
+    b.push('<div class="banner info">ℹ️ Данные собраны двумя движками: ' +
+      esc(Object.entries(eng).map(([k,v]) => k + " — " + v + " поз.").join(", ")) +
+      '. Неполученные Яндексом запросы добраны Google (фолбэк от CAPTCHA).</div>');
+  }
+  (META.warnings || []).forEach(w => b.push('<div class="banner warn">⚠️ ' + esc(w) + '</div>'));
+  (META.fetch?.notes || []).forEach(n => b.push('<div class="banner info">ℹ️ ' + esc(n) + '</div>'));
+  const failed = META.fetch?.failed || [];
+  if (failed.length) b.push('<div class="banner warn">⚠️ Не удалось получить ' + failed.length + ' запрос(ов) выдачи — данные по ним отсутствуют (честно, без подстановок). <span class="mono">' + esc(failed.slice(0,6).map(f=>f.region+": "+f.query+" → "+f.reason).join("; ")) + (failed.length>6?" …":"") + '</span></div>');
+  $("banners").innerHTML = b.join("");
+}
+
+{
+  const c = META.counts;
+  $("stats").innerHTML = [
+    ["Кандидатов", c.candidates, "после фильтрации посредников"],
+    ["Исключено URL-позиций", c.excluded_urls, "агрегаторы, карты, площадки…"],
+    ["Запросов × регионы", META.queries.length + " × " + META.regions.length, "глубина " + META.depth],
+    ["Порог выбора", META.selection.min + "–" + META.selection.max, "конкурентов на выгрузку"]
+  ].map(([k,v,s]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(k)} · ${esc(s)}</span></div>`).join("");
+}
+
+/* ---------- фильтры ---------- */
+let activeRegions = new Set(META.regions.map(r=>r.id));
+$("regionChips").innerHTML = META.regions.map(r =>
+  `<span class="chip on" data-r="${esc(r.id)}" title="lr=${r.lr}">${esc(r.name)}</span>`).join("");
+$("regionChips").addEventListener("click", e => {
+  const chip = e.target.closest(".chip"); if(!chip) return;
+  const id = chip.dataset.r;
+  if (activeRegions.has(id)) { activeRegions.delete(id); chip.classList.remove("on"); }
+  else { activeRegions.add(id); chip.classList.add("on"); }
+  render();
+});
+["q","structFilter","onlySeparate","sort"].forEach(id => $(id).addEventListener("input", render));
+$("clearSel").addEventListener("click", () => { SEL.clear(); render(); });
+
+function visibleRegions(c){ return Object.keys(c.regions).filter(r => activeRegions.has(r)); }
+
+function filtered(){
+  const q = $("q").value.trim().toLowerCase();
+  const st = $("structFilter").value;
+  const onlySep = $("onlySeparate").checked;
+  let list = CANDS.filter(c => {
+    if (visibleRegions(c).length === 0) return false;
+    if (st && c.structure !== st) return false;
+    if (onlySep && c.structure !== "separate") return false;
+    if (!q) return true;
+    const hay = (c.domain + " " + (c.title||"") + " " + Object.keys(c.queries).join(" ")).toLowerCase();
+    return hay.includes(q);
+  });
+  const s = $("sort").value;
+  list.sort((a,b) => {
+    if (s==="score") return b.score - a.score || a.domain.localeCompare(b.domain);
+    if (s==="avg")   return a.avg_pos - b.avg_pos || b.score - a.score;
+    if (s==="regions") return b.regions_count - a.regions_count || b.score - a.score;
+    if (s==="queries") return b.queries_count - a.queries_count || b.score - a.score;
+    return a.domain.localeCompare(b.domain);
+  });
+  return list;
+}
+
+function structBadge(c){
+  const cls = {separate:"b-sep",hub:"b-hub",homepage:"b-home",unknown:"b-unk"}[c.structure] || "b-unk";
+  const label = {separate:"отдельные страницы",hub:"хаб",homepage:"главная",unknown:"?"}[c.structure] || "?";
+  return `<span class="badge ${cls}" title="${esc(c.structure_note||"")}">${label}</span>`;
+}
+
+function render(){
+  const list = filtered();
+  NUM = {}; list.forEach((c, i) => { NUM[c.domain] = i + 1; });
+  const maxSel = META.selection.max, minSel = META.selection.min;
+  const rows = list.map((c, i) => {
+    const sel = SEL.has(c.domain);
+    const dis = !sel && SEL.size >= maxSel;
+    const regs = visibleRegions(c).map(rid => {
+      const pos = c.regions[rid] || [];
+      const best = Math.min(...pos);
+      return `<span class="badge b-reg" title="позиции: ${esc([...new Set(pos)].sort((a,b)=>a-b).join(", "))}">${esc(regionName(rid))} · ${best}</span>`;
+    }).join("");
+    const detail = openRows.has(c.domain) ? detailHtml(c, i+1) : "";
+    const pageUrl = c.best_url || ("https://" + c.domain);
+    return `<tr class="row ${sel?"sel":""}" data-d="${esc(c.domain)}">
+      <td><input type="checkbox" data-cb="${esc(c.domain)}" ${sel?"checked":""} ${dis?"disabled":""}></td>
+      <td>${i+1}</td>
+      <td><a class="dom" href="https://${esc(c.domain)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(c.domain)}</a>
+          <div class="collapsed-note">${esc((c.title||"").slice(0,90))}</div></td>
+      <td><a class="mono" href="${esc(pageUrl)}" target="_blank" rel="noopener" title="${esc(pageUrl)}" onclick="event.stopPropagation()">${esc(pathShort(pageUrl))} ↗</a></td>
+      <td>${regs}</td>
+      <td class="hide-sm">${c.queries_count}<div class="pos">топ-3: ${c.top3_count}</div></td>
+      <td class="pos">ср ${c.avg_pos}<br>лучш ${c.best_pos}</td>
+      <td>${structBadge(c)}</td>
+      <td class="score">${c.score}</td>
+    </tr>${detail}`;
+  }).join("");
+  $("tbody").innerHTML = rows || `<tr><td colspan="8" class="collapsed-note" style="padding:18px">Ничего не найдено — снимите фильтры или измените запрос поиска.</td></tr>`;
+  $("shownNote").textContent = `Показано ${list.length} из ${CANDS.length} кандидатов`;
+  updateSelBar();
+}
+
+function regionName(rid){ const r = META.regions.find(x=>x.id===rid); return r?r.name:rid; }
+
+function pathShort(u){
+  try{
+    const x = new URL(u);
+    const p = (x.pathname || "/").replace(/\/$/,"") || "/";
+    return p === "/" ? x.hostname : p;
+  }catch(e){ return u; }
+}
+
+function detailHtml(c, n){
+  const best = c.best_url || ("https://" + c.domain);
+  // позиции по запросам внутри каждого города — колонками
+  let qBlocks = "";
+  const rq = c.region_queries || null;
+  if (rq && Object.keys(rq).length){
+    qBlocks = `<div class="regcols">${Object.entries(rq).map(([rid, qmap]) => {
+      const items = Object.entries(qmap).sort((a,b)=>a[1].pos-b[1].pos).map(([q,v]) =>
+        `<li><b>${v.pos}.</b> <a href="${esc(v.url)}" target="_blank" rel="noopener" title="${esc(v.url)}">${esc(q)} ↗</a></li>`).join("");
+      return `<div class="regcol"><div class="regh">${esc(regionName(rid))}</div><ul>${items}</ul></div>`;
+    }).join("")}</div>`;
+  } else {
+    const qu = c.query_urls || {};
+    const qs = Object.entries(c.queries).sort((a,b)=>a[1]-b[1]).map(([q,p]) => {
+      const u = qu[q];
+      return u ? `<li><b>${p}.</b> <a href="${esc(u)}" target="_blank" rel="noopener">${esc(q)} ↗</a></li>`
+               : `<li><b>${p}.</b> ${esc(q)}</li>`;
+    }).join("");
+    qBlocks = `<ul>${qs}</ul>`;
+  }
+  const pages = (c.sample_urls || []).slice(0, 6);
+  const urls = pages.map((u, k) => {
+    const key = c.domain + "|" + u;
+    const on = PAGES.has(key) ? "checked" : "";
+    const same = shortOf(u) === shortOf(best);
+    return `<li><label class="pg" title="${same ? "совпадает с основной страницей домена — в списке идёт строкой " + n : ""}">` +
+           `<input type="checkbox" data-pg="${esc(key)}" ${on}>` +
+           `<span class="pgnum">${n}.${k+1}</span>` +
+           `<a href="${esc(u)}" target="_blank" rel="noopener" class="mono" onclick="event.stopPropagation()">${esc(u)}</a></label></li>`;
+  }).join("");
+  const regs = Object.entries(c.regions).map(([rid,pos]) =>
+    `<li><b>${esc(regionName(rid))}:</b> поз. ${[...new Set(pos)].sort((a,b)=>a-b).join(", ")}</li>`).join("");
+  return `<tr class="detail"><td colspan="9"><div class="inner">
+    <b>Проверить самому:</b> <a href="${esc(best)}" target="_blank" rel="noopener" class="mono">${esc(best)}</a><br>
+    <b>Как публикует страницы:</b> ${esc(c.structure_note || "нет описания")}<br>
+    <b>Структура:</b> ${structBadge(c)}
+    ${urls ? `<div class="collapsed-note">Примеры страниц в выдаче (отметьте нужные для скачивания):</div><ul class="pages">${urls}</ul>` : ""}
+    <div class="collapsed-note">Позиции по запросам по городам (кликабельно):</div>${qBlocks}
+  </div></td></tr>`;
+}
+
+$("tbody").addEventListener("click", e => {
+  const pcb = e.target.closest("input[data-pg]");
+  if (pcb){
+    const key = pcb.dataset.pg, d = key.split("|")[0];
+    if (pcb.checked){
+      PAGES.add(key);
+      if (!SEL.has(d) && SEL.size < META.selection.max) SEL.add(d);   // страница тянет домен
+    } else {
+      PAGES.delete(key);
+    }
+    render(); return;
+  }
+  const cb = e.target.closest("input[type=checkbox]");
+  if (cb){
+    const d = cb.dataset.cb;
+    if (cb.checked){ if (SEL.size < META.selection.max) SEL.add(d); }
+    else SEL.delete(d);
+    render(); return;
+  }
+  const row = e.target.closest("tr.row"); if(!row) return;
+  const d = row.dataset.d;
+  if (openRows.has(d)) openRows.delete(d); else openRows.add(d);
+  render();
+});
+
+function updateSelBar(){
+  const min = META.selection.min, max = META.selection.max;
+  $("selCnt").textContent = `Выбрано: ${SEL.size} / ${min}–${max}`;
+  let warn = "";
+  if (SEL.size > 0 && SEL.size < min) warn = `минимум ${min} — выберите ещё ${min - SEL.size}`;
+  else if (SEL.size >= min && SEL.size <= max) warn = "✓ можно выгружать";
+  else if (SEL.size === 0) warn = `отметьте ${min}–${max} конкурентов`;
+  $("selWarn").textContent = warn;
+  const ok = SEL.size >= min && SEL.size <= max;
+  $("expMd").disabled = !ok; $("expHtml").disabled = !ok; $("expJson").disabled = !ok;
+  $("expHint").textContent = ok ? "файлы сохранятся в «Загрузки»" : "";
+  // быстрый экспорт: домены и отмеченные страницы для вставки в чат
+  const ta = $("pickList");
+  if (ta) ta.value = SEL.size ? pickListText() : "";
+  $("btnCopy").classList.toggle("none", SEL.size === 0);
+  try{ localStorage.setItem("serp_sel", JSON.stringify([...SEL])); }catch(e){}
+  try{ localStorage.setItem("serp_pages", JSON.stringify([...PAGES])); }catch(e){}
+}
+
+/* ---------- экспорт ---------- */
+function selectedList(){
+  return [...SEL].map(d => CANDS.find(c=>c.domain===d)).filter(Boolean);
+}
+/* ---------- текст для копирования: домены и отмеченные страницы ---------- */
+function shortOf(u){
+  try{
+    const x = new URL(u);
+    const p = (x.pathname || "/").replace(/\/+$/, "");
+    return x.hostname.replace(/^www\./,"") + p;
+  }catch(e){ return String(u).replace(/^https?:\/\//,"").replace(/\/+$/,""); }
+}
+function pickListText(){
+  const lines = ["Список выбранных доменов:"];
+  CANDS.forEach((c, idx) => {
+    if (!SEL.has(c.domain)) return;
+    const n = NUM[c.domain] || idx + 1;
+    const best = c.best_url || ("https://" + c.domain);
+    lines.push(`${n}. ${shortOf(best)}`);
+    (c.sample_urls || []).forEach((u, k) => {
+      if (!PAGES.has(c.domain + "|" + u)) return;
+      if (shortOf(u) === shortOf(best)) return;        // тот же адрес, что и в строке домена
+      lines.push(`${n}.${k+1} ${shortOf(u)}`);
+    });
+  });
+  return lines.join("\n");
+}
+function stamp(){ return (META.generated_at||"").slice(0,10); }
+function download(name, text, mime){
+  const blob = new Blob([text], {type: mime + ";charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+function metaLines(){
+  const regions = META.regions.map(r=>`${r.name} (lr=${r.lr})`).join(", ");
+  return {regions};
+}
+function toMarkdown(sel){
+  const m = META, L = [];
+  L.push(`# Конкуренты — выгрузка от ${m.generated_at}` + (m.is_demo ? " ⚠️ **ДЕМО-ДАННЫЕ**" : ""));
+  L.push("");
+  L.push(`- **Источник:** \`${m.source}\` · **ПС:** ${m.engine} · **Глубина выдачи:** ${m.depth}`);
+  L.push(`- **Регионы:** ${metaLines().regions}`);
+  L.push(`- **Запросы (${m.queries.length}):** ${m.queries.join("; ")}`);
+  L.push(`- **Кандидатов после фильтрации:** ${m.counts.candidates} · исключено URL-позиций посредников: ${m.counts.excluded_urls}`);
+  L.push(`- **Выбрано конкурентов:** ${sel.length}`);
+  L.push("");
+  L.push("## Сводная таблица");
+  L.push("");
+  L.push("| # | Домен | Название | Регионы | Запросов | Ср. поз. | Лучшая | Структура страниц | Score |");
+  L.push("|---|-------|----------|---------|----------|----------|--------|--------------------|-------|");
+  sel.forEach((c,i) => {
+    const regs = Object.keys(c.regions).map(regionName).join(", ");
+    const title = (c.title||"—").replace(/\|/g,"\\|").slice(0,60);
+    const link = c.best_url || ("https://" + c.domain);
+    L.push(`| ${i+1} | [${c.domain}](${link}) | ${title} | ${regs} | ${c.queries_count} | ${c.avg_pos} | ${c.best_pos} | ${structLabel(c)} | ${c.score} |`);
+  });
+  L.push("");
+  L.push("## Карточки конкурентов");
+  L.push("");
+  sel.forEach((c,i) => {
+    L.push(`### ${i+1}. ${c.domain}` + (c.title ? ` — ${c.title}` : ""));
+    L.push("");
+    const best = c.best_url || ("https://" + c.domain);
+    L.push(`- **Страница для проверки:** [${best}](${best})`);
+    const regs = Object.entries(c.regions).map(([rid,pos]) =>
+      `${regionName(rid)} (поз. ${[...new Set(pos)].sort((a,b)=>a-b).join(", ")})`).join("; ");
+    L.push(`- **Регионы в выдаче:** ${regs}`);
+    L.push(`- **Покрытие запросов:** ${c.queries_count}, ср. позиция ${c.avg_pos}, лучшая ${c.best_pos}, топ-3: ${c.top3_count}`);
+    L.push(`- **Структура публикации:** ${structLabel(c)}`);
+    if (c.structure_note) L.push(`  - ${c.structure_note}`);
+    if ((c.sample_urls||[]).length){
+      L.push("- **Примеры страниц в выдаче:**");
+      c.sample_urls.forEach(u => L.push(`  - ${u}`));
+    }
+    L.push("- **Позиции по запросам (кликабельно):**");
+    const qu = c.query_urls || {};
+    Object.entries(c.queries).sort((a,b)=>a[1]-b[1]).forEach(([q,p]) => {
+      const u = qu[q];
+      L.push(u ? `  - ${p}. [${q}](${u})` : `  - ${p}. ${q}`);
+    });
+    L.push("");
+  });
+  return L.join("\n");
+}
+function structLabel(c){
+  return {separate:"Отдельные страницы под запросы",hub:"Хабовая структура (разделы)",
+          homepage:"Всё на главной",unknown:"Не определено"}[c.structure] || c.structure;
+}
+function toHtml(sel){
+  const m = META;
+  const demo = m.is_demo ? '<div class="banner warn">⚠️ ДЕМО-ДАННЫЕ: синтетическая выдача.</div>' : "";
+  const rows = sel.map((c,i)=>{
+    const best = c.best_url || ("https://" + c.domain);
+    return `<tr><td>${i+1}</td><td><a href="${esc(best)}">${esc(c.domain)}</a></td>
+    <td>${esc((c.title||"").slice(0,80))}</td><td>${Object.keys(c.regions).map(regionName).join(", ")}</td>
+    <td>${c.queries_count}</td><td>${c.avg_pos}</td><td>${c.best_pos}</td><td>${esc(structLabel(c))}</td><td>${c.score}</td></tr>`;
+  }).join("");
+  const cards = sel.map((c,i)=>{
+    const best = c.best_url || ("https://" + c.domain);
+    const qu = c.query_urls || {};
+    const qs = Object.entries(c.queries).sort((a,b)=>a[1]-b[1]).map(([q,p])=>{
+      const u = qu[q];
+      return u ? `<li><b>${p}.</b> <a href="${esc(u)}">${esc(q)}</a></li>` : `<li><b>${p}.</b> ${esc(q)}</li>`;
+    }).join("");
+    const urls = (c.sample_urls||[]).map(u=>`<li><a href="${esc(u)}">${esc(u)}</a></li>`).join("");
+    return `<section class="card"><h3>${i+1}. <a href="${esc(best)}">${esc(c.domain)}</a></h3><p class="muted">${esc(c.title||"")}</p>
+      <ul><li><b>Страница для проверки:</b> <a href="${esc(best)}" class="mono">${esc(best)}</a></li>
+      <li><b>Регионы:</b> ${esc(Object.entries(c.regions).map(([rid,pos])=>regionName(rid)+": "+[...new Set(pos)].sort((a,b)=>a-b).join(", ")).join("; "))}</li>
+      <li><b>Покрытие:</b> ${c.queries_count} запросов · ср. ${c.avg_pos} · лучшая ${c.best_pos} · топ-3: ${c.top3_count} · score ${c.score}</li>
+      <li><b>Структура:</b> ${esc(structLabel(c))}${c.structure_note?" — "+esc(c.structure_note):""}</li></ul>
+      ${urls?`<p class="muted">Примеры страниц:</p><ul class="urls">${urls}</ul>`:""}
+      <details><summary>Позиции по запросам (кликабельно)</summary><ol>${qs}</ol></details></section>`;
+  }).join("");
+  return `<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Конкуренты — ${stamp()}</title><style>
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;margin:0;background:#f6f7f9;color:#1b1f24}
+.wrap{max-width:1080px;margin:0 auto;padding:24px}h1{font-size:24px}
+.banner{padding:10px 14px;border-radius:8px;margin:12px 0;font-size:14px;background:#fff3cd;border:1px solid #ffe08a}
+.meta{background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:14px 18px;font-size:14px;line-height:1.6}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e3e6ea;border-radius:10px;overflow:hidden;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid #eef1f4;text-align:left}th{background:#f0f2f5}
+.card{background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:16px 20px;margin:14px 0}
+.card h3{margin:0 0 4px}.muted{color:#667}.urls{font-size:13px;word-break:break-all}a{color:#0b57d0}</style>
+</head><body><div class="wrap"><h1>Конкуренты — выгрузка от ${esc(m.generated_at)}</h1>${demo}
+<div class="meta"><b>Источник:</b> ${esc(m.source)} · <b>ПС:</b> ${esc(m.engine)} · <b>Глубина:</b> ${m.depth}<br>
+<b>Регионы:</b> ${esc(metaLines().regions)}<br>
+<b>Запросы (${m.queries.length}):</b> ${esc(m.queries.join("; "))}<br>
+<b>Кандидатов:</b> ${m.counts.candidates} · <b>Исключено URL-позиций:</b> ${m.counts.excluded_urls} · <b>Выбрано:</b> ${sel.length}</div>
+<h2>Сводная таблица</h2><table><thead><tr><th>#</th><th>Домен</th><th>Название</th><th>Регионы</th><th>Запр.</th><th>Ср.п</th><th>Лучшая</th><th>Структура</th><th>Score</th></tr></thead><tbody>${rows}</tbody></table>
+<h2>Карточки</h2>${cards}<p class="muted">Сгенерировано serp-pipeline · ${esc(m.generated_at)}</p></div></body></html>`;
+}
+function toJson(sel){
+  return JSON.stringify({meta: META, selected: sel}, null, 2);
+}
+
+$("expMd").addEventListener("click", () => download(`competitors-selected-${stamp()}.md`, toMarkdown(selectedList()), "text/markdown"));
+$("expHtml").addEventListener("click", () => download(`competitors-selected-${stamp()}.html`, toHtml(selectedList()), "text/html"));
+$("expJson").addEventListener("click", () => download(`competitors-selected-${stamp()}.json`, toJson(selectedList()), "application/json"));
+
+/* ---------- быстрое копирование списка доменов ---------- */
+function selectList(){
+  const ta = $("pickList");
+  ta.removeAttribute("readonly");
+  ta.focus(); ta.select();
+  if (ta.setSelectionRange) ta.setSelectionRange(0, ta.value.length);
+  ta.setAttribute("readonly","readonly");
+}
+function legacyCopy(){
+  try{ selectList(); return document.execCommand("copy") === true; }
+  catch(e){ return false; }
+}
+function flashCopy(ok, text){
+  const btn = $("btnCopy");
+  btn.textContent = text;
+  btn.classList.toggle("done", !!ok);
+  setTimeout(()=>{ btn.textContent = "Скопировать список"; btn.classList.remove("done"); }, 2000);
+}
+$("btnCopy").addEventListener("click", () => {
+  const btn = $("btnCopy"), text = ($("pickList").value || "").trim();
+  if (!text){
+    btn.textContent = "Сначала отметьте конкурентов";
+    setTimeout(()=>{ btn.textContent = "Скопировать список"; }, 1800);
+    return;
+  }
+  // 1) синхронный путь по жесту пользователя (работает и на file://)
+  if (legacyCopy()){ flashCopy(true, "Скопировано!"); return; }
+  // 2) Clipboard API (если браузер разрешает)
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text)
+      .then(()=>flashCopy(true, "Скопировано!"))
+      .catch(()=>{ selectList(); flashCopy(false, "Нажмите Ctrl+C"); });
+    return;
+  }
+  // 3) последний рубеж: список выделен, остаётся нажать Ctrl+C
+  selectList();
+  flashCopy(false, "Нажмите Ctrl+C");
+});
+
+/* ---------- исключённые ---------- */
+{
+  const sum = META.excluded_summary || [];
+  const total = META.counts.excluded_urls;
+  $("exclSummary").textContent = `Исключено из кандидатов: ${total} URL-позиций посредников (${sum.length} категорий) — агрегаторы, карты, площадки, посредники, медиа`;
+  if (!sum.length){ $("exclTable").innerHTML = '<p class="collapsed-note">Ничего не исключено.</p>'; }
+  else {
+    $("exclTable").innerHTML = `<table><thead><tr><th>Категория</th><th>URL-позиций</th><th>Домены</th></tr></thead><tbody>` +
+      sum.map(s=>`<tr><td>${esc(s.label)}</td><td>${s.count}</td><td class="mono">${esc(s.domains.slice(0,12).join(", "))}${s.domains.length>12?" …":""}</td></tr>`).join("") +
+      `</tbody></table>`;
+  }
+}
+
+/* ---------- восстановление выбора ---------- */
+try{
+  const saved = JSON.parse(localStorage.getItem("serp_sel") || "[]");
+  saved.forEach(d => { if (CANDS.some(c=>c.domain===d) && SEL.size < META.selection.max) SEL.add(d); });
+}catch(e){}
+try{
+  const savedPages = JSON.parse(localStorage.getItem("serp_pages") || "[]");
+  savedPages.forEach(k => { if (CANDS.some(c=>k.startsWith(c.domain + "|"))) PAGES.add(k); });
+}catch(e){}
+
+$("footer").textContent = `serp-pipeline · данные встроены в файл · выгрузка ${META.generated_at}`;
+render();
+</script>
+</body>
+</html>
