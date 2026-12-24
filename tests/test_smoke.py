@@ -23,6 +23,22 @@ from serp_pipeline.sources import SourceReport, engines_summary, merge_fallback 
 from serp_pipeline.sources.base import SerpItem  # noqa: E402
 from serp_pipeline.sources.google_direct import parse_google  # noqa: E402
 
+# config/queries.txt — пустой шаблон: тесты не зависят от того, какая тема
+# сейчас вписана в конфиг, и приносят свой список запросов.
+DEMO_QUERIES = [
+    "волосковый перманент бровей",
+    "перманент бровей волосковая техника",
+    "сделать перманент бровей в волосковой технике",
+    "сколько стоит перманент бровей в волосковой технике",
+]
+
+
+def queries_file() -> Path:
+    """Временный список запросов для прогона."""
+    path = Path(tempfile.mkdtemp()) / "queries.txt"
+    path.write_text("\n".join(DEMO_QUERIES) + "\n", encoding="utf-8")
+    return path
+
 
 def test_google_parser():
     """Парсер Google: органика, /url?q= редиректы, отсев внутренних ссылок."""
@@ -47,7 +63,7 @@ def test_xmlriver_budget():
     os.environ["XMLRIVER_USER"] = "test_user"
     os.environ["XMLRIVER_KEY"] = "test_key"
     try:
-        cfg = load_config()
+        cfg = load_config(None, queries_file())
         cfg.xmlriver["max_requests"] = 3
 
         calls = {"n": 0}
@@ -122,7 +138,7 @@ def test_blocklist_filters_middlemen():
 
 def test_full_demo_run(tmp_path: Path):
     out = tmp_path / "out"
-    rc = cli_main(["run", "--source", "demo", "--out", str(out)])
+    rc = cli_main(["run", "--source", "demo", "--out", str(out), "--queries", str(queries_file())])
     assert rc == 0
 
     # 1. есть интерактивный html с валидным встроенным JSON
@@ -186,7 +202,8 @@ def test_full_demo_run(tmp_path: Path):
 
     # 9. экспорт выбранного набора (12 доменов — в диапазоне 10–15)
     top12 = ",".join(c["domain"] for c in cands[:12])
-    rc = cli_main(["run", "--source", "demo", "--out", str(out), "--select", top12])
+    rc = cli_main(["run", "--source", "demo", "--out", str(out),
+                   "--queries", str(queries_file()), "--select", top12])
     assert rc == 0
     md = (out / "selection.md").read_text(encoding="utf-8")
     sel_html = (out / "selection.html").read_text(encoding="utf-8")

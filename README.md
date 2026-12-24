@@ -13,8 +13,9 @@
 ## Быстрый старт (без ключей, офлайн)
 
 ```bash
-python3 -m serp_pipeline run --source demo
-# → "out/Подбор конкурентов · интерактивный выбор.html"
+# запросы сначала вписать в config/queries.txt (файл — пустой шаблон)
+python3 -m serp_pipeline run --source demo --out out/демо-тест
+# → "out/демо-тест/Подбор конкурентов · интерактивный выбор.html"
 #   откройте в браузере, отметьте 10–15 конкурентов,
 #   нажмите «Экспорт Markdown» / «Экспорт HTML»
 ```
@@ -110,10 +111,10 @@ config/pipeline.json ┤  1. ИСТОЧНИК ВЫДАЧИ (demo | auto | xmlriv
 ```
 config/
   pipeline.json       # регионы (lr), глубина, пороги выбора, настройки источников
-  queries.txt         # ← ВАШИ коммерческие запросы (сейчас демо-список, заменить!)
+  queries.txt         # ← ВАШИ коммерческие запросы (сейчас пустой шаблон: впишите 4–8)
   blocklist.json      # исключения посредников по категориям
 serp_pipeline/
-  __main__.py         # CLI: run | export | doctor
+  __main__.py         # CLI: run | export | doctor | fetch-pages | index
   config.py           # загрузка конфигурации
   blocklist.py        # фильтр посредников
   aggregate.py        # агрегация по доменам, скоринг, контроль ≥25
