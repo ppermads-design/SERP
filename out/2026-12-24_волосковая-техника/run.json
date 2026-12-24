@@ -1,0 +1,85 @@
+{
+  "owner": "Виталий",
+  "role": "user",
+  "topic": "волосковая техника бровей",
+  "session_at": "2026-12-22 20:19",
+  "duration_sec": null,
+  "source": "auto(xmlriver_yandex)",
+  "engines": {
+    "yandex": 156
+  },
+  "queries": [
+    "волосковый перманент бровей",
+    "перманент бровей волосковая техника",
+    "сделать перманент бровей в волосковой технике",
+    "сколько стоит перманент бровей в волосковой технике"
+  ],
+  "regions": [
+    {
+      "id": "brest",
+      "name": "Брест",
+      "lr": 153
+    },
+    {
+      "id": "minsk",
+      "name": "Минск",
+      "lr": 157
+    },
+    {
+      "id": "moscow",
+      "name": "Москва",
+      "lr": 213
+    },
+    {
+      "id": "spb",
+      "name": "Санкт-Петербург",
+      "lr": 2
+    }
+  ],
+  "budget": {
+    "used": 23,
+    "limit": 50,
+    "cost_rub": 0.58
+  },
+  "counts": {
+    "raw": 156,
+    "excluded": 36,
+    "candidates": 33
+  },
+  "is_demo": false,
+  "notes": [
+    "Прогон 22.12, перенесён в новую раскладку 24.12; бюджет восстановлен из отчёта прогона (23/50).",
+    "После правки blocklist из кандидатов повторно исключены Яндекс, 103.by, VK, Redsale (38 → 33)."
+  ],
+  "selection": {
+    "count": 13,
+    "domains": [
+      "yudinastudio.ru",
+      "soul-permanent.ru",
+      "permanent-makeup.ru",
+      "allsymmetry.ru",
+      "permanent-gudlab.by",
+      "beauty-permanent.by",
+      "facultetkrasoti.ru",
+      "oblaka4you.ru",
+      "sm-estetica.ru",
+      "brovi.spb.ru",
+      "face-art.ru",
+      "browsekta.by",
+      "enibrow.ru"
+    ],
+    "files": [
+      "selection.md",
+      "selection.html",
+      "selection.json"
+    ]
+  },
+  "pages": {
+    "ok": 12,
+    "failed": 1,
+    "skipped": 0,
+    "words": 31740,
+    "dir": "H:/SERP-страницы/2026-12-24_волосковая-техника"
+  },
+  "updated_at": "2026-12-24 11:11"
+}
