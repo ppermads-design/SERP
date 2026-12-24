@@ -216,6 +216,8 @@ def fetch(cfg: PipelineConfig, engine: str = "yandex",
             report.fetched += 1
 
     if limit > 0:
+        report.budget_used = int(budget["used"])
+        report.budget_limit = int(limit)
         report.notes.append(
             f"Бюджет XMLRiver: {budget['used']}/{limit} обращений; "
             f"пар без данных из-за лимита: {budget_failed}"

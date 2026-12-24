@@ -34,6 +34,8 @@ class SourceReport:
     fetch_failed: list[dict] = field(default_factory=list)   # {query, region, reason}
     fetched: int = 0
     notes: list[str] = field(default_factory=list)
+    budget_used: int = 0          # обращений к платному источнику (XMLRiver)
+    budget_limit: int = 0         # потолок обращений на прогон (0 = без лимита)
 
 
 def norm_domain(url: str) -> str:

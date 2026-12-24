@@ -22,9 +22,10 @@ import argparse
 import json
 import os
 import sys
+import time
 from pathlib import Path
 
-from . import aggregate, blocklist, page_structure, render
+from . import aggregate, blocklist, journal, page_structure, render
 from .config import PipelineConfig, load_config
 from .sources import SOURCES, fetch as fetch_source
 
@@ -88,6 +89,7 @@ def cmd_run(args) -> int:
         print("❌ Нет регионов: заполните config/pipeline.json (regions).")
         return 2
 
+    started = time.time()
     source = args.source
     print(f"▶ Источник: {source} · ПС: {cfg.engine} · "
           f"регионы: {', '.join(r.name for r in cfg.regions)} · "
@@ -150,6 +152,26 @@ def cmd_run(args) -> int:
     if legacy.exists() and legacy != interactive:
         legacy.unlink()
     render.write_interactive(interactive, cand_dicts, meta, excluded_sample)
+
+    # паспорт прогона: кто, когда, сколько потратил (run.json + общий каталог тем)
+    owner = getattr(args, "owner", None) or os.environ.get("SERP_OWNER") or "—"
+    topic = getattr(args, "topic", None) or out_dir.name
+    journal.update_run(out_dir, **journal.run_payload(
+        owner=owner,
+        role=os.environ.get("SERP_ROLE", "—"),
+        topic=topic,
+        started=started,
+        source=report.source,
+        engines=meta.get("engines") or {},
+        queries=cfg.queries,
+        regions=[{"id": r.id, "name": r.name, "lr": r.lr} for r in cfg.regions],
+        budget_used=report.budget_used,
+        budget_limit=report.budget_limit or int(cfg.xmlriver.get("max_requests", 50) or 0),
+        counts={"raw": len(items), "excluded": len(split.excluded), "candidates": len(ranked)},
+        is_demo=(source == "demo"),
+        notes=list(report.notes),
+    ))
+    journal.build_index(out_dir)
 
     print(f"✅ Интерактивный файл: {interactive}")
     print(f"   данные: {out_dir / 'competitors.json'} · "
@@ -223,6 +245,24 @@ def cmd_export(args) -> int:
     (out_dir / "selection.json").write_text(render.export_json(rows, meta), encoding="utf-8")
     print(f"✅ Экспорт ({len(selected)}): {out_dir/'selection.md'}, "
           f"{out_dir/'selection.html'}, {out_dir/'selection.json'}")
+    journal.update_run(out_dir, selection={
+        "count": len(selected),
+        "domains": [c["domain"] for c in selected],
+        "files": ["selection.md", "selection.html", "selection.json"],
+    })
+    journal.build_index(out_dir)
+    return 0
+
+
+def cmd_index(args) -> int:
+    """Пересобрать каталог тем out/index.md по паспортам run.json."""
+    out_dir = Path(args.out)
+    if not out_dir.exists():
+        print(f"❌ Нет каталога {out_dir}")
+        return 2
+    path = journal.build_index(out_dir)
+    topics = len(list(out_dir.glob(f"*/{journal.RUN_FILE}")))
+    print(f"✅ Каталог тем: {path} · тем: {topics}")
     return 0
 
 
@@ -276,6 +316,8 @@ def main(argv: list[str] | None = None) -> int:
     p_run.add_argument("--page-fetch", action="store_true", help="живо запросить главные страницы конкурентов")
     p_run.add_argument("--select", default=None, help="список доменов через запятую — сразу экспортировать")
     p_run.add_argument("--select-file", default=None, help="файл со списком доменов (по одному в строке)")
+    p_run.add_argument("--owner", default=None, help="кто работает (имя) — пишется в run.json")
+    p_run.add_argument("--topic", default=None, help="тема страницы — пишется в run.json")
     p_run.set_defaults(func=cmd_run)
 
     p_exp = sub.add_parser("export", help="экспорт выбранного набора в MD/HTML/JSON")
@@ -289,6 +331,10 @@ def main(argv: list[str] | None = None) -> int:
     p_doc.add_argument("--config", default=None)
     p_doc.add_argument("--queries", default=None)
     p_doc.set_defaults(func=cmd_doctor)
+
+    p_idx = sub.add_parser("index", help="пересобрать каталог тем out/index.md")
+    p_idx.add_argument("--out", default="out", help="каталог тем")
+    p_idx.set_defaults(func=cmd_index)
 
     p_pages = sub.add_parser(
         "fetch-pages",

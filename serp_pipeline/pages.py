@@ -904,6 +904,17 @@ def run(args) -> int:
     (pages_dir / "index.json").write_text(
         json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
+    # лёгкая сводка в тему (уходит в git вместо самих страниц)
+    from . import journal
+    summary = journal.pages_summary(index)
+    (out_dir / journal.PAGES_SUMMARY).write_text(
+        json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    journal.update_run(out_dir, pages={
+        "ok": summary["ok"], "failed": summary["failed"], "skipped": summary["skipped"],
+        "words": summary["words"], "dir": summary["dir"],
+    })
+    journal.build_index(out_dir)
+
     print(f"\n  итог: скачано {ok} · пропущено {skipped} · ошибок {failed}")
     print(f"  папка: {pages_dir}  (index.json — журнал)")
     return 0 if ok else 1

@@ -63,6 +63,8 @@ def merge_fallback(primary_items: list[SerpItem], primary_report: SourceReport,
     report = SourceReport(source=f"{primary_name}+{fallback_name}")
     report.ok = bool(primary_items or fallback_items)
     report.fetched = primary_report.fetched + fallback_report.fetched
+    report.budget_used = primary_report.budget_used + fallback_report.budget_used
+    report.budget_limit = max(primary_report.budget_limit, fallback_report.budget_limit)
     report.fetch_failed = still
     report.notes = list(primary_report.notes) + list(fallback_report.notes)
     if primary_report.fetch_failed:
