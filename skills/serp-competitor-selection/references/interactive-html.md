@@ -2,8 +2,8 @@
 
 Файл генерируется шаблоном `serp_pipeline/render.py` (`build_interactive()` + `_TEMPLATE`) и
 записывается `write_interactive(path, candidates, meta, excluded_sample)`. Правки — только
-в шаблоне; сгенерированный `out/«Подбор конкурентов · интерактивный выбор.html»` каждый `run`
-перезаписывает.
+в шаблоне; сгенерированный `out/<дата>_<тема>/«Подбор конкурентов · интерактивный выбор.html»`
+каждый `run` перезаписывает.
 
 ## Данные, на которых стоит интерфейс
 
@@ -54,24 +54,25 @@
 
 ## Пересборка HTML без нового сбора
 
+Шаблон и данные лежат в одном репозитории (ветка одна — `main`), поэтому подтягивать ничего не нужно:
+
 ```bash
-# шаблон с нужной ветки (на ветке результатов он старый)
-git checkout <feature-ветка> -- serp_pipeline/render.py
 python3 - <<'PY'
 import json, io
 from pathlib import Path
 from serp_pipeline import render
-d = json.load(io.open('out/competitors.json', encoding='utf-8'))
-ex = json.load(io.open('out/excluded.json', encoding='utf-8'))
+topic = Path('out/2026-12-24_волосковая-техника')          # папка своей темы
+d = json.load(io.open(topic / 'competitors.json', encoding='utf-8'))
+ex = json.load(io.open(topic / 'excluded.json', encoding='utf-8'))
 sample = [{'url': e['url'], 'domain': e['domain'], 'label': e['label'],
            'query': e['query'], 'region': e['region'], 'position': e['position']} for e in ex[:200]]
-render.write_interactive(Path('out') / render.INTERACTIVE_NAME, d['candidates'], d['meta'], sample)
+render.write_interactive(topic / render.INTERACTIVE_NAME, d['candidates'], d['meta'], sample)
 PY
-git reset -q HEAD serp_pipeline/render.py && git checkout -- serp_pipeline/render.py
+python3 -m serp_pipeline index --out out     # обновить каталог тем
 ```
 
 Новых обращений к XMLRiver не тратит. Если изменилась аггрегация (новые поля), сначала пересобрать
-`out/competitors.json` из `out/serp_raw.json` и сверить баллы с прежними.
+`competitors.json` из `serp_raw.json` и сверить баллы с прежними.
 
 ## Проверка в браузере (обязательна после правки шаблона)
 
